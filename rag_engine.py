@@ -14,6 +14,7 @@ Hybrid alpha:
   Kombinirani score = alpha * vector_score + (1 - alpha) * bm25_score
 """
 
+import hashlib
 import json
 import os
 import threading
@@ -36,7 +37,7 @@ from embeddings import check_index_meta, embedding_kwargs, embedding_model
 from tokenizer import count_tokens, estimate_tokens_per_second
 from query_processor import QueryProcessor
 from settings import setting
-from text_utils import tokenize
+from text_utils import detect_language, tokenize
 
 load_dotenv()
 
@@ -71,6 +72,13 @@ GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
 
 # ── Prekidači optimizacija (RAG_PROFILE=paper → ponašanje iz rada) ──────────
 BM25_TOKENIZER = setting("BM25_TOKENIZER", "stemmed", paper="whitespace")
+# weighted = alpha * vektor + (1 - alpha) * BM25 (min-max) | rrf = Reciprocal Rank Fusion
+FUSION = setting("FUSION", "rrf", paper="weighted")
+RRF_K = int(setting("RRF_K", "60", paper="60"))
+FUSION_CANDIDATES = int(setting("FUSION_CANDIDATES", "50", paper="20"))  # kandidata po grani (rrf)
+# on = engleski upit ide samo kroz vektorsku granu (alpha=1) i bez fuzzy korekcije,
+# jer je BM25 nad bosanskim pravilnicima za EN upit šum (eksperiment G u radu)
+LANG_ROUTING = setting("LANG_ROUTING", "on", paper="off")
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
@@ -116,6 +124,15 @@ class RAGResult:
     generation_time: float = 0.0    # sekunde: samo LLM poziv
     token_source: str = ""          # 'api' (usage_metadata) | 'local_estimate'
     error: str = ""                 # prazno ako je LLM poziv uspio
+
+
+def chunk_key(doc: Document) -> str:
+    """Jedinstven ključ chunka za spajanje grana: chunk_id iz ingesta, inače hash(izvor, stranica, tekst)."""
+    md = doc.metadata
+    if md.get("chunk_id"):
+        return str(md["chunk_id"])
+    raw = f"{md.get('source', '')}|{md.get('page', '')}|{doc.page_content}"
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
 
 
 def doc_key(doc: Document) -> str:
@@ -165,8 +182,11 @@ def hybrid_search(
     """
     Hibridna pretraga: kombinuje ChromaDB vector i BM25 leksički skor.
 
-    score = alpha * vector_score + (1 - alpha) * bm25_score
+    FUSION=weighted: score = alpha * vector_score + (1 - alpha) * bm25_score
+    FUSION=rrf:      vidi rrf_search
     """
+    if FUSION == "rrf":
+        return rrf_search(query, vectorstore, bm25_index, bm25_docs, top_k, alpha)
     n = len(bm25_docs)
     k_fetch = min(n, max(top_k * 4, 20))
 
@@ -209,6 +229,43 @@ def hybrid_search(
     # Filtriraj po thresholdu i vrati top_k
     filtered = [(doc, score) for doc, score in combined if score >= similarity_threshold]
     return filtered[:top_k]
+
+
+def rrf_search(
+    query: str,
+    vectorstore: Chroma,
+    bm25_index: BM25Okapi,
+    bm25_docs: list[Document],
+    top_k: int,
+    alpha: float,
+) -> list[tuple[Document, float]]:
+    """
+    Reciprocal Rank Fusion: score = alpha / (k + rang_vektor) + (1 - alpha) / (k + rang_bm25).
+
+    Koristi samo rangove (ne skale skorova), spaja chunkove po chunk_key, a rezultat
+    dijeli maksimalnim mogućim skorom (rang 1 u obje grane) pa je u [0, 1].
+    Prag sličnosti se ovdje ne primjenjuje — odbijanje rješava REFUSAL_MODE.
+    """
+    n_cand = min(len(bm25_docs), max(FUSION_CANDIDATES, top_k))
+    fused: dict[str, list] = {}  # ključ → [doc, skor]
+
+    def add(rank_list: list[Document], weight: float) -> None:
+        if weight <= 0:
+            return
+        for rank, doc in enumerate(rank_list, 1):
+            entry = fused.setdefault(chunk_key(doc), [doc, 0.0])
+            entry[1] += weight / (RRF_K + rank)
+
+    # Rang po udaljenosti (bez Chroma "relevance" skale, koja zna biti negativna)
+    add([d for d, _ in vectorstore.similarity_search_with_score(query, k=n_cand)], alpha)
+
+    bm25_scores = bm25_index.get_scores(tokenize(query, BM25_TOKENIZER))
+    order = sorted(range(len(bm25_docs)), key=lambda i: bm25_scores[i], reverse=True)[:n_cand]
+    add([bm25_docs[i] for i in order if bm25_scores[i] > 0], 1.0 - alpha)
+
+    max_score = (max(alpha, 0.0) + max(1.0 - alpha, 0.0)) / (RRF_K + 1)
+    ranked = sorted(fused.items(), key=lambda kv: (-kv[1][1], kv[0]))
+    return [(doc, score / max_score) for _, (doc, score) in ranked[:top_k]]
 
 
 # ── RAGEngine ──────────────────────────────────────────────────────────────────
@@ -326,7 +383,7 @@ class RAGEngine:
 
     # ── Retrieval ─────────────────────────────────────────────────────────────
 
-    def _retrieve_naive(self, query: str) -> list[tuple[Document, float]]:
+    def _retrieve_naive(self, query: str, alpha: float) -> list[tuple[Document, float]]:
         bm25_idx, bm25_docs = self._get_bm25_naive()
         return hybrid_search(
             query=query,
@@ -334,11 +391,11 @@ class RAGEngine:
             bm25_index=bm25_idx,
             bm25_docs=bm25_docs,
             top_k=self.top_k,
-            alpha=self.alpha,
+            alpha=alpha,
             similarity_threshold=self.similarity_threshold,
         )
 
-    def _retrieve_parent(self, query: str) -> list[tuple[Document, float]]:
+    def _retrieve_parent(self, query: str, alpha: float) -> list[tuple[Document, float]]:
         """Pretražuje child chunkove, vraća odgovarajuće parent dokumente."""
         bm25_idx, bm25_docs = self._get_bm25_child()
         child_results = hybrid_search(
@@ -347,7 +404,7 @@ class RAGEngine:
             bm25_index=bm25_idx,
             bm25_docs=bm25_docs,
             top_k=self.top_k * 2,
-            alpha=self.alpha,
+            alpha=alpha,
             similarity_threshold=self.similarity_threshold,
         )
 
@@ -384,16 +441,24 @@ class RAGEngine:
                 ))
         return result_docs
 
+    def _routed(self, question: str) -> tuple[bool, float]:
+        """(je li upit engleski i rutiran, alpha za pretragu)."""
+        is_en = LANG_ROUTING == "on" and detect_language(question) == "en"
+        return is_en, (1.0 if is_en else self.alpha)
+
     def retrieve(self, query: str) -> list[tuple[Document, float]]:
+        _, alpha = self._routed(query)
         if self.rag_type == "parent":
-            return self._retrieve_parent(query)
-        return self._retrieve_naive(query)
+            return self._retrieve_parent(query, alpha)
+        return self._retrieve_naive(query, alpha)
 
     def correct_and_retrieve(
         self, question: str
     ) -> tuple[list[tuple[Document, float]], str, list]:
         """Fuzzy korekcija (ako je uključena) + pretraga. Bez LLM poziva."""
-        if self.use_query_correction:
+        is_en, _ = self._routed(question)
+        # Vokabular korekcije je mješavina bs/en; engleski upit se ne "ispravlja"
+        if self.use_query_correction and not is_en:
             corrected, corrections = self._query_processor.correct(question)
         else:
             corrected, corrections = question, []

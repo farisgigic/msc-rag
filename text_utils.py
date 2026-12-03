@@ -65,3 +65,26 @@ def tokenize(text: str, mode: str = "whitespace") -> list[str]:
     if mode == "normalized":
         return tokens
     return [stem(t) for t in tokens if t not in STOPWORDS]
+
+
+# ── Detekcija jezika upita (bs / en) ─────────────────────────────────────────
+
+_EN_MARKERS = {
+    "the", "is", "are", "what", "how", "do", "does", "can", "my", "for", "of", "to", "in", "an",
+    "when", "where", "which", "there", "should", "will", "if", "need", "have", "get", "much", "many",
+    "long", "who", "be", "am", "with", "after", "before", "allowed",
+}
+_BS_MARKERS = {
+    "je", "li", "se", "da", "koliko", "kako", "sta", "koji", "koja", "koje", "na", "za", "od", "mogu",
+    "moram", "ako", "ima", "kada", "gdje", "nakon", "prije", "treba", "kod", "su", "sam", "mi",
+}
+
+
+def detect_language(text: str) -> str:
+    """Gruba detekcija jezika upita po funkcijskim riječima; dijakritici → bs. Neodlučno → bs."""
+    if re.search(r"[čćšžđČĆŠŽĐ]", text):
+        return "bs"
+    words = _WORD_RE.findall(fold_diacritics(text.lower()))
+    en = sum(w in _EN_MARKERS for w in words)
+    bs = sum(w in _BS_MARKERS for w in words)
+    return "en" if en > bs else "bs"

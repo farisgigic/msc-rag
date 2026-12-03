@@ -68,3 +68,48 @@ Korak 2b: BM25 tokenizacija `stemmed` (normalized + stop-riječi + sufiksni stem
 | parent | bs | 0.525 | 0.675 | 0.725 | 0.603 | 0.549 | 0.725 | 0.000 (30) | 0.000 | 147 | 0.06 [-0.068, +0.189] | 0.1 | 0.0 |
 | parent | en | 0.025 | 0.050 | 0.075 | 0.044 | 0.058 | 0.075 | 0.000 (30) | 0.000 | 143 | 0.025 [-0.031, +0.094] | 0.025 | 0.0 |
 | parent | typo | 0.500 | 0.650 | 0.700 | 0.578 | 0.524 | 0.700 | 0.000 (10) | 0.000 | 150 | 0.015 [-0.102, +0.133] | 0.05 | 0.0 |
+
+## step3_rrf_a0.5 — 2026-12-03 15:39
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_full/chroma_bgem3`, `PARENT_STORE_PATH=kb_full/store_bgem3`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=off (nije postojao)`, α=0.5, korekcija=on, poređenje: `step2_bm25_stemmed`
+
+Korak 3a: RRF (k=60, 50 kandidata po grani), spajanje po chunk_key umjesto page_content, deterministički redoslijed. Prag sličnosti se kod RRF ne primjenjuje (odbijanje → korak 6).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.625 | 0.750 | 0.800 | 0.690 | 0.654 | 0.788 | 0.000 (30) | 0.000 | 115 | 0.053 [-0.009, +0.121] | 0.1 | 0.0 |
+| naive | en | 0.100 | 0.275 | 0.375 | 0.192 | 0.216 | 0.375 | 0.000 (30) | 0.000 | 117 | 0.136 [+0.051, +0.232] | 0.05 | 0.0 |
+| naive | typo | 0.625 | 0.750 | 0.800 | 0.690 | 0.650 | 0.788 | 0.000 (10) | 0.000 | 121 | 0.058 [-0.003, +0.125] | 0.1 | 0.0 |
+| parent | bs | 0.450 | 0.650 | 0.750 | 0.574 | 0.534 | 0.750 | 0.000 (30) | 0.000 | 131 | -0.029 [-0.079, +0.014] | -0.075 | 0.0 |
+| parent | en | 0.025 | 0.250 | 0.375 | 0.144 | 0.175 | 0.375 | 0.000 (30) | 0.000 | 125 | 0.1 [+0.054, +0.153] | 0.0 | 0.0 |
+| parent | typo | 0.425 | 0.625 | 0.700 | 0.542 | 0.503 | 0.700 | 0.000 (10) | 0.000 | 126 | -0.035 [-0.084, +0.005] | -0.075 | 0.0 |
+
+## step3_rrf_a0.7 — 2026-12-03 15:39
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_full/chroma_bgem3`, `PARENT_STORE_PATH=kb_full/store_bgem3`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=off (nije postojao)`, α=0.7, korekcija=on, poređenje: `step2_bm25_stemmed`
+
+Korak 3a′: isto, α=0.7 — SAMO analiza osjetljivosti; α se ne bira na testnom skupu (prigovor o podešavanju na testu), default ostaje unaprijed fiksiran α=0.5.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.575 | 0.700 | 0.775 | 0.647 | 0.623 | 0.775 | 0.000 (30) | 0.000 | 115 | 0.01 [-0.086, +0.097] | 0.05 | 0.0 |
+| naive | en | 0.175 | 0.275 | 0.475 | 0.271 | 0.285 | 0.462 | 0.000 (30) | 0.000 | 113 | 0.215 [+0.123, +0.322] | 0.125 | 0.0 |
+| naive | typo | 0.575 | 0.700 | 0.775 | 0.645 | 0.620 | 0.775 | 0.000 (10) | 0.000 | 116 | 0.013 [-0.083, +0.099] | 0.05 | 0.0 |
+| parent | bs | 0.475 | 0.725 | 0.800 | 0.608 | 0.580 | 0.800 | 0.000 (30) | 0.000 | 124 | 0.005 [-0.090, +0.098] | -0.05 | 0.0 |
+| parent | en | 0.075 | 0.400 | 0.600 | 0.256 | 0.302 | 0.600 | 0.000 (30) | 0.000 | 121 | 0.212 [+0.146, +0.285] | 0.05 | 0.0 |
+| parent | typo | 0.500 | 0.700 | 0.800 | 0.614 | 0.581 | 0.800 | 0.000 (10) | 0.000 | 125 | 0.036 [-0.036, +0.111] | 0.0 | 0.0 |
+
+## step3_rrf_langroute — 2026-12-03 15:39
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_full/chroma_bgem3`, `PARENT_STORE_PATH=kb_full/store_bgem3`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, α=0.5, korekcija=on, poređenje: `step2_bm25_stemmed`
+
+Korak 3b: RRF α=0.5 + rutiranje po jeziku (EN upit → samo vektorska grana, bez fuzzy korekcije; pravilo iz eksperimenta G u radu). Detektor jezika tačan na 210/210 upita (bs, en, typo). **Usvojeno.** Parent bs/typo neznatno pada (n.s.) — rješava se ocjenom parenta u koraku D3.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.625 | 0.750 | 0.800 | 0.690 | 0.654 | 0.788 | 0.000 (30) | 0.000 | 115 | 0.053 [-0.009, +0.121] | 0.1 | 0.0 |
+| naive | en | 0.575 | 0.650 | 0.700 | 0.618 | 0.575 | 0.700 | 0.000 (30) | 0.000 | 113 | 0.562 [+0.413, +0.706] | 0.525 | 0.0 |
+| naive | typo | 0.625 | 0.750 | 0.800 | 0.690 | 0.650 | 0.788 | 0.000 (10) | 0.000 | 116 | 0.058 [-0.003, +0.125] | 0.1 | 0.0 |
+| parent | bs | 0.450 | 0.650 | 0.750 | 0.574 | 0.534 | 0.750 | 0.000 (30) | 0.000 | 124 | -0.029 [-0.079, +0.014] | -0.075 | 0.0 |
+| parent | en | 0.450 | 0.625 | 0.750 | 0.565 | 0.540 | 0.750 | 0.000 (30) | 0.000 | 120 | 0.521 [+0.388, +0.652] | 0.425 | 0.0 |
+| parent | typo | 0.425 | 0.625 | 0.700 | 0.542 | 0.503 | 0.700 | 0.000 (10) | 0.000 | 125 | -0.035 [-0.084, +0.005] | -0.075 | 0.0 |
