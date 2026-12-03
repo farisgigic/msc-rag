@@ -27,11 +27,13 @@ from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from rank_bm25 import BM25Okapi
 
+from embeddings import embedding_kwargs, embedding_model, write_index_meta
+
 load_dotenv()
 
 CHROMA_PATH = os.getenv("CHROMA_PATH", "./chroma_db")
 PARENT_STORE_PATH = os.getenv("PARENT_STORE_PATH", "./parent_docs_store")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+EMBEDDING_MODEL = embedding_model()
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
@@ -127,11 +129,7 @@ def save_bm25(index: BM25Okapi, docs: list[Document], path: str) -> None:
 
 def build_all(all_documents: list[Document], chroma_path: str, parent_store_path: str) -> None:
     print(f"\nKreiram embeddings: {EMBEDDING_MODEL}")
-    embeddings = HuggingFaceEmbeddings(
-        model_name=EMBEDDING_MODEL,
-        model_kwargs={"device": "cpu"},
-        encode_kwargs={"normalize_embeddings": True},
-    )
+    embeddings = HuggingFaceEmbeddings(**embedding_kwargs(EMBEDDING_MODEL))
 
     # Obriši stare baze
     for path in [chroma_path, parent_store_path]:
@@ -193,6 +191,9 @@ def build_all(all_documents: list[Document], chroma_path: str, parent_store_path
     with open(parent_store_file, "w", encoding="utf-8") as f:
         json.dump(parent_data, f, ensure_ascii=False, indent=2)
     print(f"  {len(parent_docs)} parent dokumenata sačuvano u parents.json")
+
+    write_index_meta(parent_store_path, embedding_model=EMBEDDING_MODEL,
+                     n_naive=len(naive_chunks), n_child=len(child_chunks), n_parent=len(parent_docs))
 
     elapsed = time.time() - start
     print(f"\n  Ukupno vrijeme indeksiranja: {elapsed:.1f}s")

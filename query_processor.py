@@ -43,24 +43,11 @@ def build_vocabulary(chroma_path: str, collection_name: str) -> set[str]:
     Vraća skup jedinstvenih tokena (originalni oblik, ne normaliziran).
     """
     try:
-        from langchain_chroma import Chroma
-        from langchain_huggingface import HuggingFaceEmbeddings
-        import os
-        from dotenv import load_dotenv
-        load_dotenv()
+        import chromadb
 
-        embeddings = HuggingFaceEmbeddings(
-            model_name=os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2"),
-            model_kwargs={"device": "cpu"},
-            encode_kwargs={"normalize_embeddings": True},
-        )
-        vs = Chroma(
-            persist_directory=chroma_path,
-            collection_name=collection_name,
-            embedding_function=embeddings,
-        )
-        # Dohvati sve dokumente
-        raw = vs._collection.get(include=["documents"])
+        # Samo čitanje teksta — embedding model nije potreban
+        client = chromadb.PersistentClient(path=chroma_path)
+        raw = client.get_collection(collection_name).get(include=["documents"])
         vocab: set[str] = set()
         for text in raw.get("documents", []):
             tokens = re.findall(r"[a-zA-ZšđčćžŠĐČĆŽ]{%d,}" % MIN_WORD_LEN, text)
@@ -83,7 +70,11 @@ class QueryProcessor:
         self.chroma_path = chroma_path
         self.collection_name = collection_name
         self._vocab: list[str] = []
+        self._vocab_set: set[str] = set()
         self._vocab_normalized: list[str] = []
+        self._vocab_sorted: list[str] = []
+        self._normalized_index: dict[str, int] = {}
+        self._sorted_index: dict[str, int] = {}
 
     def _ensure_vocab(self):
         if not self._vocab:
@@ -91,6 +82,14 @@ class QueryProcessor:
             self._vocab = sorted(raw_vocab)
             # Normalizirana verzija za poređenje (bez dijakritika, lowercase)
             self._vocab_normalized = [_strip_diacritics(w) for w in self._vocab]
+            # Sortirana slova po riječi (hvata permutovana slova) — računa se jednom
+            self._vocab_sorted = ["".join(sorted(w)) for w in self._vocab_normalized]
+            self._vocab_set = set(self._vocab)
+            # Prvo pojavljivanje (isto kao list.index u ranijoj verziji)
+            for i, w in enumerate(self._vocab_normalized):
+                self._normalized_index.setdefault(w, i)
+            for i, w in enumerate(self._vocab_sorted):
+                self._sorted_index.setdefault(w, i)
 
     def correct(self, query: str) -> tuple[str, list[tuple[str, str]]]:
         """
@@ -117,7 +116,7 @@ class QueryProcessor:
             token_normalized = _strip_diacritics(token.lower())
 
             # Provjeri je li već u vokabularu (tačno podudaranje)
-            if token.lower() in self._vocab:
+            if token.lower() in self._vocab_set:
                 result_tokens.append(token)
                 continue
 
@@ -133,20 +132,19 @@ class QueryProcessor:
             # "rpjiavm" → sort → "aijmprv", "prijavim" → sort → "aiijmprv"
             if not match:
                 token_sorted = "".join(sorted(token_normalized))
-                vocab_sorted = ["".join(sorted(w)) for w in self._vocab_normalized]
                 sorted_match = process.extractOne(
                     token_sorted,
-                    vocab_sorted,
+                    self._vocab_sorted,
                     scorer=fuzz.ratio,
                     score_cutoff=SORTED_CHAR_THRESHOLD,
                 )
                 if sorted_match:
                     # Pronađi originalni indeks
-                    idx = vocab_sorted.index(sorted_match[0])
+                    idx = self._sorted_index[sorted_match[0]]
                     match = (self._vocab_normalized[idx], sorted_match[1], idx)
 
             if match:
-                matched_idx = self._vocab_normalized.index(match[0])
+                matched_idx = self._normalized_index[match[0]]
                 replacement = self._vocab[matched_idx]
                 if replacement.lower() != token.lower():
                     corrections.append((token, replacement))

@@ -32,6 +32,7 @@ from langchain_groq import ChatGroq
 from langchain_huggingface import HuggingFaceEmbeddings
 from rank_bm25 import BM25Okapi
 
+from embeddings import check_index_meta, embedding_kwargs, embedding_model
 from tokenizer import count_tokens, estimate_tokens_per_second
 from query_processor import QueryProcessor
 
@@ -54,7 +55,7 @@ if os.getenv("FORCE_IPV4", "0") == "1":
 
 CHROMA_PATH = os.getenv("CHROMA_PATH", "./chroma_db")
 PARENT_STORE_PATH = os.getenv("PARENT_STORE_PATH", "./parent_docs_store")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+EMBEDDING_MODEL = embedding_model()
 # Provajderi povremeno gase modele (llama-3.3-70b-versatile i gemini-2.0-flash
 # više nisu dostupni), pa se imena modela čitaju iz .env-a.
 GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
@@ -224,6 +225,8 @@ class RAGEngine:
             os.getenv("RAG_SIMILARITY_THRESHOLD", similarity_threshold)
         )
 
+        # Indeks mora biti napravljen istim embedding modelom kao upit
+        check_index_meta(PARENT_STORE_PATH)
         self._query_processor = QueryProcessor(chroma_path=CHROMA_PATH)
         self._embeddings: Optional[HuggingFaceEmbeddings] = None
         self._naive_vs: Optional[Chroma] = None
@@ -239,11 +242,7 @@ class RAGEngine:
 
     def _get_embeddings(self) -> HuggingFaceEmbeddings:
         if self._embeddings is None:
-            self._embeddings = HuggingFaceEmbeddings(
-                model_name=EMBEDDING_MODEL,
-                model_kwargs={"device": "cpu"},
-                encode_kwargs={"normalize_embeddings": True},
-            )
+            self._embeddings = HuggingFaceEmbeddings(**embedding_kwargs(EMBEDDING_MODEL))
         return self._embeddings
 
     def _get_naive_vs(self) -> Chroma:
