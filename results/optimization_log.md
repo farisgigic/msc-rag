@@ -158,3 +158,15 @@ Korak 6 (F1/F3): `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009` �
 | parent | bs | 0.775 | 0.875 | 0.875 | 0.821 | 0.741 | 0.875 | 0.333 (30) | 0.025 | 2293 | -0.025 [-0.075, +0.000] | -0.025 | 0.333 |
 | parent | en | 0.625 | 0.800 | 0.800 | 0.708 | 0.664 | 0.800 | 0.600 (30) | 0.050 | 2246 | -0.025 [-0.075, +0.000] | -0.025 | 0.6 |
 | parent | typo | 0.775 | 0.875 | 0.875 | 0.821 | 0.741 | 0.875 | 0.700 (10) | 0.025 | 2303 | -0.025 [-0.075, +0.000] | -0.025 | 0.7 |
+
+## step5b_rerank15 — 2026-12-03 17:05
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_v2/chroma`, `PARENT_STORE_PATH=kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `CHUNKING (indeks)=structural`, `top_k=5`, α=0.5, korekcija=on, poređenje: `step6_refusal`
+
+Korak 5b: `RERANK_CANDIDATES=15` umjesto 30 (samo naive). Isti ili neznatno bolji kvalitet, latencija pretrage p50 4,8 s → 2,5 s (CPU). **Usvojeno kao default.**
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.850 | 0.900 | 0.925 | 0.877 | 0.807 | 0.925 | 0.267 (30) | 0.025 | 2528 | 0.006 [+0.000, +0.019] | 0.0 | 0.0 |
+| naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.567 (30) | 0.100 | 2570 | 0.012 [+0.000, +0.037] | 0.025 | 0.034 |
+| naive | typo | 0.850 | 0.900 | 0.925 | 0.877 | 0.807 | 0.925 | 0.600 (10) | 0.025 | 2636 | 0.006 [+0.000, +0.019] | 0.0 | 0.0 |

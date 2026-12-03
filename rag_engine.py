@@ -82,7 +82,7 @@ LANG_ROUTING = setting("LANG_ROUTING", "on", paper="off")
 # Cross-encoder reranker nad RERANK_CANDIDATES kandidata iz fuzije → top_k
 RERANKER_MODELS = {"bge-v2-m3": "BAAI/bge-reranker-v2-m3"}
 RERANKER = setting("RERANKER", "bge-v2-m3", paper="none")
-RERANK_CANDIDATES = int(setting("RERANK_CANDIDATES", "30", paper="30"))
+RERANK_CANDIDATES = int(setting("RERANK_CANDIDATES", "15", paper="30"))
 RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", os.getenv("EMBEDDING_DEVICE", "cpu"))
 # Skor parenta: top = skor najboljeg childa za sve parente (rad) | max | sum skorova njegove djece
 PARENT_SCORE = setting("PARENT_SCORE", "max", paper="top")
