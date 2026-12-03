@@ -10,7 +10,6 @@ import csv
 import os
 from datetime import datetime
 from pathlib import Path
-from typing import Optional
 
 from rag_engine import RAGResult
 

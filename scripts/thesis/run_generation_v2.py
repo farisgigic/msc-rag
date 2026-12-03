@@ -10,8 +10,8 @@ Generacijski eksperimenti nakon recenzije (indeks sa 6 dokumenata iz rada):
 Svaki proces koristi jedan retriever i jedan model i piše u results/generation_v2/<retriever>_<model>.csv
 (resume: urađeni redovi se preskaču, dnevni limit API-ja prekida proces).
 
-  venv/bin/python run_generation_v2.py --retriever minilm --model groq --experiments F H --kb <kb6>
-  venv/bin/python run_generation_v2.py --retriever bgem3  --model groq --experiments H G --kb <kb6>
+  venv/bin/python scripts/thesis/run_generation_v2.py --retriever minilm --model groq --experiments F H --kb <kb6>
+  venv/bin/python scripts/thesis/run_generation_v2.py --retriever bgem3  --model groq --experiments H G --kb <kb6>
 """
 import argparse
 import json

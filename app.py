@@ -44,11 +44,6 @@ def get_engine(model: str, rag_type: str, alpha: float) -> RAGEngine:
         or _current_engine.rag_type != rag_key
         or _current_engine.alpha != alpha
     ):
-        if _current_engine is not None:
-            try:
-                _current_engine.close()
-            except Exception:
-                pass
         _current_engine = RAGEngine(model=model_key, rag_type=rag_key, alpha=alpha)
 
     return _current_engine

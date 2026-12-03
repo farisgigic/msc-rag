@@ -16,7 +16,7 @@ UPARENI — koriste se Friedman (više od dvije konfiguracije), Wilcoxon signed-
 (dvije konfiguracije, kontinuirane mjere) i McNemar egzaktni test (binarne mjere).
 
 Pokretanje:
-    python analyze_experiments.py
+    python scripts/thesis/analyze_experiments.py
 """
 
 import argparse

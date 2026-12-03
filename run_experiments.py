@@ -26,7 +26,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from rag_engine import MODEL_NAMES, RAGEngine, doc_key
-from tokenizer import llama_tokenizer_available
 
 QUESTIONS_PATH = "./data/eval_questions.json"
 RESULTS_DIR = Path("./results")
@@ -359,15 +358,13 @@ def main():
         print(f"Retrieval rezultati: {RETRIEVAL_CSV}")
 
     if "D" in args.experiments:
-        if not llama_tokenizer_available():
-            print("UPOZORENJE: Llama tokenizer nije dostupan (koristi se samo ako API ne vrati usage).")
         sink = CsvSink(GENERATION_CSV, GENERATION_COLUMNS, GENERATION_KEY)
         experiment_d(engine, sink, questions, args.models, args.repeats,
                      args.best_alpha, args.best_rag, args.delay)
         print(f"Generacijski rezultati: {GENERATION_CSV}")
         write_grading_sheet(load_questions(args.questions, None))
 
-    print("\nGotovo. Analiza: python analyze_experiments.py")
+    print("\nGotovo. Analiza: python scripts/thesis/analyze_experiments.py")
 
 
 if __name__ == "__main__":

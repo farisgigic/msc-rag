@@ -10,7 +10,7 @@ min-max normalizuje preko cijelog korpusa. Ova skripta ponavlja eksperiment A
 Glavni kod se ne mijenja.
 
 Upotreba (indeks sa 6 dokumenata iz rada, ne trenutni chroma_db):
-  CHROMA_PATH=<kb6>/chroma PARENT_STORE_PATH=<kb6>/store venv/bin/python check_fusion_normalization.py
+  CHROMA_PATH=<kb6>/chroma PARENT_STORE_PATH=<kb6>/store venv/bin/python scripts/thesis/check_fusion_normalization.py
 """
 import sys
 sys.path.insert(0, ".")

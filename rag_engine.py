@@ -534,6 +534,3 @@ class RAGEngine:
             token_source=token_source,
             error=error,
         )
-
-    def close(self):
-        pass

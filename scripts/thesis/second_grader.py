@@ -1,9 +1,9 @@
 """
 Druga, nezavisna ljudska ocjena odgovora (Table VIII u radu) i Cohenov κ.
 
-  venv/bin/python second_grader.py make    → results/second_grader/sheet.csv (za drugog ocjenjivača)
+  venv/bin/python scripts/thesis/second_grader.py make    → results/second_grader/sheet.csv (za drugog ocjenjivača)
                                               + key.csv (mapiranje, NE davati ocjenjivaču)
-  venv/bin/python second_grader.py kappa [putanja]  → poredi popunjen sheet (podrazumijevano sheet.csv)
+  venv/bin/python scripts/thesis/second_grader.py kappa [putanja]  → poredi popunjen sheet (podrazumijevano sheet.csv)
                                                      sa ocjenama prvog autora
 
 Sheet sadrži 80 odgovora (40 odgovorljivih bs pitanja × 2 modela, prvo ponavljanje),

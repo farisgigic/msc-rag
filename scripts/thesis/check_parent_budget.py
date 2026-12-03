@@ -9,7 +9,7 @@ pa je poređenje Hit@5 u radu pristrasno u korist Parent. Ova skripta računa:
                  (≤ 5 × 400 znakova)
 uz McNemar test za parove. Glavni kod se ne mijenja.
 
-  CHROMA_PATH=<kb6>/chroma PARENT_STORE_PATH=<kb6>/store venv/bin/python check_parent_budget.py
+  CHROMA_PATH=<kb6>/chroma PARENT_STORE_PATH=<kb6>/store venv/bin/python scripts/thesis/check_parent_budget.py
 """
 import sys
 sys.path.insert(0, ".")

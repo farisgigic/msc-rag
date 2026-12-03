@@ -3,7 +3,7 @@ Dijagnostika eksperimenta skaliranja: iz kojih dokumenata dolaze top-5 rezultati
 (originalnih 6 dokumenata, ostali pravilnici, kurikulumi PDF/HTML) i koliko je relevantnih chunkova
 istisnuto novim dokumentima. Original fusion; zadano Naive RAG, bs pitanja s korekcijom.
 
-  venv/bin/python diag_full_kb.py --model minilm --alpha 0.5
+  venv/bin/python scripts/thesis/diag_full_kb.py --model minilm --alpha 0.5
 Izlaz: results/full_kb/diag_<model>_<rag_type>_a<alpha>_<variant>.csv (jedan red po pitanju) i sažetak u ispisu.
 """
 import argparse

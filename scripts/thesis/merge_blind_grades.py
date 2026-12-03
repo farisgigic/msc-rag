@@ -1,5 +1,5 @@
 """Prenosi ručne ocjene iz results/grading_sheet_blind.csv u results/grading_sheet.csv (po row_id).
-Pokretanje:  venv/bin/python merge_blind_grades.py [putanja_do_ocijenjenog_csv]"""
+Pokretanje:  venv/bin/python scripts/thesis/merge_blind_grades.py [putanja_do_ocijenjenog_csv]"""
 import sys
 import pandas as pd
 VALID = {"correct", "partial", "incorrect", "refused", ""}

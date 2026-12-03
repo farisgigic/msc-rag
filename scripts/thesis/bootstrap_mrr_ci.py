@@ -1,7 +1,7 @@
 """Paired MRR differences with 95% percentile bootstrap CIs (10,000 resamples of questions).
 
 Reads results/retrieval_runs.csv (answerable questions only) and writes
-results/tables/mrr_diff_bootstrap_ci.csv. Run from chatbot/: venv/bin/python bootstrap_mrr_ci.py
+results/tables/mrr_diff_bootstrap_ci.csv. Run from chatbot/: venv/bin/python scripts/thesis/bootstrap_mrr_ci.py
 """
 import numpy as np
 import pandas as pd

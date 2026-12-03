@@ -18,7 +18,6 @@ Primjeri:
 
 import re
 import unicodedata
-from pathlib import Path
 
 from rapidfuzz import process, fuzz
 

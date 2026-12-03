@@ -5,12 +5,12 @@ Ponavlja eksperimente A (bs pitanja, naive/parent × α) i C (en pitanja) na ind
 za svaki embedding model u zasebnom ChromaDB direktoriju. BM25, chunking i parent store su identični.
 Pored originalne fuzije računa i fuziju sa usklađenom normalizacijom (vidi check_fusion_normalization.py).
 
-  venv/bin/python run_multilingual_retrieval.py --model e5 --build     # indeks + retrieval
-  venv/bin/python run_multilingual_retrieval.py --model minilm         # samo retrieval
+  venv/bin/python scripts/thesis/run_multilingual_retrieval.py --model e5 --build     # indeks + retrieval
+  venv/bin/python scripts/thesis/run_multilingual_retrieval.py --model minilm         # samo retrieval
 Rezultati: results/multilingual/<model>.csv (jedan red po pitanju i konfiguraciji).
 
 Eksperiment skaliranja (puna baza: 44 PDF-a + 123 HTML stranice kurikuluma):
-  venv/bin/python run_multilingual_retrieval.py --model bgem3 --build --kb kb_full --html --out results/full_kb \
+  venv/bin/python scripts/thesis/run_multilingual_retrieval.py --model bgem3 --build --kb kb_full --html --out results/full_kb \
       --fusion original
 """
 import argparse

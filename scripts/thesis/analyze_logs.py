@@ -8,8 +8,8 @@ Generira:
   - Export CSV za Excel/SPSS
 
 Pokretanje:
-    python analyze_logs.py
-    python analyze_logs.py --before-csv ./data/before_survey.csv --output ./results
+    python scripts/thesis/analyze_logs.py
+    python scripts/thesis/analyze_logs.py --before-csv ./data/before_survey.csv --output ./results
 """
 
 import argparse
