@@ -45,9 +45,8 @@ QUESTION_SETS = {
 }
 # Varijable koje opisuju konfiguraciju (upisuju se u log)
 CONFIG_KEYS = [
-    "RAG_PROFILE", "CHROMA_PATH", "PARENT_STORE_PATH", "EMBEDDING_MODEL", "RAG_TOP_K", "RAG_SIMILARITY_THRESHOLD",
-    "BM25_TOKENIZER", "FUSION", "RERANKER", "RERANK_CANDIDATES", "REFUSAL_MODE", "REFUSAL_THRESHOLD",
-    "PARENT_SCORE", "QUERY_CORRECTION_MODE",
+    "CHROMA_PATH", "PARENT_STORE_PATH", "EMBEDDING_MODEL", "BM25_TOKENIZER", "FUSION", "LANG_ROUTING",
+    "RERANKER", "RERANK_CANDIDATES", "PARENT_SCORE", "REFUSAL_MODE", "REFUSAL_THRESHOLD",
 ]
 
 
@@ -112,8 +111,14 @@ def main():
             for q in json.load(f)["questions"]:
                 questions.append({**q, "set": set_name})
 
+    import rag_engine
+    from embeddings import read_index_meta
     engine = RAGEngine(alpha=args.alpha, use_query_correction=not args.no_correction)
-    config = {k: os.getenv(k, "") for k in CONFIG_KEYS}
+    # Efektivne vrijednosti (nakon .env, defaulta i RAG_PROFILE)
+    config = {"RAG_PROFILE": os.getenv("RAG_PROFILE", "current"),
+              **{k: str(getattr(rag_engine, k, os.getenv(k, ""))) for k in CONFIG_KEYS},
+              "CHUNKING (indeks)": read_index_meta(rag_engine.PARENT_STORE_PATH).get("chunking", "?"),
+              "top_k": str(engine.top_k)}
     print(f"[eval] {args.config}: " + ", ".join(f"{k}={v}" for k, v in config.items() if v), flush=True)
 
     rows = []

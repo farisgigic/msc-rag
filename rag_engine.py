@@ -79,6 +79,17 @@ FUSION_CANDIDATES = int(setting("FUSION_CANDIDATES", "50", paper="20"))  # kandi
 # on = engleski upit ide samo kroz vektorsku granu (alpha=1) i bez fuzzy korekcije,
 # jer je BM25 nad bosanskim pravilnicima za EN upit šum (eksperiment G u radu)
 LANG_ROUTING = setting("LANG_ROUTING", "on", paper="off")
+# Cross-encoder reranker nad RERANK_CANDIDATES kandidata iz fuzije → top_k
+RERANKER_MODELS = {"bge-v2-m3": "BAAI/bge-reranker-v2-m3"}
+RERANKER = setting("RERANKER", "bge-v2-m3", paper="none")
+RERANK_CANDIDATES = int(setting("RERANK_CANDIDATES", "30", paper="30"))
+RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", os.getenv("EMBEDDING_DEVICE", "cpu"))
+# Skor parenta: top = skor najboljeg childa za sve parente (rad) | max | sum skorova njegove djece
+PARENT_SCORE = setting("PARENT_SCORE", "max", paper="top")
+# Odbijanje: retrieval_threshold = RAG_SIMILARITY_THRESHOLD na weighted skoru (rad)
+#            reranker_threshold  = odbij ako je najbolji reranker skor < REFUSAL_THRESHOLD
+REFUSAL_MODE = setting("REFUSAL_MODE", "reranker_threshold", paper="retrieval_threshold")
+REFUSAL_THRESHOLD = float(setting("REFUSAL_THRESHOLD", "0.009", paper="0.0"))  # scripts/calibrate_refusal.py
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
@@ -94,6 +105,41 @@ PRAVILA:
 5. Budi sažet, prijatan i precizan.
 6. Ako postoji višestruka relevantna informacija, strukturiraj odgovor u tačkama.
 """
+
+# ── Prompt v2: citati [n], razlike po ciklusu, jezik pitanja (PROMPT_VERSION=v1 → prompt iz rada) ──
+PROMPT_VERSION = setting("PROMPT_VERSION", "v1", paper="v1")  # v2 se uključuje nakon eval_generation
+
+REFUSAL_BS = ("Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: "
+              "studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.")
+REFUSAL_EN = ("Unfortunately, I do not have that information in my knowledge base. Please contact the "
+              "Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400.")
+
+SYSTEM_PROMPT_V2 = f"""Ti si AI asistent Internacionalnog Burč univerziteta (IBU) u Sarajevu.
+Pomažeš studentima s pitanjima o studiranju, pravilima studija, ispitima, stipendijama, studijskim programima i administrativnim procedurama.
+
+PRAVILA:
+1. Odgovaraj ISKLJUČIVO na osnovu priloženih izvora [1], [2], ... Ne koristi opće znanje.
+2. Iza svake tvrdnje navedi broj izvora iz kojeg potiče, npr. [1] ili [2][3]. Navodi samo izvore koji zaista sadrže tu informaciju.
+3. Ako izvori ne sadrže odgovor, ne pogađaj — odgovori samo: "{REFUSAL_BS}"
+   Ako je pitanje na engleskom, odgovori samo: "{REFUSAL_EN}"
+4. Nikad ne izmišljaj datume, iznose, rokove, procente, kontakte ili procedure.
+5. Pravila se razlikuju po ciklusu studija (prvi ciklus = bachelor, drugi = master, treći = doktorski) i po studijskom programu. Ako pitanje ne navodi ciklus ili program, a izvori za različite cikluse/programe kažu različito, navedi svaku varijantu posebno (npr. "Za prvi ciklus ... [1]; za drugi ciklus ... [3]"). Ako se izvori međusobno razlikuju, istakni razliku.
+6. Odgovaraj na jeziku pitanja: na bosanskom ako je pitanje na bosanskom, na engleskom ako je na engleskom — i kad su izvori na drugom jeziku.
+7. Budi sažet i precizan; više stavki strukturiraj u tačkama.
+"""
+
+
+def source_label(doc: Document) -> str:
+    """Čitljiv izvor: naziv dokumenta, član i stranica (umjesto pune putanje)."""
+    md = doc.metadata
+    title = md.get("doc_title") or Path(str(md.get("filename") or md.get("source") or "IBU")).stem
+    parts = [title]
+    if md.get("article"):
+        parts.append(f"čl. {md['article']}" + (f" ({md['article_title']})" if md.get("article_title") else ""))
+    if md.get("page") is not None and md.get("type") == "pdf":
+        parts.append(f"str. {int(md['page']) + 1}")
+    return ", ".join(parts)
+
 
 ModelType = Literal["groq", "gemini"]
 RAGType = Literal["naive", "parent"]
@@ -309,6 +355,8 @@ class RAGEngine:
         self._bm25_child: Optional[BM25Okapi] = None
         self._bm25_child_docs: list[Document] = []
         self._parent_docs: list[dict] = []
+        self._parent_map: dict[str, dict] = {}
+        self._reranker = None
         self._llm = None
 
     # ── Lazy loaders ──────────────────────────────────────────────────────────
@@ -383,17 +431,34 @@ class RAGEngine:
 
     # ── Retrieval ─────────────────────────────────────────────────────────────
 
+    def _get_reranker(self):
+        if self._reranker is None:
+            from sentence_transformers import CrossEncoder
+            self._reranker = CrossEncoder(RERANKER_MODELS[RERANKER], max_length=512, device=RERANKER_DEVICE)
+        return self._reranker
+
+    def _rerank(self, query: str, results: list[tuple[Document, float]],
+                top_n: int) -> list[tuple[Document, float]]:
+        """Preuređuje kandidate cross-encoderom; skor = sigmoid relevantnosti u [0, 1]."""
+        if RERANKER == "none" or not results:
+            return results[:top_n]
+        pairs = [(query, doc.page_content) for doc, _ in results]
+        scores = self._get_reranker().predict(pairs, batch_size=16, show_progress_bar=False)
+        ranked = sorted(zip(results, scores), key=lambda x: -float(x[1]))
+        return [(doc, float(score)) for (doc, _), score in ranked[:top_n]]
+
     def _retrieve_naive(self, query: str, alpha: float) -> list[tuple[Document, float]]:
         bm25_idx, bm25_docs = self._get_bm25_naive()
-        return hybrid_search(
+        results = hybrid_search(
             query=query,
             vectorstore=self._get_naive_vs(),
             bm25_index=bm25_idx,
             bm25_docs=bm25_docs,
-            top_k=self.top_k,
+            top_k=RERANK_CANDIDATES if RERANKER != "none" else self.top_k,
             alpha=alpha,
             similarity_threshold=self.similarity_threshold,
         )
+        return self._rerank(query, results, self.top_k)
 
     def _retrieve_parent(self, query: str, alpha: float) -> list[tuple[Document, float]]:
         """Pretražuje child chunkove, vraća odgovarajuće parent dokumente."""
@@ -403,32 +468,39 @@ class RAGEngine:
             vectorstore=self._get_child_vs(),
             bm25_index=bm25_idx,
             bm25_docs=bm25_docs,
-            top_k=self.top_k * 2,
+            top_k=RERANK_CANDIDATES if RERANKER != "none" else self.top_k * 2,
             alpha=alpha,
             similarity_threshold=self.similarity_threshold,
         )
+        child_results = self._rerank(query, child_results, len(child_results))
 
         if not child_results:
             return []
 
         top_score = child_results[0][1]
 
-        # Skupi jedinstvene parent_id-ove (zadržavamo redoslijed)
-        seen: set[str] = set()
-        parent_ids: list[str] = []
-        for doc, _ in child_results:
+        # Skor svakog parenta iz skorova njegove djece (redoslijed prvog pojavljivanja čuva se kod jednakih)
+        parent_scores: dict[str, list[float]] = {}
+        for doc, score in child_results:
             pid = doc.metadata.get("parent_id")
-            if pid and pid not in seen:
-                seen.add(pid)
-                parent_ids.append(pid)
-                if len(parent_ids) >= self.top_k:
-                    break
+            if pid:
+                parent_scores.setdefault(pid, []).append(float(score))
+        if PARENT_SCORE == "sum":
+            scored = [(pid, sum(v)) for pid, v in parent_scores.items()]
+        elif PARENT_SCORE == "max":
+            scored = [(pid, max(v)) for pid, v in parent_scores.items()]
+        else:  # "top" — ponašanje iz rada
+            scored = [(pid, top_score) for pid in parent_scores]
+        if PARENT_SCORE != "top":
+            scored.sort(key=lambda x: -x[1])  # stabilno: jednaki zadržavaju redoslijed
+        scored = scored[: self.top_k]
 
         # Dohvati parent sadržaje
-        parent_map = {p["id"]: p for p in self._get_parent_docs()}
+        if not self._parent_map:
+            self._parent_map = {p["id"]: p for p in self._get_parent_docs()}
         result_docs: list[tuple[Document, float]] = []
-        for pid in parent_ids:
-            entry = parent_map.get(pid)
+        for pid, score in scored:
+            entry = self._parent_map.get(pid)
             if entry:
                 metadata = dict(entry.get("metadata", {"source": "IBU"}))
                 metadata["parent_id"] = pid
@@ -437,7 +509,7 @@ class RAGEngine:
                         page_content=entry["content"],
                         metadata=metadata,
                     ),
-                    top_score,
+                    score,
                 ))
         return result_docs
 
@@ -449,8 +521,14 @@ class RAGEngine:
     def retrieve(self, query: str) -> list[tuple[Document, float]]:
         _, alpha = self._routed(query)
         if self.rag_type == "parent":
-            return self._retrieve_parent(query, alpha)
-        return self._retrieve_naive(query, alpha)
+            results = self._retrieve_parent(query, alpha)
+        else:
+            results = self._retrieve_naive(query, alpha)
+        # Odbijanje na skoru rerankera (prazna lista → fallback poruka u query())
+        if (REFUSAL_MODE == "reranker_threshold" and RERANKER != "none" and results
+                and results[0][1] < REFUSAL_THRESHOLD):
+            return []
+        return results
 
     def correct_and_retrieve(
         self, question: str
@@ -469,6 +547,11 @@ class RAGEngine:
     def build_context(self, docs_with_scores: list[tuple[Document, float]]) -> str:
         if not docs_with_scores:
             return ""
+        if PROMPT_VERSION == "v2":
+            return "\n\n---\n\n".join(
+                f"[{i}] {source_label(doc)}\n{doc.page_content}"
+                for i, (doc, _) in enumerate(docs_with_scores, 1)
+            )
         parts = []
         for i, (doc, _) in enumerate(docs_with_scores, 1):
             src = doc.metadata.get("source", "IBU")
@@ -521,7 +604,8 @@ class RAGEngine:
         source_docs = [
             {
                 "source": doc.metadata.get("source", ""),
-                "category": doc.metadata.get("category", ""),
+                "label": source_label(doc),
+                "category": doc.metadata.get("category") or doc.metadata.get("doc_type", ""),
                 "score": round(float(score), 4),
                 "type": doc.metadata.get("type", ""),
                 "doc_id": doc_key(doc),
@@ -529,20 +613,25 @@ class RAGEngine:
             for doc, score in results
         ]
 
+        system_prompt = SYSTEM_PROMPT_V2 if PROMPT_VERSION == "v2" else SYSTEM_PROMPT
         if fallback:
-            answer = (
-                "Nažalost, nemam relevantnu informaciju u bazi znanja za ovo pitanje. "
-                "Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba "
-                "ili tel: +387 33 944 400."
-            )
-            prompt_tokens = count_tokens(SYSTEM_PROMPT + question, self.model)
+            if PROMPT_VERSION == "v2":
+                answer = REFUSAL_EN if detect_language(question) == "en" else REFUSAL_BS
+            else:
+                answer = (
+                    "Nažalost, nemam relevantnu informaciju u bazi znanja za ovo pitanje. "
+                    "Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba "
+                    "ili tel: +387 33 944 400."
+                )
+            prompt_tokens = count_tokens(system_prompt + question, self.model)
             completion_tokens = count_tokens(answer, self.model)
         else:
-            user_message = f"Kontekst:\n{context}\n\nPitanje studenta: {question}"
-            prompt_tokens = count_tokens(SYSTEM_PROMPT + user_message, self.model)
+            label = "Izvori" if PROMPT_VERSION == "v2" else "Kontekst"
+            user_message = f"{label}:\n{context}\n\nPitanje studenta: {question}"
+            prompt_tokens = count_tokens(system_prompt + user_message, self.model)
 
             messages = [
-                SystemMessage(content=SYSTEM_PROMPT),
+                SystemMessage(content=system_prompt),
                 HumanMessage(content=user_message),
             ]
             completion_tokens = None

@@ -128,3 +128,33 @@ Korak 4 (A1–A6): re-ingest `CHUNKING=structural` (chunking.py): čišćenje Py
 | parent | bs | 0.550 | 0.825 | 0.875 | 0.686 | 0.639 | 0.875 | 0.000 (30) | 0.000 | 126 | 0.112 [-0.011, +0.238] | 0.1 | 0.0 |
 | parent | en | 0.650 | 0.800 | 0.825 | 0.713 | 0.665 | 0.825 | 0.000 (30) | 0.000 | 122 | 0.149 [+0.052, +0.258] | 0.2 | 0.0 |
 | parent | typo | 0.600 | 0.800 | 0.875 | 0.704 | 0.648 | 0.875 | 0.000 (10) | 0.000 | 126 | 0.161 [+0.052, +0.277] | 0.175 | 0.0 |
+
+## step5_rerank — 2026-12-03 16:56
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_v2/chroma`, `PARENT_STORE_PATH=kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=30`, `PARENT_SCORE=max`, `CHUNKING (indeks)=structural`, `top_k=5`, `REFUSAL_MODE=none`, α=0.5, korekcija=on, poređenje: `step4_structural`
+
+Korak 5 (D2 + D3): cross-encoder `BAAI/bge-reranker-v2-m3` nad 30 kandidata iz RRF → top 5 (naive: chunkovi; parent: child chunkovi, pa skor parenta = max skora djece). Reranker na CPU-u (MPS: out of memory). **Latencija p50 naive 4,8 s / parent 2,3 s** (bez rerankera ~0,11 s) — najveća cijena cijele optimizacije. **Usvojeno** zbog najvećeg dobitka (naive bs Hit@1 0,575 → 0,875). D3 (skor parenta) sam po sebi ne mijenja rang bez rerankera (max skor djece = redoslijed prvog pojavljivanja), samo skor.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.875 | 0.925 | 0.925 | 0.896 | 0.812 | 0.925 | 0.000 (30) | 0.000 | 4798 | 0.188 [+0.069, +0.307] | 0.3 | 0.0 |
+| naive | en | 0.575 | 0.750 | 0.800 | 0.674 | 0.622 | 0.800 | 0.000 (30) | 0.000 | 4825 | 0.094 [-0.007, +0.200] | 0.1 | 0.0 |
+| naive | typo | 0.850 | 0.925 | 0.925 | 0.883 | 0.806 | 0.925 | 0.000 (10) | 0.000 | 4785 | 0.205 [+0.070, +0.338] | 0.275 | 0.0 |
+| parent | bs | 0.800 | 0.900 | 0.900 | 0.846 | 0.756 | 0.900 | 0.000 (30) | 0.000 | 2293 | 0.16 [+0.033, +0.288] | 0.25 | 0.0 |
+| parent | en | 0.650 | 0.825 | 0.825 | 0.733 | 0.679 | 0.825 | 0.000 (30) | 0.000 | 2246 | 0.02 [-0.059, +0.103] | 0.0 | 0.0 |
+| parent | typo | 0.800 | 0.900 | 0.900 | 0.846 | 0.756 | 0.900 | 0.000 (10) | 0.000 | 2303 | 0.142 [+0.017, +0.268] | 0.2 | 0.0 |
+
+## step6_refusal — 2026-12-03 16:56
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_v2/chroma`, `PARENT_STORE_PATH=kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=30`, `PARENT_SCORE=max`, `CHUNKING (indeks)=structural`, `top_k=5`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, α=0.5, korekcija=on, poređenje: `step5_rerank`
+
+Korak 6 (F1/F3): `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009` — prag biran 2-fold CV (200 podjela po pitanju) kao najveći recall odbijanja uz lažno odbijanje ≤ 5 % na trening polovini (`scripts/calibrate_refusal.py --max-false-refusal 0.05`). CV procjena (test polovine, naive): bs odbijanje 0,29 / lažno 0,05; en 0,53 / 0,10; typo 0,61 / 0,05. Kriterij balansirane tačnosti dao bi prag 0,13 (bs 0,57 odbijanja uz 0,18 lažnog) — odbačeno kao preagresivno za studentsku podršku. Lažna odbijanja su pitanja gdje JE pronađen relevantan chunk (Hit@5=1), ali mu reranker daje nizak skor — prag na rerankeru je zato samo prva kapija; druga je pravilo odbijanja u promptu v2 (korak 7). Tabela ispod je deterministički izvedena iz step5_rerank (odbijeno ⇔ top_score < 0,009; odbijeno pitanje s odgovorom računa se kao promašaj) — potvrđuje se finalnim runom.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.850 | 0.900 | 0.900 | 0.871 | 0.796 | 0.900 | 0.267 (30) | 0.025 | 4798 | -0.025 [-0.075, +0.000] | -0.025 | 0.267 |
+| naive | en | 0.575 | 0.725 | 0.775 | 0.661 | 0.612 | 0.775 | 0.533 (30) | 0.100 | 4825 | -0.012 [-0.037, +0.000] | 0.0 | 0.533 |
+| naive | typo | 0.850 | 0.900 | 0.900 | 0.871 | 0.796 | 0.900 | 0.600 (10) | 0.025 | 4785 | -0.012 [-0.037, +0.000] | 0.0 | 0.6 |
+| parent | bs | 0.775 | 0.875 | 0.875 | 0.821 | 0.741 | 0.875 | 0.333 (30) | 0.025 | 2293 | -0.025 [-0.075, +0.000] | -0.025 | 0.333 |
+| parent | en | 0.625 | 0.800 | 0.800 | 0.708 | 0.664 | 0.800 | 0.600 (30) | 0.050 | 2246 | -0.025 [-0.075, +0.000] | -0.025 | 0.6 |
+| parent | typo | 0.775 | 0.875 | 0.875 | 0.821 | 0.741 | 0.875 | 0.700 (10) | 0.025 | 2303 | -0.025 [-0.075, +0.000] | -0.025 | 0.7 |
