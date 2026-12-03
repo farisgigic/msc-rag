@@ -40,6 +40,8 @@ EMBEDDING_MODEL = embedding_model()
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
 BM25_TOKENIZER = setting("BM25_TOKENIZER", "stemmed", paper="whitespace")
+# fixed = 800/2000/400 znakova po stranici (rad) | structural = članovi + čišćenje (chunking.py)
+CHUNKING = setting("CHUNKING", "structural", paper="fixed")
 
 NAIVE_SPLITTER = RecursiveCharacterTextSplitter(
     chunk_size=800, chunk_overlap=150,
@@ -196,10 +198,69 @@ def build_all(all_documents: list[Document], chroma_path: str, parent_store_path
     print(f"  {len(parent_docs)} parent dokumenata sačuvano u parents.json")
 
     write_index_meta(parent_store_path, embedding_model=EMBEDDING_MODEL, bm25_tokenizer=BM25_TOKENIZER,
-                     n_naive=len(naive_chunks), n_child=len(child_chunks), n_parent=len(parent_docs))
+                     chunking="fixed", n_naive=len(naive_chunks), n_child=len(child_chunks),
+                     n_parent=len(parent_docs))
 
     elapsed = time.time() - start
     print(f"\n  Ukupno vrijeme indeksiranja: {elapsed:.1f}s")
+
+
+EMBED_BATCH = 256
+
+
+def _free_device_memory() -> None:
+    try:
+        import torch
+        if torch.backends.mps.is_available():
+            torch.mps.empty_cache()
+    except Exception:
+        pass
+
+
+def build_all_structural(data_dir: Path, chroma_path: str, parent_store_path: str,
+                         extra_docs: list[Document] | None = None) -> None:
+    """CHUNKING=structural: članovi, čišćenje PDF-a, zaglavlja i metapodaci (chunking.py)."""
+    from chunking import build_structural
+
+    naive_chunks, parent_data, child_chunks = build_structural(
+        str(data_dir / "pravilnici"), str(data_dir / "faq_html"))
+    # FAQ (samo uz --include-faq): jedan unos = jedan chunk u sve tri kolekcije
+    for i, doc in enumerate(extra_docs or []):
+        pid = f"faq_{doc.metadata.get('doc_id') or i}"
+        doc.metadata.update(chunk_id=pid, parent_id=pid)
+        naive_chunks.append(Document(page_content=doc.page_content, metadata=dict(doc.metadata), id=pid))
+        child_chunks.append(Document(page_content=doc.page_content, metadata=dict(doc.metadata), id=pid))
+        parent_data.append({"id": pid, "content": doc.page_content, "metadata": dict(doc.metadata)})
+
+    print(f"\nKreiram embeddings: {EMBEDDING_MODEL}")
+    embeddings = HuggingFaceEmbeddings(**embedding_kwargs(EMBEDDING_MODEL))
+    for path in [chroma_path, parent_store_path]:
+        if Path(path).exists():
+            shutil.rmtree(path)
+            print(f"  Obrisana stara baza: {path}")
+    Path(parent_store_path).mkdir(parents=True, exist_ok=True)
+    start = time.time()
+
+    for name, chunks in [(NAIVE_COLLECTION, naive_chunks), (CHILD_COLLECTION, child_chunks)]:
+        print(f"\n[{name}] {len(chunks)} chunkova — embedding...")
+        store = Chroma(persist_directory=chroma_path, collection_name=name, embedding_function=embeddings)
+        # Serije: cijela kolekcija odjednom ne stane u MPS memoriju (BGE-M3)
+        for i in range(0, len(chunks), EMBED_BATCH):
+            batch = chunks[i:i + EMBED_BATCH]
+            store.add_documents(batch, ids=[d.metadata["chunk_id"] for d in batch])
+            _free_device_memory()
+            print(f"  {min(i + EMBED_BATCH, len(chunks))}/{len(chunks)} ({time.time() - start:.0f}s)", flush=True)
+        print(f"  ChromaDB kolekcija '{name}' kreirana ({time.time() - start:.0f}s).")
+    save_bm25(build_bm25_index(naive_chunks), naive_chunks, Path(parent_store_path) / "bm25_naive.pkl")
+    save_bm25(build_bm25_index(child_chunks), child_chunks, Path(parent_store_path) / "bm25_child.pkl")
+    with open(Path(parent_store_path) / "parents.json", "w", encoding="utf-8") as f:
+        json.dump(parent_data, f, ensure_ascii=False, indent=2)
+    print(f"  BM25 indeksi i {len(parent_data)} parent dokumenata sačuvani.")
+
+    write_index_meta(parent_store_path, embedding_model=EMBEDDING_MODEL, bm25_tokenizer=BM25_TOKENIZER,
+                     chunking="structural", n_naive=len(naive_chunks), n_child=len(child_chunks),
+                     n_parent=len(parent_data))
+    print(f"\n  Ukupno vrijeme indeksiranja: {time.time() - start:.1f}s")
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
@@ -222,6 +283,7 @@ def main():
     print("=" * 55)
 
     all_documents = []
+    print(f"  Chunking: {CHUNKING} | BM25: {BM25_TOKENIZER} | Embedding: {EMBEDDING_MODEL}")
 
     faq_path = data_dir / "faq_ibu.json"
     if not args.include_faq:
@@ -231,6 +293,13 @@ def main():
         all_documents.extend(load_faq_json(str(faq_path)))
     else:
         print(f"\n[1/3] FAQ JSON nije pronađen: {faq_path}")
+
+    if CHUNKING == "structural":
+        print(f"\n[2/3] PDF + HTML (strukturni chunking): {data_dir}")
+        build_all_structural(data_dir, args.chroma_path, args.parent_store_path, extra_docs=all_documents)
+        print("\n Ingestion završen! Pokreni chatbot s: python app.py")
+        print("=" * 55)
+        return
 
     print(f"\n[2/3] PDF pravilnici: {data_dir / 'pravilnici'}")
     all_documents.extend(load_pdfs(str(data_dir / "pravilnici")))

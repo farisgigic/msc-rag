@@ -113,3 +113,18 @@ Korak 3b: RRF α=0.5 + rutiranje po jeziku (EN upit → samo vektorska grana, be
 | parent | bs | 0.450 | 0.650 | 0.750 | 0.574 | 0.534 | 0.750 | 0.000 (30) | 0.000 | 124 | -0.029 [-0.079, +0.014] | -0.075 | 0.0 |
 | parent | en | 0.450 | 0.625 | 0.750 | 0.565 | 0.540 | 0.750 | 0.000 (30) | 0.000 | 120 | 0.521 [+0.388, +0.652] | 0.425 | 0.0 |
 | parent | typo | 0.425 | 0.625 | 0.700 | 0.542 | 0.503 | 0.700 | 0.000 (10) | 0.000 | 125 | -0.035 [-0.084, +0.005] | -0.075 | 0.0 |
+
+## step4_structural — 2026-12-03 16:33
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=kb_v2/chroma`, `PARENT_STORE_PATH=kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=none`, `PARENT_SCORE=top`, `CHUNKING (indeks)=structural`, `top_k=5`, α=0.5, korekcija=on, poređenje: `step3_rrf_langroute`
+
+Korak 4 (A1–A6): re-ingest `CHUNKING=structural` (chunking.py): čišćenje PyPDF teksta (broj stranice, ponovljena zaglavlja/podnožja, TOC stranice, crtice, lažni razmaci u riječima), chunk = član (Član N / Article N; ≤1200 znakova, duži po stavovima), parent = član (≤3000), child = 400; kontekstualno zaglavlje `[dokument › sekcija › Član N (naslov)]`; metapodaci doc_title/doc_type/cycle/program/article/page/lang; stabilni chunk_id kao Chroma ID; dedup unutar fajla. 6.210 naive / 19.641 child / 3.921 parent (ranije 10.337 / 20.197 / 4.826). Sve fraze iz eval seta ostaju dostupne (provjereno prije embedanja). Ingest BGE-M3 na CPU: 30 min (MPS: out of memory). Napomena: naive chunk je sada cijeli član (do ~1.300 znakova umjesto 800) — dio rasta Hit@5 dolazi od većeg chunka. Naive Hit@1 pada (n.s.), Parent jasno raste. **Usvojeno.**
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.575 | 0.800 | 0.925 | 0.708 | 0.663 | 0.925 | 0.000 (30) | 0.000 | 112 | 0.017 [-0.081, +0.122] | -0.05 | 0.0 |
+| naive | en | 0.475 | 0.675 | 0.750 | 0.580 | 0.541 | 0.750 | 0.000 (30) | 0.000 | 110 | -0.038 [-0.154, +0.077] | -0.1 | 0.0 |
+| naive | typo | 0.575 | 0.750 | 0.875 | 0.679 | 0.634 | 0.875 | 0.000 (10) | 0.000 | 113 | -0.012 [-0.116, +0.094] | -0.05 | 0.0 |
+| parent | bs | 0.550 | 0.825 | 0.875 | 0.686 | 0.639 | 0.875 | 0.000 (30) | 0.000 | 126 | 0.112 [-0.011, +0.238] | 0.1 | 0.0 |
+| parent | en | 0.650 | 0.800 | 0.825 | 0.713 | 0.665 | 0.825 | 0.000 (30) | 0.000 | 122 | 0.149 [+0.052, +0.258] | 0.2 | 0.0 |
+| parent | typo | 0.600 | 0.800 | 0.875 | 0.704 | 0.648 | 0.875 | 0.000 (10) | 0.000 | 126 | 0.161 [+0.052, +0.277] | 0.175 | 0.0 |

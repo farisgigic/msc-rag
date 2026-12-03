@@ -19,6 +19,7 @@ venv/
 /parent_docs_store/
 /kb_full/
 /kb6/
+/kb_v2/
 /weaviate_data/
 *.pkl
 *.sqlite3
