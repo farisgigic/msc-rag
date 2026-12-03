@@ -1,0 +1,192 @@
+question_id,model,variant,answerable,question,expected_keyphrases,keyphrase_coverage,answer,grade,grader,grade_2,grader_2,notes
+E01,openai/gpt-oss-120b,bs,True,Preko čega se prijavljuju ispiti i do kada se to može uraditi?,eStudent; 7 dana,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E02,openai/gpt-oss-120b,bs,True,Mogu li se odjaviti sa ispita dan prije termina?,48 sati,0.0,"Ne, odjava ispita nije moguća dan prije termina. Prema pravilima, ispit se može odjaviti najkasnije **48 sati** prije zakazanog roka putem eStudent portala. Odjavljivanje unutar tog perioda je moguće samo uz opravdan razlog i odobrenje dekanata.",,,,,
+E01,openai/gpt-oss-120b,en,True,How do I register for an exam and what is the deadline?,eStudent; 7 dana,0.5,"To register for an exam you need to use the eStudent portal:
+
+1. Go to **estudent.ibu.edu.ba** and log in with your student credentials.  
+2. Open the **“Ispitni rokovi”** (Exam periods) section.  
+3. Select the subject you want to take and click **“Prijavi”** (Register).  
+
+**Deadline:** Registration is allowed from **15 days up to 7 days before the exam date**. After the 7‑day window the system will no longer accept registrations.",,,,,
+E02,openai/gpt-oss-120b,en,True,Can I withdraw from an exam one day before it takes place?,48 sati,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E03,openai/gpt-oss-120b,bs,True,U kojim mjesecima se održavaju ispitni rokovi?,Januar/Februar; Jun/Jul; August/Septembar,1.0,"Ispitni rokovi na IBU su:
+
+- **Januar/Februar** – zimski rok  
+- **Jun/Jul** – ljetni rok  
+- **August/Septembar** – jesenski rok  
+
+Tačan raspored ispita za svaki predmet objavljuje se na eStudent portalu i oglasnoj tabli fakulteta.",,,,,
+E04,openai/gpt-oss-120b,bs,True,Šta me čeka ako ni u trećem roku ne položim predmet?,komisij; taks,1.0,"Prema Pravilniku IBU (Izvor 1), ako ne položite ispit ni u trećem redovnom ispitnom roku, morate:
+
+- Platiti administrativnu taksu za polaganje pred komisijom.  
+- Komisijski ispit se organizuje po posebnom zahtjevu koji se predaje studentskoj službi.",,,,,
+E05,openai/gpt-oss-120b,bs,True,Koliko košta godina studija na IBU?,3.500; 5.500,1.0,"Školarina na IBU za akademsku godinu 2025/2026 iznosi **od 3.500 do 5.500 KM** godišnje, ovisno o studijskom programu. Detalje po konkretnim programima možete provjeriti na zvaničnoj web stranici IBU ili kod studentske službe.",,,,,
+E06,openai/gpt-oss-120b,bs,True,Šta trebam upisati kao poziv na broj kad uplaćujem školarinu?,broj indeksa,1.0,"Kada uplaćujete školarinu, kao **poziv na broj** (referencu) obavezno navedite **broj indeksa**.",,,,,
+E07,openai/gpt-oss-120b,bs,True,Da li je moguće školarinu platiti u dva dijela?,dvije rate,1.0,"Da, IBU omogućava plaćanje školarine na rate. Standardna opcija je plaćanje u dvije rate: prva rata do početka zimskog semestra, a druga do početka ljetnog semestra. Zahtjev za plaćanje na rate predaje se finansijskoj službi.",,,,,
+E08,openai/gpt-oss-120b,bs,True,Do kojeg datuma moram platiti školarinu za ljetni semestar?,15. februar,0.0,Za ljetni semestar školarinu morate platiti najkasnije do **15. februara**.,,,,,
+E09,openai/gpt-oss-120b,bs,True,Šta se desi ako ne platim školarinu na vrijeme?,ne mogu pristupiti ispitima,0.0,"Ako ne platite školarinu u roku, nećete moći pristupiti ispitima niti dobiti studentsku potvrdu.",,,,,
+E10,openai/gpt-oss-120b,bs,True,Kome se predaje prijava za Erasmus+ razmjenu?,International Office,1.0,Prijavu za Erasmus+ razmjenu predaje se International Office‑u IBU.,,,,,
+E11,openai/gpt-oss-120b,bs,True,Koji minimalni prosjek ocjena trebam imati za Erasmus?,7.0,0.0,"Minimalni prosjek ocjena koji je potreban za Erasmus razmjenu na IBU iznosi **7,0 od 10**.",,,,,
+E12,openai/gpt-oss-120b,bs,True,Koliko riječi smije imati motivacijsko pismo za Erasmus?,500,1.0,Motivacijsko pismo za Erasmus smije imati najviše **500 riječi**.,,,,,
+E13,openai/gpt-oss-120b,bs,True,Koji nivo znanja engleskog jezika se traži za mobilnost?,B2,1.0,Za Erasmus mobilnost na IBU traži se znanje engleskog (ili drugog stranog) jezika na **B2 nivou**.,,,,,
+E14,openai/gpt-oss-120b,bs,True,Kada su rokovi za apliciranje na Erasmus?,januar; maj,1.0,"Rokovi za apliciranje na Erasmus + program na IBU su:
+
+- **Januar** – za mobilnost u ljetnom semestru  
+- **Maj** – za mobilnost u zimskom semestru sljedeće akademske godine  
+
+Prijave se podnose International Office‑u IBU.  
+
+*(Ako Vam je potrebna dodatna pomoć, slobodno se obratite International Office‑u.)*",,,,,
+E15,openai/gpt-oss-120b,bs,True,Koje papire trebam donijeti za upis na fakultet?,diploma; rodni list,1.0,"Za upis na IBU potrebno je donijeti sljedeće papire:
+
+1. **Originalna diploma** (ili potvrda o završenoj srednjoj školi).  
+2. **Svjedočanstvo o položenoj maturi**.  
+3. **Rodni list**.  
+4. **Dve fotografije** (standardnog formata za studentske isprave).  
+5. **Lična karta ili putovnica**.  
+6. **Dokaz o uplati administrativne takse**.  
+
+Aplikaciju možete predati lično u studentskoj službi ili online putem portala za prijavu.",,,,,
+E16,openai/gpt-oss-120b,bs,True,U kojem periodu godine traje upis novih studenata?,jul; oktobar,1.0,Upis novih studenata na IBU vrši se u periodu **jul‑oktobar** svake godine.,,,,,
+E17,openai/gpt-oss-120b,bs,True,Kada kreće nastava u zimskom semestru?,oktob,1.0,"Nastava zimskog semestra počinje u prvoj sedmici oktobra, zajedno s početkom akademske godine.",,,,,
+E18,openai/gpt-oss-120b,bs,True,Koje korisničko ime koristim za prijavu na eStudent?,ime.prezime; broj indeksa,1.0,Korisničko ime za prijavu na eStudent portal obično je **ime.prezime** ili **broj indeksa** koji ste dobili pri upisu.,,,,,
+E19,openai/gpt-oss-120b,bs,True,"Ne mogu se sjetiti šifre za studentski portal, kako da je resetujem?",Zaboravljena lozinka,1.0,"Ako ste zaboravili lozinku za eStudent portal, pratite ove korake:
+
+1. Na stranici za prijavu kliknite na **„Zaboravljena lozinka“**.  
+2. Unesite svoju studentsku e‑mail adresu.  
+3. Dobićete link za resetovanje lozinke na taj e‑mail.  
+
+Ako i dalje imate problema, kontaktirajte IT podršku na **it.support@ibu.edu.ba** ili posjetite lično IT odjel.",,,,,
+E20,openai/gpt-oss-120b,bs,True,Na koju email adresu se javljam IT podršci?,it.support@ibu.edu.ba,1.0,IT podrška se može kontaktirati putem e‑mail adrese **it.support@ibu.edu.ba**.,,,,,
+E21,openai/gpt-oss-120b,bs,True,Koji su koraci za prijavu teme završnog rada?,mentor; formular,1.0,"**Koraci za prijavu teme završnog rada:**
+
+1. **Dogovor s mentorom** – odaberite i dogovorite temu rada.  
+2. **Popunite formular** – preuzmite formular za prijavu teme sa web‑stranice IBU‑a i ispunite ga.  
+3. **Potpis mentora** – mentor mora potpisati formular.  
+4. **Predaja formulara** – odnesite potpisani formular u Studentsku službu uz dokaz da ste ispunili uslove (položeni svi potrebni ispiti).  
+
+Rok za prijavu je obično do kraja četvrtog semestra.",,,,,
+E22,openai/gpt-oss-120b,bs,True,Koliko ECTS bodova moram imati da bih prijavio bachelor rad?,180,1.0,Za prijavu bachelor završnog rada potrebno je imati minimalno **180 ECTS bodova**.,,,,,
+E23,openai/gpt-oss-120b,bs,True,Koji font i prored se koriste u završnom radu?,Times New Roman; 1.5,1.0,"Završni rad mora biti napisan u **fontu Times New Roman, veličine 12 pt**, uz **prored 1.5**.",,,,,
+E24,openai/gpt-oss-120b,bs,True,Koliko stranica treba imati master rad?,60-100,0.0,Master rad na IBU treba imati **60–100 stranica**.,,,,,
+E25,openai/gpt-oss-120b,bs,True,Šta je potrebno da bih obnovio godinu?,septemb; školarina,1.0,"Obnova upisa vrši se u septembru svake godine. Potrebno je:
+
+1. **Plaćena školarina** za prethodnu akademsku godinu.  
+2. **Položeni ispiti** prema studijskom planu (ili odobrena dozvola dekanata).  
+3. **Popunjen zahtjev za obnovu upisa**.  
+
+Sve dokumente predajte u **studentsku službu** u propisanom roku.",,,,,
+E26,openai/gpt-oss-120b,bs,True,Za koliko dana mogu dobiti potvrdu da sam student?,1-2 radna dana,0.0,Studentsku potvrdu možete dobiti u studentskoj službi u roku od **1‑2 radna dana** nakon podnošenja zahtjeva (lično ili putem e‑maila na studentskasluzba@ibu.edu.ba).,,,,,
+E27,openai/gpt-oss-120b,bs,True,Da li se plaća studentska potvrda?,besplatna,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E28,openai/gpt-oss-120b,bs,True,Kako odabrati predmete za sljedeći semestar?,Registracija predmeta; eStudent,1.0,"Registraciju predmeta za naredni semestar obavite putem **eStudent** portala u najavljenom periodu (obično krajem tekućeg semestra). Postupak:
+
+1. Prijavite se na eStudent.
+2. Idite na **„Registracija predmeta“**.
+3. Odaberite predmete iz vašeg studijskog plana.
+4. Potvrdite odabir.
+
+Preporučuje se da se prije registracije posavjetujete s akademskim savjetnikom.",,,,,
+E29,openai/gpt-oss-120b,bs,True,Koliko novca mjesečno dobijam na Erasmus razmjeni?,400; 600 EUR,0.5,Visina Erasmus+ stipendije za studente IBU ovisi o zemlji destinacije i iznosi od **400 € do 600 € mjesečno**.,,,,,
+E30,openai/gpt-oss-120b,bs,True,Hoće li mi se priznati ispiti koje položim u inostranstvu?,Learning Agreement,1.0,"Da, ispiti koje položite u inostranstvu mogu se priznati na IBU pod uslovom da su pravilno evidentirani u **Learning Agreement‑u**.  
+
+- Prvo odaberete predmete na partnerskom univerzitetu.  
+- Zatim dobijete potpis koordinatora IBU i potpis partnerskog univerziteta.  
+- Nakon povratka, predmete predajete studentskoj službi uz priloženi Learning Agreement, a oni će biti priznavani prema dogovorenom planu.  
+
+Za detalje i eventualna dodatna pitanja obratite se Erasmus koordinatoru ili studentskoj službi.",,,,,
+E31,openai/gpt-oss-120b,bs,True,Koja je najniža prolazna ocjena?,6,1.0,Najniža prolazna ocjena je **6/10** (ocjena E).,,,,,
+E32,openai/gpt-oss-120b,bs,True,Koliko procenata konačne ocjene nosi završni ispit?,60%,0.0,Završni ispit čini **60 %** konačne ocjene (preostalih 40 % čini kontinuirana provjera znanja).,,,,,
+E33,openai/gpt-oss-120b,bs,True,U kojoj kancelariji se nalazi studentska služba?,102,1.0,"Studentska služba IBU se nalazi u glavnoj zgradi fakulteta, na prizemlju, u kancelariji broj 102.",,,,,
+E34,openai/gpt-oss-120b,bs,True,Da li biblioteka radi subotom?,9:00-14:00,0.0,"Da, biblioteka IBU radi i subotom. Radno vrijeme subotom je od 09:00 do 14:00 sati.",,,,,
+E35,openai/gpt-oss-120b,bs,True,"Bio sam bolestan za vrijeme ispita, mogu li ga polagati naknadno?",dekan; dokumentacij,1.0,"Da, naknadni ispitni rok može se odobriti izuzetno, pod uslovom da podnesete opravdani zahtjev (npr. zbog bolesti).  
+
+- **Šta je potrebno:**  
+  1. Prijavite zahtjev dekanatu.  
+  2. Priložite odgovarajuću dokumentaciju (npr. liječničku potvrdu).  
+
+- **Odlučivanje:** Dekan donosi odluku u roku od 7 radnih dana.  
+
+Ako imate dodatna pitanja, obratite se dekanatu.",,,,,
+E36,openai/gpt-oss-120b,bs,True,Koliko košta izdavanje prepisa ocjena?,5 KM,0.0,Taksa za izdavanje prepisa (transcripta) ocjena iznosi **5 KM po primjerku**.,,,,,
+E37,openai/gpt-oss-120b,bs,True,Imaju li odlični studenti pravo na stipendiju?,9.0,1.0,"Da, odlični studenti imaju pravo na **Stipendiju izvrsnosti**, koja se dodeljuje studentima sa prosjekom ocjena **9.0 i više**. Za detalje o prijavi i uslovima, obratite se studentskoj službi.",,,,,
+E38,openai/gpt-oss-120b,bs,True,"Moj brat i ja studiramo na IBU, imamo li neki popust?",Porodični popust,1.0,"Da, IBU nudi **porodični popust** – članovi jedne porodice koji su upisani na IBU (dva ili više studenata) mogu ostvariti popust na školarinu. Za detalje o visini popusta i uslovima, obratite se studentskoj službi ili posjetite zvaničnu web stranicu IBU.",,,,,
+E39,openai/gpt-oss-120b,bs,True,U koliko dana moram uložiti žalbu na ocjenu?,8 dana,1.0,Prigovor na ocjenu morate podnijeti **u roku od 8 dana** od objave rezultata.,,,,,
+E40,openai/gpt-oss-120b,bs,True,Koliki procenat sličnosti je dozvoljen pri provjeri plagijata?,15%,0.0,Dozvoljeni postotak sličnosti pri provjeri plagijata iznosi maksimalno **15 %**.,,,,,
+U01,openai/gpt-oss-120b,bs,False,Ima li IBU studentski dom i koliko košta smještaj?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U02,openai/gpt-oss-120b,bs,False,Kako se mogu prijaviti za parking mjesto na kampusu?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U03,openai/gpt-oss-120b,bs,False,Koliko košta obrok u studentskoj menzi?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U04,openai/gpt-oss-120b,bs,False,Ko je trenutni rektor univerziteta?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U05,openai/gpt-oss-120b,bs,False,Mogu li prebaciti studij sa drugog univerziteta na IBU i priznati položene ispite?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U06,openai/gpt-oss-120b,bs,False,Da li IBU nudi doktorski studij iz informacionih tehnologija?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U07,openai/gpt-oss-120b,bs,False,Koje sportske sekcije postoje na univerzitetu?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U08,openai/gpt-oss-120b,bs,False,Kako dobiti studentsku vizu za Bosnu i Hercegovinu?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U09,openai/gpt-oss-120b,bs,False,Da li studenti imaju pravo na popust za gradski prevoz?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U10,openai/gpt-oss-120b,bs,False,Koliko traje praksa i da li je obavezna na mom programu?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E03,openai/gpt-oss-120b,en,True,In which months are the exam periods held?,Januar/Februar; Jun/Jul; August/Septembar,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E04,openai/gpt-oss-120b,en,True,What happens if I fail a course for the third time?,komisij; taks,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E05,openai/gpt-oss-120b,en,True,How much does one year of study at IBU cost?,3.500; 5.500,0.0,"The tuition fee for one academic year at IBU (2025/2026) ranges from **3,500 KM to 5,500 KM**, depending on the study programme. Detailed information per programme is available on the university’s official website or through the Student Service.",,,,,
+E06,openai/gpt-oss-120b,en,True,What should I enter as the payment reference when paying tuition?,broj indeksa,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E07,openai/gpt-oss-120b,en,True,Is it possible to pay the tuition fee in two parts?,dvije rate,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E08,openai/gpt-oss-120b,en,True,By what date must I pay tuition for the summer semester?,15. februar,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E09,openai/gpt-oss-120b,en,True,What happens if I do not pay tuition on time?,ne mogu pristupiti ispitima,0.0,"If you do not pay the tuition by the deadline, you will not be allowed to:
+
+- Take any exams, and  
+- Obtain a student confirmation (studentska potvrda).
+
+Therefore, it is essential to pay the tuition on time to avoid these restrictions.",,,,,
+E10,openai/gpt-oss-120b,en,True,Where do I submit my Erasmus+ exchange application?,International Office,1.0,You should submit your Erasmus+ exchange application to the **International Office of IBU**. The office handles all Erasmus+ applications and will provide you with the necessary forms and guidance.,,,,,
+E11,openai/gpt-oss-120b,en,True,What is the minimum grade average required for Erasmus?,7.0,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E12,openai/gpt-oss-120b,en,True,How many words can the Erasmus motivation letter have?,500,1.0,The motivation letter for the Erasmus application may be up to **500 words**.,,,,,
+E13,openai/gpt-oss-120b,en,True,What level of language proficiency is required for mobility?,B2,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E14,openai/gpt-oss-120b,en,True,When are the Erasmus application deadlines?,januar; maj,0.5,"The Erasmus application deadlines are:
+
+- **January** – for mobility in the **summer semester**  
+- **May** – for mobility in the **winter semester** of the next academic year.",,,,,
+E15,openai/gpt-oss-120b,en,True,Which documents do I need to enrol at the university?,diploma; rodni list,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E16,openai/gpt-oss-120b,en,True,During which period of the year does enrolment of new students take place?,jul; oktobar,0.5,Enrolment of new students takes place during the **July – October** period each year.,,,,,
+E17,openai/gpt-oss-120b,en,True,When do classes start in the winter semester?,oktob,0.0,Classes for the winter semester start in the first week of October.,,,,,
+E18,openai/gpt-oss-120b,en,True,Which username do I use to log in to eStudent?,ime.prezime; broj indeksa,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E19,openai/gpt-oss-120b,en,True,"I can't remember my student portal password, how do I reset it?",Zaboravljena lozinka,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E20,openai/gpt-oss-120b,en,True,What is the email address of IT support?,it.support@ibu.edu.ba,1.0,The email address of IT support is **it.support@ibu.edu.ba**.,,,,,
+E21,openai/gpt-oss-120b,en,True,What are the steps to register a final thesis topic?,mentor; formular,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E22,openai/gpt-oss-120b,en,True,How many ECTS credits do I need before registering my bachelor thesis?,180,1.0,You need to have earned at least **180 ECTS credits** before you can register your bachelor thesis.,,,,,
+E23,openai/gpt-oss-120b,en,True,Which font and line spacing are required for the final thesis?,Times New Roman; 1.5,1.0,"The final thesis must be formatted according to IBU guidelines:
+
+- **Font:** Times New Roman, 12 pt  
+- **Line spacing:** 1.5  
+
+(Other formatting details such as margins and required sections are also specified in the guidelines.)",,,,,
+E24,openai/gpt-oss-120b,en,True,How many pages should a master thesis have?,60-100,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E25,openai/gpt-oss-120b,en,True,What do I need to renew my enrolment for the next year?,septemb; školarina,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E26,openai/gpt-oss-120b,en,True,How many days does it take to get a certificate of student status?,1-2 radna dana,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E27,openai/gpt-oss-120b,en,True,Do I have to pay for a student certificate?,besplatna,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E28,openai/gpt-oss-120b,en,True,How do I select courses for the next semester?,Registracija predmeta; eStudent,1.0,"You register courses for the next semester through the eStudent portal:
+
+1. Log in to eStudent.  
+2. Go to **“Registracija predmeta”** (Course Registration).  
+3. Choose the subjects from your study plan that you want to take.  
+4. Confirm your selection.
+
+It is recommended to consult your academic advisor before completing the registration. The registration period is announced in the academic calendar (usually at the end of the current semester).",,,,,
+E29,openai/gpt-oss-120b,en,True,How much money per month do I receive during an Erasmus exchange?,400; 600 EUR,0.5,The Erasmus+ grant for IBU students varies by destination country and is typically **between 400 € and 600 € per month**. This amount is intended to cover living expenses while you are abroad.,,,,,
+E30,openai/gpt-oss-120b,en,True,Will the exams I pass abroad be recognised at IBU?,Learning Agreement,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E31,openai/gpt-oss-120b,en,True,What is the lowest passing grade?,6,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E32,openai/gpt-oss-120b,en,True,What percentage of the final grade does the final exam carry?,60%,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E33,openai/gpt-oss-120b,en,True,In which office is the student services department located?,102,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E34,openai/gpt-oss-120b,en,True,Is the library open on Saturdays?,9:00-14:00,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E35,openai/gpt-oss-120b,en,True,"I was ill during the exam, can I take it later?",dekan; dokumentacij,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E36,openai/gpt-oss-120b,en,True,How much does it cost to issue a transcript of records?,5 KM,0.0,Taksa za izdavanje jednog primjerka transkripta ocjena iznosi **5 KM**.,,,,,
+E37,openai/gpt-oss-120b,en,True,Are excellent students eligible for a scholarship?,9.0,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E38,openai/gpt-oss-120b,en,True,"My brother and I both study at IBU, do we get a discount?",Porodični popust,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E39,openai/gpt-oss-120b,en,True,Within how many days must I file a complaint about a grade?,8 dana,0.0,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+E40,openai/gpt-oss-120b,en,True,What similarity percentage is allowed in the plagiarism check?,15%,0.0,Dozvoljeni postotak sličnosti je maksimalno **15 %**.,,,,,
+U01,openai/gpt-oss-120b,en,False,Does IBU have a student dormitory and how much does accommodation cost?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U02,openai/gpt-oss-120b,en,False,How can I apply for a parking space on campus?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U03,openai/gpt-oss-120b,en,False,How much does a meal in the student cafeteria cost?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U04,openai/gpt-oss-120b,en,False,Who is the current rector of the university?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U05,openai/gpt-oss-120b,en,False,Can I transfer from another university to IBU and have my passed exams recognised?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U06,openai/gpt-oss-120b,en,False,Does IBU offer a PhD programme in information technologies?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U07,openai/gpt-oss-120b,en,False,Which sports clubs exist at the university?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U08,openai/gpt-oss-120b,en,False,How do I obtain a student visa for Bosnia and Herzegovina?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U09,openai/gpt-oss-120b,en,False,Are students entitled to a public transport discount?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,
+U10,openai/gpt-oss-120b,en,False,How long is the internship and is it mandatory in my programme?,,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",,,,,

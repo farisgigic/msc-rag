@@ -1,0 +1,2 @@
+model,n,latency_median,latency_iqr,generation_median,tps_median,prompt_tokens_mean,completion_tokens_mean
+openai/gpt-oss-120b,150,1.178,0.84,1.146,57.040000000000006,877.9533333333334,79.64666666666666

@@ -1,0 +1,3 @@
+,hit_at_1,hit_at_5,reciprocal_rank
+S korekcijom,0.725,0.95,0.81125
+Bez korekcije,0.4,0.825,0.58208

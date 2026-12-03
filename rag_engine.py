@@ -1,0 +1,539 @@
+"""
+rag_engine.py — Hibridni RAG pipeline (ChromaDB Vector + BM25 Lexical Search)
+
+Strategije:
+  - Naive RAG      : hibridna pretraga standardnih chunkova (800 znakova)
+  - Parent-Document: pretražuje child chunkove (400), LLM-u šalje parent (2000)
+
+Modeli:
+  - Groq  : GROQ_MODEL iz .env-a
+  - Gemini: GEMINI_MODEL iz .env-a
+
+Hybrid alpha:
+  0.0 = čisti BM25 | 1.0 = čisti vector | 0.5 = balansiran hibrid
+  Kombinirani score = alpha * vector_score + (1 - alpha) * bm25_score
+"""
+
+import json
+import os
+import threading
+import pickle
+import time
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Literal, Optional
+
+from dotenv import load_dotenv
+from langchain_chroma import Chroma
+from langchain_core.documents import Document
+from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain_groq import ChatGroq
+from langchain_huggingface import HuggingFaceEmbeddings
+from rank_bm25 import BM25Okapi
+
+from tokenizer import count_tokens, estimate_tokens_per_second
+from query_processor import QueryProcessor
+
+load_dotenv()
+
+# Na nekim mrežama DNS vraća IPv6 adrese za googleapis.com, ali IPv6 ruta ne
+# radi: curl se brzo prebaci na IPv4, a Python klijenti (httpx/requests) vise
+# dok ne istekne timeout. FORCE_IPV4=1 tjera sve konekcije na IPv4.
+if os.getenv("FORCE_IPV4", "0") == "1":
+    import socket
+
+    _orig_getaddrinfo = socket.getaddrinfo
+
+    def _ipv4_getaddrinfo(host, port, family=0, *args, **kwargs):
+        return _orig_getaddrinfo(host, port, socket.AF_INET, *args, **kwargs)
+
+    socket.getaddrinfo = _ipv4_getaddrinfo
+
+# ── Konstante ─────────────────────────────────────────────────────────────────
+
+CHROMA_PATH = os.getenv("CHROMA_PATH", "./chroma_db")
+PARENT_STORE_PATH = os.getenv("PARENT_STORE_PATH", "./parent_docs_store")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+# Provajderi povremeno gase modele (llama-3.3-70b-versatile i gemini-2.0-flash
+# više nisu dostupni), pa se imena modela čitaju iz .env-a.
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
+LLM_TIMEOUT = float(os.getenv("LLM_TIMEOUT", "90"))  # sekunde po pozivu
+MODEL_NAMES = {"groq": GROQ_MODEL, "gemini": GEMINI_MODEL}
+# Oba modela "razmišljaju" prije odgovora; nivo se fiksira radi fer i ponovljivog
+# poređenja latencije (prazna vrijednost = podrazumijevano ponašanje provajdera).
+GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")
+GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
+
+NAIVE_COLLECTION = "ibu_naive"
+CHILD_COLLECTION = "ibu_child"
+
+SYSTEM_PROMPT = """Ti si AI asistent Internacionalnog Burch Univerziteta (IBU) u Sarajevu.
+Tvoj zadatak je pomagati studentima odgovarajući na njihova pitanja o studiranju, ispitima, školarini, Erasmusu i općim administrativnim temama.
+
+PRAVILA:
+1. Odgovaraj ISKLJUČIVO na osnovu priloženog konteksta ispod.
+2. Ako odgovor nije u kontekstu, reci: "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+3. Nikad ne izmišljaj datume, iznose, kontakte ili procedure koje nisu u kontekstu.
+4. Odgovaraj na istom jeziku na kojem je postavljeno pitanje (bosanski ili engleski).
+5. Budi sažet, prijatan i precizan.
+6. Ako postoji višestruka relevantna informacija, strukturiraj odgovor u tačkama.
+"""
+
+ModelType = Literal["groq", "gemini"]
+RAGType = Literal["naive", "parent"]
+
+
+# ── Dataclass rezultata ────────────────────────────────────────────────────────
+
+@dataclass
+class RAGResult:
+    """Rezultat RAG upita — svi metapodaci za evaluaciju teze."""
+    answer: str
+    response_time: float
+    retrieved_chunks: int
+    top_similarity_score: float
+    source_documents: list[dict] = field(default_factory=list)
+    fallback_used: bool = False
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    model_name: str = ""
+    rag_type: str = "naive"
+    alpha: float = 0.5
+    tokens_per_second: float = 0.0
+    query_corrections: list = field(default_factory=list)
+    # ── Polja za eksperimente ──
+    corrected_query: str = ""
+    retrieved_ids: list[str] = field(default_factory=list)   # doc_id (ili parent_id) po rangu
+    retrieval_time: float = 0.0     # sekunde: korekcija upita + pretraga
+    generation_time: float = 0.0    # sekunde: samo LLM poziv
+    token_source: str = ""          # 'api' (usage_metadata) | 'local_estimate'
+    error: str = ""                 # prazno ako je LLM poziv uspio
+
+
+def doc_key(doc: Document) -> str:
+    """Stabilan identifikator chunka: doc_id (FAQ), inače izvor + stranica, inače parent_id."""
+    md = doc.metadata
+    if md.get("doc_id"):
+        return str(md["doc_id"])
+    if md.get("filename") or md.get("source"):
+        page = md.get("page")
+        base = md.get("filename") or md.get("source")
+        return f"{base}#p{page}" if page is not None else str(base)
+    return str(md.get("parent_id", ""))
+
+
+# ── Hybridna pretraga ──────────────────────────────────────────────────────────
+
+def _normalize(scores: list[float]) -> list[float]:
+    """Min-max normalizacija na [0, 1]."""
+    if not scores:
+        return scores
+    mn, mx = min(scores), max(scores)
+    if mx == mn:
+        return [1.0] * len(scores)
+    return [(s - mn) / (mx - mn) for s in scores]
+
+
+def hybrid_search(
+    query: str,
+    vectorstore: Chroma,
+    bm25_index: BM25Okapi,
+    bm25_docs: list[Document],
+    top_k: int,
+    alpha: float,
+    similarity_threshold: float,
+) -> list[tuple[Document, float]]:
+    """
+    Hibridna pretraga: kombinuje ChromaDB vector i BM25 leksički skor.
+
+    score = alpha * vector_score + (1 - alpha) * bm25_score
+    """
+    n = len(bm25_docs)
+    k_fetch = min(n, max(top_k * 4, 20))
+
+    # ── Vector search ─────────────────────────────────────────────────────
+    vector_results = vectorstore.similarity_search_with_relevance_scores(
+        query, k=k_fetch
+    )
+    # Mapa: page_content → (doc, vector_score)
+    vector_map: dict[str, tuple[Document, float]] = {}
+    for doc, score in vector_results:
+        vector_map[doc.page_content] = (doc, max(0.0, float(score)))
+
+    # ── BM25 search ───────────────────────────────────────────────────────
+    tokenized_query = query.lower().split()
+    bm25_raw = bm25_index.get_scores(tokenized_query)
+    bm25_norm = _normalize(list(bm25_raw))
+
+    # Mapa: page_content → bm25_norm_score
+    bm25_map: dict[str, tuple[Document, float]] = {
+        doc.page_content: (doc, bm25_norm[i])
+        for i, doc in enumerate(bm25_docs)
+    }
+
+    # ── Kombiniraj skorove ────────────────────────────────────────────────
+    all_contents = set(vector_map.keys()) | set(bm25_map.keys())
+    combined: list[tuple[Document, float]] = []
+
+    for content in all_contents:
+        v_doc, v_score = vector_map.get(content, (None, 0.0))
+        b_doc, b_score = bm25_map.get(content, (None, 0.0))
+        doc = v_doc or b_doc
+        if doc is None:
+            continue
+        score = alpha * v_score + (1.0 - alpha) * b_score
+        combined.append((doc, score))
+
+    # Sortiraj po kombiniranom skoru
+    combined.sort(key=lambda x: x[1], reverse=True)
+
+    # Filtriraj po thresholdu i vrati top_k
+    filtered = [(doc, score) for doc, score in combined if score >= similarity_threshold]
+    return filtered[:top_k]
+
+
+# ── RAGEngine ──────────────────────────────────────────────────────────────────
+
+class RAGEngine:
+    """
+    Hibridni RAG engine (ChromaDB + BM25).
+
+    Parametri:
+        model:      'groq' ili 'gemini'
+        rag_type:   'naive' ili 'parent'
+        alpha:      0.0 = BM25 | 1.0 = vector | 0.5 = hibrid
+    """
+
+    def __init__(
+        self,
+        model: ModelType = "groq",
+        rag_type: RAGType = "naive",
+        alpha: float = 0.5,
+        top_k: int = 5,
+        similarity_threshold: float = 0.3,
+        use_query_correction: bool = True,
+    ):
+        self.model = model
+        self.use_query_correction = use_query_correction
+        self.rag_type = rag_type
+        self.alpha = alpha
+        self.top_k = int(os.getenv("RAG_TOP_K", top_k))
+        self.similarity_threshold = float(
+            os.getenv("RAG_SIMILARITY_THRESHOLD", similarity_threshold)
+        )
+
+        self._query_processor = QueryProcessor(chroma_path=CHROMA_PATH)
+        self._embeddings: Optional[HuggingFaceEmbeddings] = None
+        self._naive_vs: Optional[Chroma] = None
+        self._child_vs: Optional[Chroma] = None
+        self._bm25_naive: Optional[BM25Okapi] = None
+        self._bm25_naive_docs: list[Document] = []
+        self._bm25_child: Optional[BM25Okapi] = None
+        self._bm25_child_docs: list[Document] = []
+        self._parent_docs: list[dict] = []
+        self._llm = None
+
+    # ── Lazy loaders ──────────────────────────────────────────────────────────
+
+    def _get_embeddings(self) -> HuggingFaceEmbeddings:
+        if self._embeddings is None:
+            self._embeddings = HuggingFaceEmbeddings(
+                model_name=EMBEDDING_MODEL,
+                model_kwargs={"device": "cpu"},
+                encode_kwargs={"normalize_embeddings": True},
+            )
+        return self._embeddings
+
+    def _get_naive_vs(self) -> Chroma:
+        if self._naive_vs is None:
+            self._naive_vs = Chroma(
+                persist_directory=CHROMA_PATH,
+                collection_name=NAIVE_COLLECTION,
+                embedding_function=self._get_embeddings(),
+            )
+        return self._naive_vs
+
+    def _get_child_vs(self) -> Chroma:
+        if self._child_vs is None:
+            self._child_vs = Chroma(
+                persist_directory=CHROMA_PATH,
+                collection_name=CHILD_COLLECTION,
+                embedding_function=self._get_embeddings(),
+            )
+        return self._child_vs
+
+    def _get_bm25_naive(self) -> tuple[BM25Okapi, list[Document]]:
+        if self._bm25_naive is None:
+            path = Path(PARENT_STORE_PATH) / "bm25_naive.pkl"
+            with open(path, "rb") as f:
+                data = pickle.load(f)
+            self._bm25_naive = data["index"]
+            self._bm25_naive_docs = data["docs"]
+        return self._bm25_naive, self._bm25_naive_docs
+
+    def _get_bm25_child(self) -> tuple[BM25Okapi, list[Document]]:
+        if self._bm25_child is None:
+            path = Path(PARENT_STORE_PATH) / "bm25_child.pkl"
+            with open(path, "rb") as f:
+                data = pickle.load(f)
+            self._bm25_child = data["index"]
+            self._bm25_child_docs = data["docs"]
+        return self._bm25_child, self._bm25_child_docs
+
+    def _get_parent_docs(self) -> list[dict]:
+        if not self._parent_docs:
+            store_file = Path(PARENT_STORE_PATH) / "parents.json"
+            if store_file.exists():
+                with open(store_file, encoding="utf-8") as f:
+                    self._parent_docs = json.load(f)
+        return self._parent_docs
+
+    def _get_llm(self):
+        if self._llm is None:
+            if self.model == "groq":
+                self._llm = ChatGroq(
+                    groq_api_key=os.getenv("GROQ_API_KEY"),
+                    model_name=GROQ_MODEL,
+                    temperature=0.2,
+                    max_tokens=1024,
+                    reasoning_effort=GROQ_REASONING_EFFORT or None,
+                    reasoning_format="hidden",
+                    # Bez skrivenih ponavljanja: latencija = jedan pokušaj.
+                    # Ponavljanja radi run_experiments.py eksplicitno.
+                    max_retries=0,
+                )
+            else:
+                self._llm = ChatGoogleGenerativeAI(
+                    model=GEMINI_MODEL,
+                    google_api_key=os.getenv("GEMINI_API_KEY"),
+                    temperature=0.2,
+                    max_output_tokens=1024,
+                    thinking_level=GEMINI_THINKING_LEVEL or None,
+                    max_retries=0,
+                )
+        return self._llm
+
+    # ── Retrieval ─────────────────────────────────────────────────────────────
+
+    def _retrieve_naive(self, query: str) -> list[tuple[Document, float]]:
+        bm25_idx, bm25_docs = self._get_bm25_naive()
+        return hybrid_search(
+            query=query,
+            vectorstore=self._get_naive_vs(),
+            bm25_index=bm25_idx,
+            bm25_docs=bm25_docs,
+            top_k=self.top_k,
+            alpha=self.alpha,
+            similarity_threshold=self.similarity_threshold,
+        )
+
+    def _retrieve_parent(self, query: str) -> list[tuple[Document, float]]:
+        """Pretražuje child chunkove, vraća odgovarajuće parent dokumente."""
+        bm25_idx, bm25_docs = self._get_bm25_child()
+        child_results = hybrid_search(
+            query=query,
+            vectorstore=self._get_child_vs(),
+            bm25_index=bm25_idx,
+            bm25_docs=bm25_docs,
+            top_k=self.top_k * 2,
+            alpha=self.alpha,
+            similarity_threshold=self.similarity_threshold,
+        )
+
+        if not child_results:
+            return []
+
+        top_score = child_results[0][1]
+
+        # Skupi jedinstvene parent_id-ove (zadržavamo redoslijed)
+        seen: set[str] = set()
+        parent_ids: list[str] = []
+        for doc, _ in child_results:
+            pid = doc.metadata.get("parent_id")
+            if pid and pid not in seen:
+                seen.add(pid)
+                parent_ids.append(pid)
+                if len(parent_ids) >= self.top_k:
+                    break
+
+        # Dohvati parent sadržaje
+        parent_map = {p["id"]: p for p in self._get_parent_docs()}
+        result_docs: list[tuple[Document, float]] = []
+        for pid in parent_ids:
+            entry = parent_map.get(pid)
+            if entry:
+                metadata = dict(entry.get("metadata", {"source": "IBU"}))
+                metadata["parent_id"] = pid
+                result_docs.append((
+                    Document(
+                        page_content=entry["content"],
+                        metadata=metadata,
+                    ),
+                    top_score,
+                ))
+        return result_docs
+
+    def retrieve(self, query: str) -> list[tuple[Document, float]]:
+        if self.rag_type == "parent":
+            return self._retrieve_parent(query)
+        return self._retrieve_naive(query)
+
+    def correct_and_retrieve(
+        self, question: str
+    ) -> tuple[list[tuple[Document, float]], str, list]:
+        """Fuzzy korekcija (ako je uključena) + pretraga. Bez LLM poziva."""
+        if self.use_query_correction:
+            corrected, corrections = self._query_processor.correct(question)
+        else:
+            corrected, corrections = question, []
+        return self.retrieve(corrected), corrected, corrections
+
+    # ── Kontekst ──────────────────────────────────────────────────────────────
+
+    def build_context(self, docs_with_scores: list[tuple[Document, float]]) -> str:
+        if not docs_with_scores:
+            return ""
+        parts = []
+        for i, (doc, _) in enumerate(docs_with_scores, 1):
+            src = doc.metadata.get("source", "IBU")
+            cat = doc.metadata.get("category", "")
+            parts.append(f"[{i}. Izvor: {src} | Kategorija: {cat}]\n{doc.page_content}")
+        return "\n\n---\n\n".join(parts)
+
+    def _invoke_with_timeout(self, messages):
+        """LLM poziv s tvrdim vremenskim limitom (timeout opcije SDK-ova nisu pouzdane)."""
+        # Daemon nit: zaglavljeni poziv ne blokira izlazak iz programa
+        llm, box = self._get_llm(), {}
+
+        def run():
+            try:
+                box["response"] = llm.invoke(messages)
+            except Exception as e:  # proslijedi grešku pozivaocu
+                box["error"] = e
+
+        worker = threading.Thread(target=run, daemon=True)
+        worker.start()
+        worker.join(LLM_TIMEOUT)
+        if worker.is_alive():
+            raise TimeoutError(f"LLM timeout nakon {LLM_TIMEOUT:.0f}s (timed out)")
+        if "error" in box:
+            raise box["error"]
+        return box["response"]
+
+    # ── Glavni query ──────────────────────────────────────────────────────────
+
+    def query(self, question: str) -> RAGResult:
+        start = time.time()
+
+        corrected_question, corrections = question, []
+        try:
+            results, corrected_question, corrections = self.correct_and_retrieve(question)
+        except Exception as e:
+            print(f"[RAG] Retrieval greška: {e}")
+            results = []
+        if corrections:
+            print(f"[QueryProcessor] Korekcije: {corrections}")
+        retrieval_time = round(time.time() - start, 3)
+        generation_time = 0.0
+        token_source = "local_estimate"
+        error = ""
+
+        fallback = len(results) == 0
+        top_score = results[0][1] if results else 0.0
+        context = self.build_context(results)
+
+        source_docs = [
+            {
+                "source": doc.metadata.get("source", ""),
+                "category": doc.metadata.get("category", ""),
+                "score": round(float(score), 4),
+                "type": doc.metadata.get("type", ""),
+                "doc_id": doc_key(doc),
+            }
+            for doc, score in results
+        ]
+
+        if fallback:
+            answer = (
+                "Nažalost, nemam relevantnu informaciju u bazi znanja za ovo pitanje. "
+                "Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba "
+                "ili tel: +387 33 944 400."
+            )
+            prompt_tokens = count_tokens(SYSTEM_PROMPT + question, self.model)
+            completion_tokens = count_tokens(answer, self.model)
+        else:
+            user_message = f"Kontekst:\n{context}\n\nPitanje studenta: {question}"
+            prompt_tokens = count_tokens(SYSTEM_PROMPT + user_message, self.model)
+
+            messages = [
+                SystemMessage(content=SYSTEM_PROMPT),
+                HumanMessage(content=user_message),
+            ]
+            completion_tokens = None
+            llm_start = time.time()
+            try:
+                response = self._invoke_with_timeout(messages)
+                generation_time = round(time.time() - llm_start, 3)
+                answer = response.content
+                if isinstance(answer, list):
+                    # Noviji (thinking) modeli vraćaju listu dijelova — zadrži samo tekst
+                    answer = "".join(
+                        p.get("text", "") if isinstance(p, dict) else str(p)
+                        for p in answer
+                        if not isinstance(p, dict) or p.get("type", "text") == "text"
+                    )
+                # Mjerodavni brojevi tokena dolaze od samog API-ja
+                usage = getattr(response, "usage_metadata", None) or {}
+                if usage.get("input_tokens") and usage.get("output_tokens") is not None:
+                    prompt_tokens = int(usage["input_tokens"])
+                    completion_tokens = int(usage["output_tokens"])
+                    token_source = "api"
+            except Exception as e:
+                generation_time = round(time.time() - llm_start, 3)
+                err = str(e)
+                error = err[:300]
+                if "API_KEY_INVALID" in err or "API key expired" in err:
+                    answer = f"⚠️ **API ključ za {self.model.upper()} je istekao ili nevažeći.** Generiši novi na https://aistudio.google.com/app/apikey i ažuriraj `.env` fajl."
+                elif "429" in err or "RESOURCE_EXHAUSTED" in err:
+                    answer = (
+                        f"⚠️ **API limit dostignut za {self.model.upper()} model.** "
+                        "Sačekaj nekoliko minuta i pokušaj ponovo, ili prebaci na drugi model u Research Panelu."
+                    )
+                elif "401" in err or "API_KEY" in err.upper():
+                    answer = f"⚠️ **Neispravan API ključ za {self.model.upper()}.** Provjeri `.env` fajl."
+                else:
+                    answer = f"⚠️ **Greška pri pozivu modela:** {err[:200]}"
+                self._llm = None  # Reset da se reinicijalizira pri sljedećem pozivu
+            if completion_tokens is None:
+                completion_tokens = count_tokens(answer, self.model)
+
+        elapsed = round(time.time() - start, 3)
+        model_display = MODEL_NAMES[self.model]
+
+        return RAGResult(
+            answer=answer,
+            response_time=elapsed,
+            retrieved_chunks=len(results),
+            top_similarity_score=round(float(top_score), 4),
+            source_documents=source_docs,
+            fallback_used=fallback,
+            prompt_tokens=prompt_tokens,
+            completion_tokens=completion_tokens,
+            model_name=model_display,
+            rag_type=self.rag_type,
+            alpha=self.alpha,
+            # Brzina generisanja mjeri se samo na LLM pozivu (bez pretrage)
+            tokens_per_second=estimate_tokens_per_second(completion_tokens, generation_time),
+            query_corrections=corrections,
+            corrected_query=corrected_question,
+            retrieved_ids=[doc_key(doc) for doc, _ in results],
+            retrieval_time=retrieval_time,
+            generation_time=generation_time,
+            token_source=token_source,
+            error=error,
+        )
+
+    def close(self):
+        pass

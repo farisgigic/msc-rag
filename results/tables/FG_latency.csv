@@ -1,0 +1,6 @@
+experiment,variant,model_short,latency_median,retrieval_median,prompt_tokens_mean
+F,bs,Gemini,2.115,0.0,682.725
+F,bs,gpt-oss-120b,0.506,0.0,702.875
+G,bs,Gemini,2.264,0.132,2024.92
+G,bs,gpt-oss-120b,0.809,0.116,1869.812
+G,en,Gemini,2.322,0.127,1804.72

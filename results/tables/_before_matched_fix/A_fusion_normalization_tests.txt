@@ -1,0 +1,20 @@
+[matched/naive] Friedman p = 0.0004
+  alpha=0.0 vs 0.5: p=0.2545, Holm=0.7634
+  alpha=0.25 vs 0.5: p=0.4416, Holm=0.8832
+  alpha=0.75 vs 0.5: p=0.7771, Holm=0.8832
+  alpha=1.0 vs 0.5: p=0.0025, Holm=0.0100
+  matched vs original at alpha=0.0: diff=-0.008, p=0.3173
+  matched vs original at alpha=0.25: diff=-0.018, p=0.6095
+  matched vs original at alpha=0.5: diff=+0.020, p=0.7274
+  matched vs original at alpha=0.75: diff=+0.071, p=0.1379
+  matched vs original at alpha=1.0: diff=+0.000, p=1.0000
+[matched/parent] Friedman p = 0.0288
+  alpha=0.0 vs 0.5: p=0.4431, Holm=0.8862
+  alpha=0.25 vs 0.5: p=0.7216, Holm=0.8862
+  alpha=0.75 vs 0.5: p=0.1906, Holm=0.5718
+  alpha=1.0 vs 0.5: p=0.0659, Holm=0.2636
+  matched vs original at alpha=0.0: diff=-0.005, p=0.3173
+  matched vs original at alpha=0.25: diff=-0.010, p=0.6108
+  matched vs original at alpha=0.5: diff=+0.019, p=0.7291
+  matched vs original at alpha=0.75: diff=-0.035, p=0.4206
+  matched vs original at alpha=1.0: diff=+0.000, p=1.0000

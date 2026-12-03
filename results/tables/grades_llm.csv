@@ -1,0 +1,5 @@
+model,variant,answerable,correct,incorrect,partial,refused
+openai/gpt-oss-120b,bs,False,10,0,0,0
+openai/gpt-oss-120b,bs,True,21,5,1,13
+openai/gpt-oss-120b,en,False,10,0,0,0
+openai/gpt-oss-120b,en,True,0,0,0,40
