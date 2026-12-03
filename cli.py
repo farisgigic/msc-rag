@@ -66,6 +66,10 @@ def run_cli(user_group: str = "test_group_b"):
         result = engine.query(question)
 
         print(f"Chatbot: {result.answer}")
+        if result.source_documents and not result.fallback_used:
+            print("\n  Izvori:")
+            for i, d in enumerate(result.source_documents, 1):
+                print(f"   [{i}] {d.get('label') or d['source']}")
         print(
             f"\n  [Chunks: {result.retrieved_chunks} | "
             f"Score: {result.top_similarity_score:.2f} | "

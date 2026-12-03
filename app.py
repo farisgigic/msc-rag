@@ -73,14 +73,15 @@ def respond(
     engine = get_engine(model_choice, rag_choice, alpha)
     result = engine.query(message)
 
-    # Metadata ispod odgovora
-    sources = ", ".join(
-        set(d["source"] for d in result.source_documents)
-    ) or "N/A"
+    # Izvori: numerisani kao citati [n] u odgovoru (prompt v2)
+    source_list = ""
+    if result.source_documents and not result.fallback_used:
+        source_list = "\n\n**Izvori:**\n" + "\n".join(
+            f"[{i}] {d.get('label') or d['source']}" for i, d in enumerate(result.source_documents, 1)
+        )
     meta = (
         f"\n\n---\n"
-        f"*Izvor: {sources} | "
-        f"Chunks: {result.retrieved_chunks} | "
+        f"*Chunks: {result.retrieved_chunks} | "
         f"Score: {result.top_similarity_score:.2f} | "
         f"Trajanje: {result.response_time:.2f}s*"
     )
@@ -88,7 +89,7 @@ def respond(
     if result.query_corrections:
         pairs = ", ".join(f"*{o}* → **{c}**" for o, c in result.query_corrections)
         correction_note = f"\n\n🔤 *Automatska korekcija upita: {pairs}*"
-    display_answer = result.answer + meta + correction_note
+    display_answer = result.answer + source_list + meta + correction_note
 
     # Token info za Research Panel
     token_info = (
