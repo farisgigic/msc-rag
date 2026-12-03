@@ -15,11 +15,11 @@ venv/
 .pytest_cache/
 
 # ── Indeksi (regenerišu se sa ingest.py / run_multilingual_retrieval.py) ─────
-chroma_db/
-parent_docs_store/
-kb_full/
-kb6/
-weaviate_data/
+/chroma_db/
+/parent_docs_store/
+/kb_full/
+/kb6/
+/weaviate_data/
 *.pkl
 *.sqlite3
 # Tačni indeksi iz rada: binarni, čuvaju se lokalno / kao arhiva, ne u gitu.
@@ -28,8 +28,8 @@ kb_backup_paper_*/chroma_db/
 kb_backup_paper_*/parent_docs_store/
 
 # ── Logovi korisničkih interakcija (privatnost) ───────────────────────────────
-logs/
-thesis_data.csv
+/logs/
+/thesis_data.csv
 
 # ── Dokumenti isključeni iz baze znanja (interni, ne objavljivati) ────────────
 data/izuzeti_dokumenti/

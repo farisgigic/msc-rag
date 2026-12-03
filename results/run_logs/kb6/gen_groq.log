@@ -1,0 +1,172 @@
+[minilm/groq] F bs P01 (1/60): 3.93s
+[minilm/groq] F bs P02 (2/60): 0.59s
+[minilm/groq] F bs P03 (3/60): 0.38s
+[minilm/groq] F bs P04 (4/60): 0.61s
+[minilm/groq] F bs P05 (5/60): 0.47s
+[minilm/groq] F bs P06 (6/60): 0.42s
+[minilm/groq] F bs P07 (7/60): 0.48s
+[minilm/groq] F bs P08 (8/60): 0.37s
+[minilm/groq] F bs P09 (9/60): 0.43s
+[minilm/groq] F bs P10 (10/60): 0.27s
+[minilm/groq] F bs P11 (11/60): 0.68s
+[minilm/groq] F bs P12 (12/60): 0.69s
+[minilm/groq] F bs P13 (13/60): 0.58s
+[minilm/groq] F bs P14 (14/60): 0.85s
+[minilm/groq] F bs P15 (15/60): 0.38s
+[minilm/groq] F bs P16 (16/60): 0.67s
+[minilm/groq] F bs P17 (17/60): 0.98s
+[minilm/groq] F bs P18 (18/60): 0.30s
+[minilm/groq] F bs P19 (19/60): 0.30s
+[minilm/groq] F bs P20 (20/60): 0.34s
+[minilm/groq] F bs P21 (21/60): 0.49s
+[minilm/groq] F bs P22 (22/60): 0.25s
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[minilm/groq] F bs P23 (23/60): 0.58s
+[minilm/groq] F bs P24 (24/60): 0.57s
+[minilm/groq] F bs P25 (25/60): 0.55s
+[minilm/groq] F bs P26 (26/60): 0.36s
+[minilm/groq] F bs P27 (27/60): 0.49s
+[minilm/groq] F bs P28 (28/60): 0.52s
+[minilm/groq] F bs P29 (29/60): 0.74s
+[minilm/groq] F bs P30 (30/60): 0.61s
+[minilm/groq] F bs P31 (31/60): 0.68s
+[minilm/groq] F bs P32 (32/60): 0.37s
+[minilm/groq] F bs P33 (33/60): 0.56s
+[minilm/groq] F bs P34 (34/60): 0.57s
+[minilm/groq] F bs P35 (35/60): 0.58s
+[minilm/groq] F bs P36 (36/60): 0.22s
+[minilm/groq] F bs P37 (37/60): 0.47s
+[minilm/groq] F bs P38 (38/60): 0.31s
+[minilm/groq] F bs P39 (39/60): 0.69s
+[minilm/groq] F bs P40 (40/60): 0.45s
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('IELTS', 'liste'), ('testu', 'tekstu'), ('moram', 'mora')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('IELTS', 'liste'), ('testu', 'tekstu'), ('moram', 'mora')]
+[minilm/groq] H bs H01 (41/60): 0.80s
+[QueryProcessor] Korekcije: [('laboratorijskim', 'laboratorijama')]
+[minilm/groq] H bs H02 (42/60): 0.57s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('kamata', 'akata'), ('zakasnim', 'zakonima'), ('uplatom', 'platformu'), ('rate', 'mater')]
+[minilm/groq] H bs H03 (43/60): 0.66s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[minilm/groq] H bs H04 (44/60): 0.51s
+[QueryProcessor] Korekcije: [('izlazak', 'izlaska')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('izlazak', 'izlaska')]
+[minilm/groq] H bs H05 (45/60): 0.82s
+[QueryProcessor] Korekcije: [('zdravstveno', 'zdravstvene')]
+[minilm/groq] H bs H06 (46/60): 0.57s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[minilm/groq] H bs H07 (47/60): 1.11s
+[QueryProcessor] Korekcije: [('raspust', 'prisustva')]
+[minilm/groq] H bs H08 (48/60): 0.66s
+[QueryProcessor] Korekcije: [('novca', 'nova'), ('mjesečno', 'mjesečne')]
+[minilm/groq] H bs H09 (49/60): 0.68s
+[QueryProcessor] Korekcije: [('košta', 'stekao')]
+[minilm/groq] H bs H10 (50/60): 0.39s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('vraćanje', 'varanje'), ('biblioteku', 'biblioteka')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('vraćanje', 'varanje'), ('biblioteku', 'biblioteka')]
+[minilm/groq] H bs H11 (51/60): 0.56s
+[minilm/groq] H bs H12 (52/60): 0.45s
+[QueryProcessor] Korekcije: [('studijska', 'studijske')]
+[minilm/groq] H bs H13 (53/60): 0.42s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+[minilm/groq] H bs H14 (54/60): 0.73s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('staru', 'arts')]
+[minilm/groq] H bs H15 (55/60): 0.53s
+[minilm/groq] H bs H16 (56/60): 0.56s
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('moram', 'mora')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('moram', 'mora')]
+[minilm/groq] H bs H17 (57/60): 0.83s
+[minilm/groq] H bs H18 (58/60): 0.58s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('uplatiti', 'platiti'), ('ratu', 'autor')]
+[minilm/groq] H bs H19 (59/60): 0.86s
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[minilm/groq] H bs H20 (60/60): 0.81s
+[minilm/groq] gotovo (minilm)
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('IELTS', 'liste'), ('testu', 'tekstu'), ('moram', 'mora')]
+[bgem3/groq] H bs H01 (1/120): 10.53s
+[QueryProcessor] Korekcije: [('laboratorijskim', 'laboratorijama')]
+[bgem3/groq] H bs H02 (2/120): 0.81s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('kamata', 'akata'), ('zakasnim', 'zakonima'), ('uplatom', 'platformu'), ('rate', 'mater')]
+[bgem3/groq] H bs H03 (3/120): 0.95s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[bgem3/groq] H bs H04 (4/120): 0.73s
+[QueryProcessor] Korekcije: [('izlazak', 'izlaska')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('izlazak', 'izlaska')]
+[bgem3/groq] H bs H05 (5/120): 1.24s
+[QueryProcessor] Korekcije: [('zdravstveno', 'zdravstvene')]
+[bgem3/groq] H bs H06 (6/120): 0.68s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[bgem3/groq] H bs H07 (7/120): 0.97s
+[QueryProcessor] Korekcije: [('raspust', 'prisustva')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('raspust', 'prisustva')]
+[bgem3/groq] H bs H08 (8/120): 0.84s
+[QueryProcessor] Korekcije: [('novca', 'nova'), ('mjesečno', 'mjesečne')]
+[bgem3/groq] H bs H09 (9/120): 0.62s
+[QueryProcessor] Korekcije: [('košta', 'stekao')]
+[bgem3/groq] H bs H10 (10/120): 0.61s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('vraćanje', 'varanje'), ('biblioteku', 'biblioteka')]
+[bgem3/groq] H bs H11 (11/120): 0.67s
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[bgem3/groq] H bs H12 (12/120): 0.88s
+[QueryProcessor] Korekcije: [('studijska', 'studijske')]
+[bgem3/groq] H bs H13 (13/120): 1.32s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+[bgem3/groq] H bs H14 (14/120): 0.97s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('staru', 'arts')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('staru', 'arts')]
+[bgem3/groq] H bs H15 (15/120): 0.68s
+[bgem3/groq] H bs H16 (16/120): 0.65s
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('moram', 'mora')]
+[bgem3/groq] H bs H17 (17/120): 0.90s
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[bgem3/groq] H bs H18 (18/120): 0.93s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('uplatiti', 'platiti'), ('ratu', 'autor')]
+[bgem3/groq] H bs H19 (19/120): 0.77s
+[bgem3/groq] H bs H20 (20/120): 0.76s
+[QueryProcessor] Korekcije: [('kolika', 'koliko'), ('časova', 'časovima')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('kolika', 'koliko'), ('časova', 'časovima')]
+[bgem3/groq] G bs P01 (21/120): 0.81s
+[QueryProcessor] Korekcije: [('zakasnim', 'zakonima'), ('smijem', 'mjestima')]
+[bgem3/groq] G bs P02 (22/120): 0.67s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+[bgem3/groq] G bs P03 (23/120): 0.91s
+[QueryProcessor] Korekcije: [('časova', 'časovima'), ('smijem', 'mjestima'), ('propustiti', 'dopustiti')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('časova', 'časovima'), ('smijem', 'mjestima'), ('propustiti', 'dopustiti')]
+[bgem3/groq] G bs P04 (24/120): 0.79s
+[QueryProcessor] Korekcije: [('položim', 'položi')]
+[bgem3/groq] G bs P05 (25/120): 1.08s
+[bgem3/groq] G bs P06 (26/120): 0.98s
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[bgem3/groq] G bs P07 (27/120): 0.83s
+[QueryProcessor] Korekcije: [('Nisam', 'jasnim'), ('tražim', 'raznim'), ('ponovim', 'ponovi')]
+[bgem3/groq] G bs P08 (28/120): 0.81s
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+[bgem3/groq] G bs P09 (29/120): 0.71s
+[QueryProcessor] Korekcije: [('sljedeću', 'sljedeća')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('sljedeću', 'sljedeća')]
+[bgem3/groq] G bs P10 (30/120): 1.04s
+[QueryProcessor] Korekcije: [('Odličan', 'domaćin'), ('trogodišnjem', 'trogodišnji'), ('odobre', 'odobr')]
+[bgem3/groq] G bs P11 (31/120): 0.80s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('tražiti', 'zatražiti')]
+[bgem3/groq] G bs P12 (32/120): 1.15s
+[QueryProcessor] Korekcije: [('Predao', 'perioda'), ('diplomskog', 'dodiplomskog'), ('čekati', 'kartice'), ('komentarima', 'komentarom')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('Predao', 'perioda'), ('diplomskog', 'dodiplomskog'), ('čekati', 'kartice'), ('komentarima', 'komentarom')]
+[bgem3/groq] G bs P13 (33/120): 0.83s
+[bgem3/groq] G bs P14 (34/120): 0.72s
+[QueryProcessor] Korekcije: [('masteru', 'master')]
+[bgem3/groq] G bs P15 (35/120): 0.62s
+[bgem3/groq] G bs P16 (36/120): 0.71s

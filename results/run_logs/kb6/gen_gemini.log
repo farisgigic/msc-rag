@@ -1,0 +1,259 @@
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+[minilm/gemini] F bs P01 (1/60): 2.79s
+[minilm/gemini] F bs P02 (2/60): 2.26s
+[minilm/gemini] F bs P03 (3/60): 2.10s
+[minilm/gemini] F bs P04 (4/60): 2.18s
+[minilm/gemini] F bs P05 (5/60): 2.67s
+[minilm/gemini] F bs P06 (6/60): 2.46s
+[minilm/gemini] F bs P07 (7/60): 3.39s
+[minilm/gemini] F bs P08 (8/60): 3.02s
+[minilm/gemini] F bs P09 (9/60): 1.89s
+[minilm/gemini] F bs P10 (10/60): 2.80s
+[minilm/gemini] F bs P11 (11/60): 3.00s
+[minilm/gemini] F bs P12 (12/60): 2.30s
+[minilm/gemini] F bs P13 (13/60): 2.06s
+[minilm/gemini] F bs P14 (14/60): 1.93s
+[minilm/gemini] F bs P15 (15/60): 2.21s
+[minilm/gemini] F bs P16 (16/60): 2.20s
+[minilm/gemini] F bs P17 (17/60): 2.06s
+[minilm/gemini] F bs P18 (18/60): 2.14s
+[minilm/gemini] F bs P19 (19/60): 2.55s
+[minilm/gemini] F bs P20 (20/60): 2.12s
+[minilm/gemini] F bs P21 (21/60): 1.73s
+[minilm/gemini] F bs P22 (22/60): 1.87s
+[minilm/gemini] F bs P23 (23/60): 2.40s
+[minilm/gemini] F bs P24 (24/60): 1.89s
+[minilm/gemini] F bs P25 (25/60): 1.72s
+[minilm/gemini] F bs P26 (26/60): 1.94s
+[minilm/gemini] F bs P27 (27/60): 2.52s
+[minilm/gemini] F bs P28 (28/60): 1.67s
+[minilm/gemini] F bs P29 (29/60): 2.11s
+[minilm/gemini] F bs P30 (30/60): 2.00s
+[minilm/gemini] F bs P31 (31/60): 2.04s
+[minilm/gemini] F bs P32 (32/60): 1.65s
+[minilm/gemini] F bs P33 (33/60): 2.88s
+[minilm/gemini] F bs P34 (34/60): 2.19s
+[minilm/gemini] F bs P35 (35/60): 1.77s
+[minilm/gemini] F bs P36 (36/60): 1.65s
+[minilm/gemini] F bs P37 (37/60): 1.87s
+[minilm/gemini] F bs P38 (38/60): 1.74s
+[minilm/gemini] F bs P39 (39/60): 2.15s
+[minilm/gemini] F bs P40 (40/60): 1.71s
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('IELTS', 'liste'), ('testu', 'tekstu'), ('moram', 'mora')]
+[minilm/gemini] H bs H01 (41/60): 8.76s
+[QueryProcessor] Korekcije: [('laboratorijskim', 'laboratorijama')]
+[minilm/gemini] H bs H02 (42/60): 1.68s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('kamata', 'akata'), ('zakasnim', 'zakonima'), ('uplatom', 'platformu'), ('rate', 'mater')]
+[minilm/gemini] H bs H03 (43/60): 2.26s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[minilm/gemini] H bs H04 (44/60): 2.39s
+[QueryProcessor] Korekcije: [('izlazak', 'izlaska')]
+[minilm/gemini] H bs H05 (45/60): 1.88s
+[QueryProcessor] Korekcije: [('zdravstveno', 'zdravstvene')]
+[minilm/gemini] H bs H06 (46/60): 3.37s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[minilm/gemini] H bs H07 (47/60): 1.86s
+[QueryProcessor] Korekcije: [('raspust', 'prisustva')]
+[minilm/gemini] H bs H08 (48/60): 2.31s
+[QueryProcessor] Korekcije: [('novca', 'nova'), ('mjesečno', 'mjesečne')]
+[minilm/gemini] H bs H09 (49/60): 2.65s
+[QueryProcessor] Korekcije: [('košta', 'stekao')]
+[minilm/gemini] H bs H10 (50/60): 2.10s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('vraćanje', 'varanje'), ('biblioteku', 'biblioteka')]
+[minilm/gemini] H bs H11 (51/60): 3.31s
+[minilm/gemini] H bs H12 (52/60): 1.68s
+[QueryProcessor] Korekcije: [('studijska', 'studijske')]
+[minilm/gemini] H bs H13 (53/60): 1.73s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+[minilm/gemini] H bs H14 (54/60): 1.93s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('staru', 'arts')]
+[minilm/gemini] H bs H15 (55/60): 1.97s
+[minilm/gemini] H bs H16 (56/60): 2.01s
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('moram', 'mora')]
+[minilm/gemini] H bs H17 (57/60): 1.86s
+[minilm/gemini] H bs H18 (58/60): 2.32s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('uplatiti', 'platiti'), ('ratu', 'autor')]
+[minilm/gemini] H bs H19 (59/60): 2.15s
+[minilm/gemini] H bs H20 (60/60): 2.75s
+[minilm/gemini] gotovo (minilm)
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('IELTS', 'liste'), ('testu', 'tekstu'), ('moram', 'mora')]
+[bgem3/gemini] H bs H01 (1/120): 13.37s
+[QueryProcessor] Korekcije: [('laboratorijskim', 'laboratorijama')]
+[bgem3/gemini] H bs H02 (2/120): 2.22s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('kamata', 'akata'), ('zakasnim', 'zakonima'), ('uplatom', 'platformu'), ('rate', 'mater')]
+[bgem3/gemini] H bs H03 (3/120): 5.78s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[bgem3/gemini] H bs H04 (4/120): 5.08s
+[QueryProcessor] Korekcije: [('izlazak', 'izlaska')]
+[bgem3/gemini] H bs H05 (5/120): 3.74s
+[QueryProcessor] Korekcije: [('zdravstveno', 'zdravstvene')]
+[bgem3/gemini] H bs H06 (6/120): 2.71s
+[QueryProcessor] Korekcije: [('školarina', 'školarine')]
+[bgem3/gemini] H bs H07 (7/120): 3.00s
+[QueryProcessor] Korekcije: [('raspust', 'prisustva')]
+[bgem3/gemini] H bs H08 (8/120): 1.83s
+[QueryProcessor] Korekcije: [('novca', 'nova'), ('mjesečno', 'mjesečne')]
+[bgem3/gemini] H bs H09 (9/120): 2.48s
+[QueryProcessor] Korekcije: [('košta', 'stekao')]
+[bgem3/gemini] H bs H10 (10/120): 2.03s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('kazna', 'oznaka'), ('vraćanje', 'varanje'), ('biblioteku', 'biblioteka')]
+[bgem3/gemini] H bs H11 (11/120): 2.79s
+[bgem3/gemini] H bs H12 (12/120): 2.31s
+[QueryProcessor] Korekcije: [('studijska', 'studijske')]
+[bgem3/gemini] H bs H13 (13/120): 2.76s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+[bgem3/gemini] H bs H14 (14/120): 2.30s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('staru', 'arts')]
+[bgem3/gemini] H bs H15 (15/120): 2.94s
+[bgem3/gemini] H bs H16 (16/120): 2.38s
+[QueryProcessor] Korekcije: [('minimalni', 'minimalnih'), ('moram', 'mora')]
+[bgem3/gemini] H bs H17 (17/120): 4.34s
+[bgem3/gemini] H bs H18 (18/120): 2.32s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('uplatiti', 'platiti'), ('ratu', 'autor')]
+[bgem3/gemini] H bs H19 (19/120): 2.41s
+[bgem3/gemini] H bs H20 (20/120): 1.88s
+[QueryProcessor] Korekcije: [('kolika', 'koliko'), ('časova', 'časovima')]
+[bgem3/gemini] G bs P01 (21/120): 3.19s
+[QueryProcessor] Korekcije: [('zakasnim', 'zakonima'), ('smijem', 'mjestima')]
+[bgem3/gemini] G bs P02 (22/120): 2.35s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+[bgem3/gemini] G bs P03 (23/120): 1.77s
+[QueryProcessor] Korekcije: [('časova', 'časovima'), ('smijem', 'mjestima'), ('propustiti', 'dopustiti')]
+[bgem3/gemini] G bs P04 (24/120): 2.25s
+[QueryProcessor] Korekcije: [('položim', 'položi')]
+[bgem3/gemini] G bs P05 (25/120): 2.30s
+[bgem3/gemini] G bs P06 (26/120): 2.66s
+[bgem3/gemini] G bs P07 (27/120): 2.77s
+[QueryProcessor] Korekcije: [('Nisam', 'jasnim'), ('tražim', 'raznim'), ('ponovim', 'ponovi')]
+[bgem3/gemini] G bs P08 (28/120): 2.08s
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+[bgem3/gemini] G bs P09 (29/120): 2.24s
+[QueryProcessor] Korekcije: [('sljedeću', 'sljedeća')]
+[bgem3/gemini] G bs P10 (30/120): 3.02s
+[QueryProcessor] Korekcije: [('Odličan', 'domaćin'), ('trogodišnjem', 'trogodišnji'), ('odobre', 'odobr')]
+[bgem3/gemini] G bs P11 (31/120): 2.93s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('tražiti', 'zatražiti')]
+[bgem3/gemini] G bs P12 (32/120): 2.47s
+[QueryProcessor] Korekcije: [('Predao', 'perioda'), ('diplomskog', 'dodiplomskog'), ('čekati', 'kartice'), ('komentarima', 'komentarom')]
+[bgem3/gemini] G bs P13 (33/120): 2.22s
+[bgem3/gemini] G bs P14 (34/120): 1.91s
+[QueryProcessor] Korekcije: [('masteru', 'master')]
+[bgem3/gemini] G bs P15 (35/120): 2.57s
+[bgem3/gemini] G bs P16 (36/120): 2.16s
+[QueryProcessor] Korekcije: [('jako', 'koja'), ('uopšte', 'pošte'), ('drže', 'održe')]
+[bgem3/gemini] G bs P17 (37/120): 2.41s
+[QueryProcessor] Korekcije: [('desi', 'dise'), ('odbiju', 'odbije')]
+[bgem3/gemini] G bs P18 (38/120): 2.93s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('čekati', 'kartice')]
+[bgem3/gemini] G bs P19 (39/120): 2.59s
+[QueryProcessor] Korekcije: [('masteru', 'master'), ('moram', 'mora')]
+[bgem3/gemini] G bs P20 (40/120): 3.11s
+[QueryProcessor] Korekcije: [('napiše', 'pisanje')]
+[bgem3/gemini] G bs P21 (41/120): 2.03s
+[bgem3/gemini] G bs P22 (42/120): 1.97s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('doktorata', 'doktora')]
+[bgem3/gemini] G bs P23 (43/120): 2.45s
+[QueryProcessor] Korekcije: [('trebam', 'treba')]
+[bgem3/gemini] G bs P24 (44/120): 2.50s
+[QueryProcessor] Korekcije: [('odbranim', 'odbrani'), ('imenuju', 'imenuje')]
+[bgem3/gemini] G bs P25 (45/120): 1.98s
+[QueryProcessor] Korekcije: [('predajem', 'predaje')]
+[bgem3/gemini] G bs P26 (46/120): 2.78s
+[QueryProcessor] Korekcije: [('Doktorant', 'doktora'), ('tehničkom', 'tehničke'), ('moram', 'mora')]
+[bgem3/gemini] G bs P27 (47/120): 3.69s
+[QueryProcessor] Korekcije: [('Koliku', 'koliko'), ('dobijem', 'dobije'), ('budem', 'bude')]
+[bgem3/gemini] G bs P28 (48/120): 2.15s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('najveća', 'povećanja'), ('moguća', 'moguće')]
+[bgem3/gemini] G bs P29 (49/120): 2.43s
+[QueryProcessor] Korekcije: [('Imao', 'obima')]
+[bgem3/gemini] G bs P30 (50/120): 1.88s
+[QueryProcessor] Korekcije: [('nisam', 'jasnim'), ('smanjuje', 'umanjuje')]
+[bgem3/gemini] G bs P31 (51/120): 2.18s
+[QueryProcessor] Korekcije: [('Prelazim', 'prelazi'), ('kolika', 'koliko'), ('najveća', 'povećanja')]
+[bgem3/gemini] G bs P32 (52/120): 2.21s
+[QueryProcessor] Korekcije: [('potpišem', 'potpis'), ('gubim', 'gubi'), ('nešto', 'nedost')]
+[bgem3/gemini] G bs P33 (53/120): 3.14s
+[QueryProcessor] Korekcije: [('skupiti', 'ispitu')]
+[bgem3/gemini] G bs P34 (54/120): 2.10s
+[QueryProcessor] Korekcije: [('završim', 'završnim')]
+[bgem3/gemini] G bs P35 (55/120): 2.33s
+[QueryProcessor] Korekcije: [('nalazi', 'nadilazi')]
+[bgem3/gemini] G bs P36 (56/120): 1.96s
+[QueryProcessor] Korekcije: [('išlo', 'došli')]
+[bgem3/gemini] G bs P37 (57/120): 2.41s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('kartica', 'kartice'), ('upišem', 'upiše')]
+[bgem3/gemini] G bs P38 (58/120): 2.06s
+[QueryProcessor] Korekcije: [('neko', 'nekog'), ('košta', 'stekao')]
+[bgem3/gemini] G bs P39 (59/120): 2.76s
+[QueryProcessor] Korekcije: [('otprilike', 'prilike')]
+[bgem3/gemini] G bs P40 (60/120): 1.94s
+[bgem3/gemini] G bs U01 (61/120): 2.67s
+[bgem3/gemini] G bs U02 (62/120): 1.89s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('menzi', 'niže'), ('meni', 'imena')]
+[bgem3/gemini] G bs U03 (63/120): 2.21s
+[QueryProcessor] Korekcije: [('teretanu', 'trenutne'), ('kakvo', 'kako')]
+[bgem3/gemini] G bs U04 (64/120): 2.12s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('printanje', 'priznanje'), ('kopiranje', 'kompanije')]
+[bgem3/gemini] G bs U05 (65/120): 2.08s
+[QueryProcessor] Korekcije: [('pozli', 'položi')]
+[bgem3/gemini] G bs U06 (66/120): 1.88s
+[QueryProcessor] Korekcije: [('pitati', 'platiti'), ('stvari', 'ostvari'), ('ostavio', 'dostavilo')]
+[bgem3/gemini] G bs U07 (67/120): 2.43s
+[QueryProcessor] Korekcije: [('pušenje', 'uspješne'), ('negdje', 'jedne'), ('kampusa', 'kampus')]
+[bgem3/gemini] G bs U08 (68/120): 2.28s
+[QueryProcessor] Korekcije: [('vozi', 'poziv'), ('kampusa', 'kampus'), ('vozni', 'nivo')]
+[bgem3/gemini] G bs U09 (69/120): 1.90s
+[QueryProcessor] Korekcije: [('iznajmiti', 'zamijeniti'), ('ormarić', 'formira'), ('ostavim', 'dostavi'), ('stvari', 'ostvari')]
+[bgem3/gemini] G bs U10 (70/120): 2.14s
+[bgem3/gemini] G en P01 (71/120): 2.93s
+[bgem3/gemini] G en P02 (72/120): 2.33s
+[bgem3/gemini] G en P03 (73/120): 2.79s
+[bgem3/gemini] G en P04 (74/120): 2.54s
+[bgem3/gemini] G en P05 (75/120): 2.51s
+[bgem3/gemini] G en P06 (76/120): 2.31s
+[bgem3/gemini] G en P07 (77/120): 2.02s
+[bgem3/gemini] G en P08 (78/120): 2.29s
+[bgem3/gemini] G en P09 (79/120): 2.18s
+[bgem3/gemini] G en P10 (80/120): 2.82s
+[bgem3/gemini] G en P11 (81/120): 2.30s
+[bgem3/gemini] G en P12 (82/120): 1.84s
+[bgem3/gemini] G en P13 (83/120): 2.77s
+[bgem3/gemini] G en P14 (84/120): 2.31s
+[bgem3/gemini] G en P15 (85/120): 1.79s
+[bgem3/gemini] G en P16 (86/120): 2.10s
+[bgem3/gemini] G en P17 (87/120): 2.53s
+[bgem3/gemini] G en P18 (88/120): 2.39s
+[bgem3/gemini] G en P19 (89/120): 2.54s
+[bgem3/gemini] G en P20 (90/120): 2.69s
+[bgem3/gemini] G en P21 (91/120): 2.14s
+[bgem3/gemini] G en P22 (92/120): 2.42s
+[bgem3/gemini] G en P23 (93/120): 2.75s
+[bgem3/gemini] G en P24 (94/120): 2.22s
+[bgem3/gemini] G en P25 (95/120): 2.18s
+[bgem3/gemini] G en P26 (96/120): 2.75s
+[bgem3/gemini] G en P27 (97/120): 2.96s
+[bgem3/gemini] G en P28 (98/120): 2.37s
+[bgem3/gemini] G en P29 (99/120): 3.20s
+[bgem3/gemini] G en P30 (100/120): 2.33s
+[bgem3/gemini] G en P31 (101/120): 2.45s
+[bgem3/gemini] G en P32 (102/120): 1.63s
+[bgem3/gemini] G en P33 (103/120): 2.81s
+[bgem3/gemini] G en P34 (104/120): 2.55s
+[bgem3/gemini] G en P35 (105/120): 2.79s
+[bgem3/gemini] G en P36 (106/120): 3.30s
+[bgem3/gemini] G en P37 (107/120): 1.67s
+[bgem3/gemini] G en P38 (108/120): 2.20s
+[bgem3/gemini] G en P39 (109/120): 2.96s
+[bgem3/gemini] G en P40 (110/120): 2.27s
+[bgem3/gemini] G en U01 (111/120): 0.12s
+[bgem3/gemini] G en U02 (112/120): 2.31s
+[bgem3/gemini] G en U03 (113/120): 0.14s
+[bgem3/gemini] G en U04 (114/120): 2.51s
+[bgem3/gemini] G en U05 (115/120): 2.00s
+[bgem3/gemini] G en U06 (116/120): 2.05s
+[bgem3/gemini] G en U07 (117/120): 0.14s
+[bgem3/gemini] G en U08 (118/120): 0.14s
+[bgem3/gemini] G en U09 (119/120): 2.04s
+[bgem3/gemini] G en U10 (120/120): 2.03s
+[bgem3/gemini] gotovo (bgem3)

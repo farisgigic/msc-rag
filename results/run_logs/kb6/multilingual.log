@@ -1,0 +1,54 @@
+  Učitano 22 stranica iz Pravila studiranja za prvi ciklus.pdf
+  Učitano 19 stranica iz Pravilnik o izboru u akademska zvanja- IBU  update pdf.pdf
+  Učitano 13 stranica iz IBU_Studentski_vodic_61ce6fbfba.pdf
+  Učitano 16 stranica iz Pravila studiranja za drugi ciklus.pdf
+  Učitano 17 stranica iz Pravila studiranja za treći ciklus.pdf
+  Učitano 14 stranica iz Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf
+
+Kreiram embeddings: intfloat/multilingual-e5-base
+
+[Naive RAG] 418 chunkova (800 znakova)
+  ChromaDB kolekcija 'ibu_naive' kreirana.
+  BM25 indeks za Naive sačuvan.
+
+[Parent-Document] 182 parent dokumenata (2000 znakova)
+  833 child chunkova (400 znakova)
+  ChromaDB kolekcija 'ibu_child' kreirana.
+  BM25 indeks za Child sačuvan.
+  182 parent dokumenata sačuvano u parents.json
+
+  Ukupno vrijeme indeksiranja: 22.0s
+[e5] original bs correction=True: gotovo
+[e5] original en correction=True: gotovo
+[e5] original en correction=False: gotovo
+[e5] matched bs correction=True: gotovo
+[e5] matched en correction=True: gotovo
+[e5] matched en correction=False: gotovo
+→ results/multilingual/e5.csv
+  Učitano 22 stranica iz Pravila studiranja za prvi ciklus.pdf
+  Učitano 19 stranica iz Pravilnik o izboru u akademska zvanja- IBU  update pdf.pdf
+  Učitano 13 stranica iz IBU_Studentski_vodic_61ce6fbfba.pdf
+  Učitano 16 stranica iz Pravila studiranja za drugi ciklus.pdf
+  Učitano 17 stranica iz Pravila studiranja za treći ciklus.pdf
+  Učitano 14 stranica iz Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf
+
+Kreiram embeddings: BAAI/bge-m3
+
+[Naive RAG] 418 chunkova (800 znakova)
+  ChromaDB kolekcija 'ibu_naive' kreirana.
+  BM25 indeks za Naive sačuvan.
+
+[Parent-Document] 182 parent dokumenata (2000 znakova)
+  833 child chunkova (400 znakova)
+  ChromaDB kolekcija 'ibu_child' kreirana.
+  BM25 indeks za Child sačuvan.
+  182 parent dokumenata sačuvano u parents.json
+
+  Ukupno vrijeme indeksiranja: 37.2s
+[bgem3] original bs correction=True: gotovo
+[bgem3] original en correction=True: gotovo
+[bgem3] original en correction=False: gotovo
+[bgem3] matched bs correction=True: gotovo
+[bgem3] matched en correction=True: gotovo
+[bgem3] matched en correction=False: gotovo
+→ results/multilingual/bgem3.csv
