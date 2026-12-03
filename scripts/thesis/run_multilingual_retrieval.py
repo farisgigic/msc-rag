@@ -13,6 +13,8 @@ Eksperiment skaliranja (puna baza: 44 PDF-a + 123 HTML stranice kurikuluma):
   venv/bin/python scripts/thesis/run_multilingual_retrieval.py --model bgem3 --build --kb kb_full --html --out results/full_kb \
       --fusion original
 """
+import os
+os.environ.setdefault("RAG_PROFILE", "paper")  # ponašanje iz rada (vidi settings.py)
 import argparse
 import csv
 import os

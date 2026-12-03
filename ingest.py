@@ -28,6 +28,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from rank_bm25 import BM25Okapi
 
 from embeddings import embedding_kwargs, embedding_model, write_index_meta
+from settings import setting
+from text_utils import tokenize
 
 load_dotenv()
 
@@ -37,6 +39,7 @@ EMBEDDING_MODEL = embedding_model()
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
+BM25_TOKENIZER = setting("BM25_TOKENIZER", "stemmed", paper="whitespace")
 
 NAIVE_SPLITTER = RecursiveCharacterTextSplitter(
     chunk_size=800, chunk_overlap=150,
@@ -114,15 +117,15 @@ def load_html_files(html_dir: str) -> list[Document]:
 
 # ── BM25 indeks ───────────────────────────────────────────────────────────────
 
-def build_bm25_index(docs: list[Document]) -> BM25Okapi:
-    """Kreira BM25 indeks iz liste dokumenata (tokenizacija po razmacima)."""
-    tokenized = [doc.page_content.lower().split() for doc in docs]
+def build_bm25_index(docs: list[Document], mode: str = BM25_TOKENIZER) -> BM25Okapi:
+    """Kreira BM25 indeks iz liste dokumenata (tokenizacija: text_utils.tokenize)."""
+    tokenized = [tokenize(doc.page_content, mode) for doc in docs]
     return BM25Okapi(tokenized)
 
 
-def save_bm25(index: BM25Okapi, docs: list[Document], path: str) -> None:
+def save_bm25(index: BM25Okapi, docs: list[Document], path: str, mode: str = BM25_TOKENIZER) -> None:
     with open(path, "wb") as f:
-        pickle.dump({"index": index, "docs": docs}, f)
+        pickle.dump({"index": index, "docs": docs, "tokenizer": mode}, f)
 
 
 # ── Glavni build ──────────────────────────────────────────────────────────────
@@ -192,7 +195,7 @@ def build_all(all_documents: list[Document], chroma_path: str, parent_store_path
         json.dump(parent_data, f, ensure_ascii=False, indent=2)
     print(f"  {len(parent_docs)} parent dokumenata sačuvano u parents.json")
 
-    write_index_meta(parent_store_path, embedding_model=EMBEDDING_MODEL,
+    write_index_meta(parent_store_path, embedding_model=EMBEDDING_MODEL, bm25_tokenizer=BM25_TOKENIZER,
                      n_naive=len(naive_chunks), n_child=len(child_chunks), n_parent=len(parent_docs))
 
     elapsed = time.time() - start

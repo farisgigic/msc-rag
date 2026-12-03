@@ -6,6 +6,8 @@ istisnuto novim dokumentima. Original fusion; zadano Naive RAG, bs pitanja s kor
   venv/bin/python scripts/thesis/diag_full_kb.py --model minilm --alpha 0.5
 Izlaz: results/full_kb/diag_<model>_<rag_type>_a<alpha>_<variant>.csv (jedan red po pitanju) i sažetak u ispisu.
 """
+import os
+os.environ.setdefault("RAG_PROFILE", "paper")  # ponašanje iz rada (vidi settings.py)
 import argparse
 import csv
 import os

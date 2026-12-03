@@ -1,3 +1,5 @@
+import os
+os.environ.setdefault("RAG_PROFILE", "paper")  # ponašanje iz rada (vidi settings.py)
 import sys, json; sys.path.insert(0,'.')
 import numpy as np
 from scipy import stats

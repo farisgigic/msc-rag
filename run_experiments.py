@@ -17,6 +17,8 @@ Primjeri:
     python run_experiments.py --experiments D --repeats 3 --delay 3
 """
 
+import os
+os.environ.setdefault("RAG_PROFILE", "paper")  # ponašanje iz rada (vidi settings.py)
 import argparse
 import csv
 import json

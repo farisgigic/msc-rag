@@ -11,6 +11,8 @@ uz McNemar test za parove. Glavni kod se ne mijenja.
 
   CHROMA_PATH=<kb6>/chroma PARENT_STORE_PATH=<kb6>/store venv/bin/python scripts/thesis/check_parent_budget.py
 """
+import os
+os.environ.setdefault("RAG_PROFILE", "paper")  # ponašanje iz rada (vidi settings.py)
 import sys
 sys.path.insert(0, ".")
 import numpy as np

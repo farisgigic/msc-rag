@@ -35,6 +35,8 @@ from rank_bm25 import BM25Okapi
 from embeddings import check_index_meta, embedding_kwargs, embedding_model
 from tokenizer import count_tokens, estimate_tokens_per_second
 from query_processor import QueryProcessor
+from settings import setting
+from text_utils import tokenize
 
 load_dotenv()
 
@@ -66,6 +68,9 @@ MODEL_NAMES = {"groq": GROQ_MODEL, "gemini": GEMINI_MODEL}
 # poređenja latencije (prazna vrijednost = podrazumijevano ponašanje provajdera).
 GROQ_REASONING_EFFORT = os.getenv("GROQ_REASONING_EFFORT", "low")
 GEMINI_THINKING_LEVEL = os.getenv("GEMINI_THINKING_LEVEL", "low")
+
+# ── Prekidači optimizacija (RAG_PROFILE=paper → ponašanje iz rada) ──────────
+BM25_TOKENIZER = setting("BM25_TOKENIZER", "stemmed", paper="whitespace")
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
@@ -125,6 +130,17 @@ def doc_key(doc: Document) -> str:
     return str(md.get("parent_id", ""))
 
 
+def _load_bm25(path: Path) -> tuple[BM25Okapi, list[Document]]:
+    """Učitava BM25 pickle; ako je građen drugim tokenizerom, gradi indeks ponovo u memoriji."""
+    with open(path, "rb") as f:
+        data = pickle.load(f)
+    built_with = data.get("tokenizer", "whitespace")
+    if built_with != BM25_TOKENIZER:
+        print(f"[RAG] BM25 {path.name}: tokenizer {built_with} → {BM25_TOKENIZER}, gradim indeks ponovo...")
+        return BM25Okapi([tokenize(d.page_content, BM25_TOKENIZER) for d in data["docs"]]), data["docs"]
+    return data["index"], data["docs"]
+
+
 # ── Hybridna pretraga ──────────────────────────────────────────────────────────
 
 def _normalize(scores: list[float]) -> list[float]:
@@ -164,7 +180,7 @@ def hybrid_search(
         vector_map[doc.page_content] = (doc, max(0.0, float(score)))
 
     # ── BM25 search ───────────────────────────────────────────────────────
-    tokenized_query = query.lower().split()
+    tokenized_query = tokenize(query, BM25_TOKENIZER)
     bm25_raw = bm25_index.get_scores(tokenized_query)
     bm25_norm = _normalize(list(bm25_raw))
 
@@ -266,19 +282,13 @@ class RAGEngine:
     def _get_bm25_naive(self) -> tuple[BM25Okapi, list[Document]]:
         if self._bm25_naive is None:
             path = Path(PARENT_STORE_PATH) / "bm25_naive.pkl"
-            with open(path, "rb") as f:
-                data = pickle.load(f)
-            self._bm25_naive = data["index"]
-            self._bm25_naive_docs = data["docs"]
+            self._bm25_naive, self._bm25_naive_docs = _load_bm25(path)
         return self._bm25_naive, self._bm25_naive_docs
 
     def _get_bm25_child(self) -> tuple[BM25Okapi, list[Document]]:
         if self._bm25_child is None:
             path = Path(PARENT_STORE_PATH) / "bm25_child.pkl"
-            with open(path, "rb") as f:
-                data = pickle.load(f)
-            self._bm25_child = data["index"]
-            self._bm25_child_docs = data["docs"]
+            self._bm25_child, self._bm25_child_docs = _load_bm25(path)
         return self._bm25_child, self._bm25_child_docs
 
     def _get_parent_docs(self) -> list[dict]:

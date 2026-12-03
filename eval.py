@@ -45,7 +45,7 @@ QUESTION_SETS = {
 }
 # Varijable koje opisuju konfiguraciju (upisuju se u log)
 CONFIG_KEYS = [
-    "CHROMA_PATH", "PARENT_STORE_PATH", "EMBEDDING_MODEL", "RAG_TOP_K", "RAG_SIMILARITY_THRESHOLD",
+    "RAG_PROFILE", "CHROMA_PATH", "PARENT_STORE_PATH", "EMBEDDING_MODEL", "RAG_TOP_K", "RAG_SIMILARITY_THRESHOLD",
     "BM25_TOKENIZER", "FUSION", "RERANKER", "RERANK_CANDIDATES", "REFUSAL_MODE", "REFUSAL_THRESHOLD",
     "PARENT_SCORE", "QUERY_CORRECTION_MODE",
 ]
@@ -100,6 +100,8 @@ def main():
     for kv in args.set:
         k, v = kv.split("=", 1)
         os.environ[k] = v
+    # run_experiments.py podrazumijeva profil rada; eval mjeri trenutni pipeline
+    os.environ.setdefault("RAG_PROFILE", "current")
     sys.path.insert(0, ".")
     from run_experiments import doc_key, is_relevant, question_text
     from rag_engine import RAGEngine

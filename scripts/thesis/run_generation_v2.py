@@ -13,6 +13,8 @@ Svaki proces koristi jedan retriever i jedan model i piše u results/generation_
   venv/bin/python scripts/thesis/run_generation_v2.py --retriever minilm --model groq --experiments F H --kb <kb6>
   venv/bin/python scripts/thesis/run_generation_v2.py --retriever bgem3  --model groq --experiments H G --kb <kb6>
 """
+import os
+os.environ.setdefault("RAG_PROFILE", "paper")  # ponašanje iz rada (vidi settings.py)
 import argparse
 import json
 import os
