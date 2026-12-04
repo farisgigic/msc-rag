@@ -192,3 +192,27 @@ Korak 7b: prompt v2 (citati [n], čitljivi izvori 'dokument, čl. N, str. P', pr
 |---|---|---|---|---|---|---|---|---|---|
 | bs | 40 | 0.900 | 0.075 | 30 | 0.867 | 1.000 | 0.000 | 1.000 | 4.96 |
 | en | 40 | 0.175 | 0.200 | 30 | 0.900 | 1.000 | 0.000 | 0.986 | 4.70 |
+
+## step8_no_correction — 2026-12-04 17:26
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `CHUNKING (indeks)=structural`, `top_k=5`, `QUERY_CORRECTION_MODE=(korekcija off)`, α=0.5, korekcija=off, poređenje: `step5b_rerank15`
+
+Korak 8a (E3): fuzzy korekcija ISKLJUČENA. Na punoj bazi (88 % engleskog teksta) stara korekcija kvari ispravne upite (`zakasnim→snimaka`, `hoće→chose`, `moram→mora`, `košta→kosa`). Bez nje: bs bolje (0,877 → 0,902), ali typo lošije (0,877 → 0,838).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.267 (30) | 0.000 | 2786 | 0.025 [-0.025, +0.087] | 0.025 | 0.0 |
+| naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.567 (30) | 0.100 | 2974 | 0.0 [+0.000, +0.000] | 0.0 | 0.0 |
+| naive | typo | 0.825 | 0.850 | 0.850 | 0.838 | 0.744 | 0.850 | 0.900 (10) | 0.050 | 2739 | -0.04 [-0.152, +0.069] | -0.025 | 0.3 |
+
+## step8_correction_conservative — 2026-12-04 17:26
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `CHUNKING (indeks)=structural`, `top_k=5`, `QUERY_CORRECTION_MODE=conservative`, α=0.5, korekcija=on, poređenje: `step5b_rerank15`
+
+Korak 8b (E3): `QUERY_CORRECTION_MODE=conservative` — bez permutacijskog scorera, zamjena ne smije biti kraća od riječi, ne dira riječ čija BM25 osnova postoji u vokabularu (`legacy` = rad). Najbolje od tri varijante: bs 0,902 i typo 0,902, lažno odbijanje 0. **Usvojeno.** (EN se ne ispravlja zbog LANG_ROUTING.)
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.267 (30) | 0.000 | 2838 | 0.025 [-0.025, +0.087] | 0.025 | 0.0 |
+| naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.567 (30) | 0.100 | 2599 | 0.0 [+0.000, +0.000] | 0.0 | 0.0 |
+| naive | typo | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.800 (10) | 0.000 | 2642 | 0.025 [-0.025, +0.087] | 0.025 | 0.2 |

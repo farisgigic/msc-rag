@@ -117,6 +117,7 @@ def main():
     # Efektivne vrijednosti (nakon .env, defaulta i RAG_PROFILE)
     config = {"RAG_PROFILE": os.getenv("RAG_PROFILE", "current"),
               **{k: str(getattr(rag_engine, k, os.getenv(k, ""))) for k in CONFIG_KEYS},
+              "QUERY_CORRECTION_MODE": __import__("query_processor").CORRECTION_MODE,
               "CHUNKING (indeks)": read_index_meta(rag_engine.PARENT_STORE_PATH).get("chunking", "?"),
               "top_k": str(engine.top_k)}
     print(f"[eval] {args.config}: " + ", ".join(f"{k}={v}" for k, v in config.items() if v), flush=True)

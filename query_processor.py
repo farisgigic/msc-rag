@@ -21,12 +21,20 @@ import unicodedata
 
 from rapidfuzz import process, fuzz
 
+from settings import setting
+from text_utils import fold_diacritics, stem
+
 # Minimalna dužina riječi za fuzzy matching (kratke riječi se ne mijenjaju)
 MIN_WORD_LEN = 4
 # Minimalni score sličnosti (0-100) za Levenshtein poređenje
 SIMILARITY_THRESHOLD = 82
 # Minimalni score za sorted-char poređenje (hvata scrambled riječi)
 SORTED_CHAR_THRESHOLD = 85
+# legacy       = rad
+# conservative = bez permutacijskog scorera ("zakasnim" → "snimaka"), zamjena ne smije biti kraća
+#                od riječi ("moram" → "mora", "košta" → "kosa") i ne dira riječ čija osnova (BM25
+#                stemmer) postoji u vokabularu. Tipfeleri su uglavnom ispuštena slova/dijakritici.
+CORRECTION_MODE = setting("QUERY_CORRECTION_MODE", "conservative", paper="legacy")
 
 
 def _strip_diacritics(text: str) -> str:
@@ -75,6 +83,7 @@ class QueryProcessor:
         self._vocab_sorted: list[str] = []
         self._normalized_index: dict[str, int] = {}
         self._sorted_index: dict[str, int] = {}
+        self._vocab_stems: set[str] = set()
 
     def _ensure_vocab(self):
         if not self._vocab:
@@ -90,6 +99,7 @@ class QueryProcessor:
                 self._normalized_index.setdefault(w, i)
             for i, w in enumerate(self._vocab_sorted):
                 self._sorted_index.setdefault(w, i)
+            self._vocab_stems = {stem(fold_diacritics(w)) for w in self._vocab}
 
     def correct(self, query: str) -> tuple[str, list[tuple[str, str]]]:
         """
@@ -120,6 +130,11 @@ class QueryProcessor:
                 result_tokens.append(token)
                 continue
 
+            # Drugi oblik riječi iz vokabulara (ista osnova) — nije tipfeler
+            if CORRECTION_MODE == "conservative" and stem(fold_diacritics(token.lower())) in self._vocab_stems:
+                result_tokens.append(token)
+                continue
+
             # Scorer 1: Levenshtein ratio (standardne greške)
             match = process.extractOne(
                 token_normalized,
@@ -130,7 +145,7 @@ class QueryProcessor:
 
             # Scorer 2: Sorted-char ratio (scrambled/permuted slova)
             # "rpjiavm" → sort → "aijmprv", "prijavim" → sort → "aiijmprv"
-            if not match:
+            if not match and CORRECTION_MODE == "legacy":
                 token_sorted = "".join(sorted(token_normalized))
                 sorted_match = process.extractOne(
                     token_sorted,
@@ -143,6 +158,8 @@ class QueryProcessor:
                     idx = self._sorted_index[sorted_match[0]]
                     match = (self._vocab_normalized[idx], sorted_match[1], idx)
 
+            if match and CORRECTION_MODE == "conservative" and len(match[0]) < len(token_normalized):
+                match = None  # skraćivanje → vjerovatno ispravan drugi oblik, ne tipfeler
             if match:
                 matched_idx = self._normalized_index[match[0]]
                 replacement = self._vocab[matched_idx]

@@ -80,6 +80,7 @@ najbolja izmjerena konfiguracija; `RAG_PROFILE=paper` vraća **sve** prekidače 
 | `PARENT_SCORE` | `max` | `top` |
 | `REFUSAL_MODE` | `reranker_threshold` (0,009) | `retrieval_threshold` (0,3) |
 | `PROMPT_VERSION` | `v2` (citati [n], razlike po ciklusu) | `v1` |
+| `QUERY_CORRECTION_MODE` | `conservative` | `legacy` |
 
 `run_experiments.py` i `scripts/thesis/*` same postavljaju `RAG_PROFILE=paper`. Za tačne brojke iz
 rada koristite indekse iz `kb_backup_paper_2026-11-10/` (upute u njegovom README-u), npr.:
