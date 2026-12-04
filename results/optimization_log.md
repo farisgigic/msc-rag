@@ -170,3 +170,25 @@ Korak 5b: `RERANK_CANDIDATES=15` umjesto 30 (samo naive). Isti ili neznatno bolj
 | naive | bs | 0.850 | 0.900 | 0.925 | 0.877 | 0.807 | 0.925 | 0.267 (30) | 0.025 | 2528 | 0.006 [+0.000, +0.019] | 0.0 | 0.0 |
 | naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.567 (30) | 0.100 | 2570 | 0.012 [+0.000, +0.037] | 0.025 | 0.034 |
 | naive | typo | 0.850 | 0.900 | 0.925 | 0.877 | 0.807 | 0.925 | 0.600 (10) | 0.025 | 2636 | 0.006 [+0.000, +0.019] | 0.0 | 0.0 |
+
+## gen_v1_gemini (generisanje) — 2026-12-04 17:06
+
+Model: gemini, rag: naive, postavke: `PROMPT_VERSION=v1`
+
+Korak 7a: prompt iz rada (v1) na pretrazi iz koraka 6 (kb_v2, BGE-M3, RRF, reranker 15, prag 0,009). Model: Gemini (gemini-3.8-flash). Tačnost = auto_grade iz rada (ključne fraze na bosanskom → za EN potcijenjena, nije uporediva). Odbijanje = fallback na pretrazi ILI poruka odbijanja od LLM-a.
+
+| var | n s odg. | tačno (auto) | lažno odbij. | n bez odg. | odbij. (bez odg.) | citat [n] | neisprav. citat | jezik OK | latencija p50 s |
+|---|---|---|---|---|---|---|---|---|---|
+| bs | 40 | 0.850 | 0.075 | 30 | 0.867 | 0.000 | 0.000 | 1.000 | 5.90 |
+| en | 40 | 0.200 | 0.175 | 30 | 0.900 | 0.000 | 0.000 | 0.486 | 5.20 |
+
+## gen_v2_gemini (generisanje) — 2026-12-04 17:06
+
+Model: gemini, rag: naive, postavke: `PROMPT_VERSION=v2`
+
+Korak 7b: prompt v2 (citati [n], čitljivi izvori 'dokument, čl. N, str. P', pravilo za razlike po ciklusu/programu, odbijanje na jeziku pitanja). **Usvojeno.** bs tačnost 0,85 → 0,90 (2 pitanja, n.s.); citati 0 % → 100 % odgovora, bez neispravnih brojeva; jezik EN odgovora 0,49 → 0,99. Od 30 pitanja bez odgovora 26 odbijeno (bs i en). Pregled 4 neodbijena (bs): H01 (TOEFL/IELTS) i H12 (ECTS prakse) IMAJU odgovor u kurikulumima pune baze — oznaka 'bez odgovora' važi samo za bazu od 6 dokumenata iz rada; U08 (pušenje) — odgovor utemeljen na zabrani pušenja iz pravilnika; H11 — bot navodi da tačan iznos nije u pravilniku. Izmišljenih odgovora u ovom uzorku nije uočeno (ručni pregled 7 odgovora, ne sistematska ocjena). Lažna odbijanja bs: P04, P22 (LLM) i P39 (prag na pretrazi).
+
+| var | n s odg. | tačno (auto) | lažno odbij. | n bez odg. | odbij. (bez odg.) | citat [n] | neisprav. citat | jezik OK | latencija p50 s |
+|---|---|---|---|---|---|---|---|---|---|
+| bs | 40 | 0.900 | 0.075 | 30 | 0.867 | 1.000 | 0.000 | 1.000 | 4.96 |
+| en | 40 | 0.175 | 0.200 | 30 | 0.900 | 1.000 | 0.000 | 0.986 | 4.70 |

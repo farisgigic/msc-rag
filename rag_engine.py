@@ -107,7 +107,7 @@ PRAVILA:
 """
 
 # ── Prompt v2: citati [n], razlike po ciklusu, jezik pitanja (PROMPT_VERSION=v1 → prompt iz rada) ──
-PROMPT_VERSION = setting("PROMPT_VERSION", "v1", paper="v1")  # v2 se uključuje nakon eval_generation
+PROMPT_VERSION = setting("PROMPT_VERSION", "v2", paper="v1")
 
 REFUSAL_BS = ("Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: "
               "studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.")

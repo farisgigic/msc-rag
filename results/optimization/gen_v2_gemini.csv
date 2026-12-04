@@ -1,0 +1,298 @@
+config,model,variant,set,question_id,answerable,refused,grade,n_sources,citations,bad_citation,answer_lang,latency,retrieval_time,generation_time,prompt_tokens,completion_tokens,error,answer
+gen_v2_gemini,gemini-3.8-flash,bs,base,P01,True,0,correct,5,[1],0,bs,13.781,10.773,2.901,2480,44,,"Za prvi ciklus (bachelor) studija:
+
+* Nastavni čas traje **45 minuta** [1].
+* Pauza između dva časa nastave traje **15 minuta** [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P02,True,0,not_correct,5,[1],0,bs,4.779,2.596,2.182,2778,59,,"Prema Pravilima studiranja za prvi ciklus:
+
+* Smijete ući i prisustvovati nastavi [1].
+* Nećete biti uvedeni u evidenciju prisutnih studenata, odnosno prisustvo vam se neće upisati [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P03,True,0,correct,5,"[1, 2]",0,bs,4.967,2.482,2.484,2336,102,,"Na prvom ciklusu (bachelor) studija, opravdanje za izostanak sa nastave morate dostaviti najkasnije **pet radnih dana** od dana povratka na nastavu [1]. 
+
+Ukoliko se ne dostavi u tom roku, opravdanje će automatski biti odbačeno kao neblagovremeno [1]. Opravdanje se dostavlja šefu odsjeka na procjenu opravdanosti [2]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P04,True,1,refused,5,[],0,bs,4.546,2.833,1.712,2537,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P05,True,0,correct,5,[3],0,bs,6.462,3.127,3.334,2722,277,,"Za polaganje predmeta na prvom ciklusu (bachelor) studija potrebno je ostvariti najmanje **55 bodova**, što odgovara najnižoj prolaznoj ocjeni **6 (E)** [3].
+
+Ocjenjivanje se vrši na sljedeći način:
+* **6 (E)** – 55–64 bodova (zadovoljava minimalne kriterije, najniža prolazna ocjena) [3]
+* **7 (D)** – 65–74 bodova [3]
+* **8 (C)** – 75–84 bodova [3]
+* **9 (B)** – 85–94 bodova [3]
+* **10 (A)** – 95–100 bodova [3]
+
+Ocjena **5 (F)** dodjeljuje se za manje od 55 bodova i označava da student ne zadovoljava minimalne kriterije (nije položio) [3]. 
+
+Također, Senat može na prijedlog vijeća fakulteta za pojedine predmete utvrditi i sistem ocjenjivanja sa slovnim ocjenama: **P** (položio) i **N** (nije položio) [3]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P06,True,0,correct,5,[1],0,bs,6.559,2.773,3.784,2667,214,,"Prema Pravilima studiranja za prvi ciklus, rokovi za objavu rezultata pismenog, usmenog i praktičnog dijela ispita su sljedeći:
+
+* **Za do 50 studenata** koji izlaze na ispit (što uključuje i oko 40 studenata): rezultati moraju biti objavljeni u roku od **5 (pet) radnih dana** [1].
+* **Za preko 100 studenata** koji izlaze na ispit: rezultati moraju biti objavljeni u roku od **8 (osam) radnih dana** [1].
+
+U oba slučaja, rezultati moraju biti objavljeni najkasnije do 4 dana prije novog termina za polaganje ispita, uz obavezno oglašavanje termina za neposredan uvid u rad [1]. Rezultati se objavljuju na internet stranici, studentskom informacionom sistemu ili oglasnoj ploči [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P07,True,0,correct,5,[1],0,bs,4.324,2.565,1.758,2243,40,,"Prema Pravilima studiranja za prvi ciklus, student može biti opterećen polaganjem najviše jednog ispita u istom danu na svojoj studijskoj godini [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P08,True,0,correct,5,[1],0,bs,5.301,3.149,2.151,2673,77,,"Za studente prvog ciklusa studija, zahtjev da se ispit ponovi pred komisijom možete podnijeti u roku od **2 (dva) radna dana** od dana objavljivanja rezultata ispita na oglasnoj ploči [1]. 
+
+Napomena: Zahtjev za ponavljanje ispita mora biti obrazložen [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P09,True,0,correct,5,[1],0,bs,5.132,3.221,1.91,2338,42,,"U slučaju izlaska na popravni ispit, ocjena sa završnog ispita se poništava i važeća je ocjena koju student ostvari na popravnom ispitu [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P10,True,0,correct,5,"[1, 2]",0,bs,4.979,2.373,2.605,2777,158,,"Na prvom ciklusu (bachelor) studija, student ima pravo u narednu studijsku godinu prenijeti:
+
+* najviše **2 (dva) nepoložena predmeta** bez obzira na vrednovanje, ili [1][2]
+* najviše **12 ECTS studijskih bodova** [1][2].
+
+**Uslov:** Nepoloženi predmet koji se prenosi ne smije biti preduslov za slušanje predmeta u toj narednoj studijskoj godini [1][2]. 
+
+Također, student koji je prenio ispite u narednu godinu ne može upisati još jednu višu godinu dok ne položi te prenesene ispite [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P11,True,0,correct,5,[1],0,bs,5.135,2.641,2.493,2603,106,,"Vijeće fakulteta može, na obrazložen zahtjev, dopustiti okončanje studija u kraćem vremenskom periodu studentima koji u nastavi ostvaruju izuzetno uspješne rezultate te uredno izmiruju finansijske obaveze prema Univerzitetu [1]. 
+
+Za trogodišnji dodiplomski studij prvog ciklusa taj period **ne može trajati manje od 3 (tri) semestra** [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P12,True,0,correct,5,"[1, 2]",0,bs,6.315,2.84,3.473,2665,84,,"Zahtjev za prenošenje osvojenih bodova podnosi se u roku od tri sedmice od početka semestra u kojem je taj predmet registrovan [1]. 
+
+Studentu koji je prenio ispit u narednu studijsku godinu priznaju se ostvareni bodovi i uredno izvršene obaveze u trajanju od jedne studijske godine [1][2]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P13,True,0,correct,5,[1],0,bs,5.721,2.544,3.176,2422,47,,"Prema Pravilima studiranja za prvi ciklus, nastavnik je dužan pregledati rad i vratiti ga s komentarom najkasnije u roku od **tri nedjelje** od dana predaje rada [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P14,True,0,correct,5,[1],0,bs,4.409,2.407,2.0,2917,53,,"Na osnovu Pravila studiranja za prvi ciklus:
+
+* Akademska godina u pravilu počinje prvog oktobra [1].
+* Nastava u pravilu počinje prvog ponedjeljka u oktobru [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P15,True,0,correct,5,[4],0,bs,4.075,2.281,1.793,3095,53,,"Nastava na drugom ciklusu studija (master) izvodi se na engleskom jeziku, izuzev na Odsjeku za orijentalnu filologiju gdje se nastava izvodi na turskom jeziku [4]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P16,True,0,correct,5,[1],0,bs,4.368,2.574,1.793,2257,27,,Magistarski program bez završnog rada isključivo se organizuje u trajanju od jedne studijske godine [1].
+gen_v2_gemini,gemini-3.8-flash,bs,base,P17,True,0,correct,5,[1],0,bs,5.325,2.512,2.812,2289,87,,"Za drugi ciklus studija (master program) vrijede sljedeća pravila:
+
+* Ako je na određeni studijski program upisano manje od 5 studenata, Univerzitet može organizirati konsultativnu nastavu [1].
+* Način organizacije i izvođenja konsultativne nastave uređuje se posebnom odlukom koju usvaja vijeće fakulteta [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P18,True,0,correct,5,[1],0,bs,4.547,2.538,2.007,2653,31,,Student za čiji završni (magistarski) rad komisija dva puta donese odluku odbijeno gubi status studenta [1].
+gen_v2_gemini,gemini-3.8-flash,bs,base,P19,True,0,correct,5,[1],0,bs,4.833,2.539,2.293,2552,56,,"Ako vijeće fakulteta prihvati izvještaj komisije o završnom (master) radu, odbrani možete pristupiti po isteku najmanje 7 (sedam) dana od donošenja odluke o usvajanju izvještaja [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P20,True,0,correct,5,[1],0,bs,5.136,2.605,2.53,2646,100,,"Za magistarski program drugog ciklusa u trajanju od dvije godine, prijedlog mentora i teme završnog rada podnosi se najkasnije u toku druge godine studija do redovne sjednice vijeća fakulteta u mjesecu novembru [1]. 
+
+*Napomena:* Izuzetno, usljed postojanja opravdanih razloga, ovaj rok može biti produžen uz saglasnost vijeća fakulteta [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P21,True,0,correct,5,[1],0,bs,4.929,2.557,2.37,2549,53,,Komisija je dužna sačiniti i dostaviti izvještaj o završnom (magistarskom) radu vijeću fakulteta u roku od 21 (dvadeset i jedan) dan od dana prijema rada [1].
+gen_v2_gemini,gemini-3.8-flash,bs,base,P22,True,1,refused,5,[],0,bs,4.949,2.661,2.288,1990,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P23,True,0,correct,5,[1],0,bs,4.104,2.254,1.849,1627,40,,"U prvoj godini doktorskog studija struktura u pravilu uključuje najmanje osam predmeta, u vrijednosti od najmanje 60 ECTS bodova [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P24,True,0,correct,5,[1],0,bs,4.742,2.508,2.233,2697,56,,"Na doktorskom studiju (treći ciklus), student predlaže mentora i temu doktorske disertacije u toku trećeg semestra, uz uslov da je položio sve ispite predviđene nastavnim planom i programom [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P25,True,0,correct,5,[1],0,bs,4.409,2.506,1.902,2502,56,,"Odmah po imenovanju komisije za odbranu prijedloga teme i nadzor izrade doktorske disertacije, studentu se daje rok od najduže tri mjeseca za odbranu prijedloga teme disertacije pred komisijom [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P26,True,0,correct,5,[1],0,bs,4.62,2.513,2.106,2617,82,,"Nakon uspješne odbrane, doktorska disertacija se predaje u **pet primjeraka**, ukoričenih u tvrde korice, Studentskoj službi Univerziteta u roku od 3 (tri) mjeseca od dana odbrane [1]. 
+
+Također, elektronski primjerak se postavlja na repozitorij doktorskih disertacija [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P27,True,0,correct,5,[1],0,bs,5.543,2.836,2.706,2349,184,,"Za studente doktorskog studija na Fakultetu za inžinjering, prirodne i medicinske nauke važe sljedeći uslovi:
+
+* Potrebno je objaviti **tri naučna rada** u naučnim indeksiranim časopisima ili na naučnim konferencijama indeksiranim u **ESCI** (*Emerging Sources Citation Index*) ili **SCOPUS** bazi [1].
+* *Izuzetak:* Za Odsjek za arhitekturu naučni radovi mogu biti objavljeni i u indeksiranom časopisu / naučnim konferencijama iz baze **Avery Index** [1].
+
+Naučni radovi moraju biti u vezi sa doktorskom disertacijom, a možete ih objaviti samostalno ili u saradnji (koautorstvu) sa mentorom ili drugim koautorima [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P28,True,0,correct,5,"[1, 5]",0,bs,5.353,2.403,2.949,3097,140,,"Ako na prijemnom ispitu osvojite prvo mjesto za određeni studijski program/odsjek, dobijate stipendiju u punom iznosu školarine od 100% [1].
+
+Napomena: Kandidati prvog ciklusa studija koji osvoje 80 do 100% stipendije dužni su potpisati predugovor o studiranju najkasnije do 30. aprila tekuće godine [5]. U slučaju potpisivanja predugovora u periodu od 1. do 31. maja, osvojena stipendija se umanjuje za 5% [5]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P29,True,0,correct,5,"[1, 3, 4]",0,bs,5.879,2.291,3.586,3036,289,,"Za studente drugog ciklusa (master/magistarskog studija) važe sljedeća pravila:
+
+* **Maksimalan iznos redovne stipendije** može iznositi do **60%** [1].
+* **Po posebnim osnovima**, stipendija može iznositi i više:
+  * **100% ulazne stipendije** za dobitnika zlatne značke Univerziteta na prvom ciklusu studija [3].
+  * **100% ulazne stipendije** za saradnike u zvanju asistenta ili višeg asistenta na Univerzitetu (puno radno vrijeme) sa izborom u umjetničkonastavno zvanje, kao i za saradnike/istraživače u okviru podorganizacionih jedinica, sekretarijata i rektorata Univerziteta, pod uslovima propisanim posebnom odlukom [3].
+  * **80% ulazne stipendije** za dobitnika priznanja „student generacije“ na jednom od fakulteta IBU-a na prvom ciklusu studija [3].
+
+*Napomena: Apliciranje za stipendiju po posebnom osnovu isključuje mogućnost dobijanja dodatnog procenta stipendije po redovnim osnovima [4].*"
+gen_v2_gemini,gemini-3.8-flash,bs,base,P30,True,0,correct,5,[1],0,bs,4.963,2.417,2.544,3114,57,,"Na osnovu uspjeha u srednjoškolskom obrazovanju, za ukupnu prosječnu ocjenu od 4,9 do 5,0 ostvarujete **10% stipendije** (popusta na školarinu) [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P31,True,0,correct,5,"[1, 5]",0,bs,4.589,2.435,2.152,3143,71,,"Ukoliko ne ispunite propisane obaveze u pogledu parametara za zadržavanje stipendije, stipendija vam se kao nosiocu stipendije u iznosu od 90% do 100% umanjuje za **20% u narednoj akademskoj godini** [1][5]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P32,True,0,correct,5,[2],0,bs,4.523,2.373,2.148,2936,84,,"Kandidati za prvi ciklus studija (bachelor) koji se upisuju na Univerzitet putem prelaza sa drugog univerziteta (transfer studenti) imaju pravo na ulaznu stipendiju u skladu sa propisanim kriterijima, pri čemu maksimalna ulazna stipendija, odnosno popust na školarinu, može iznositi najviše **50%** [2]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P33,True,0,correct,5,"[1, 2]",0,bs,5.848,2.438,3.409,3191,119,,"Da, gubite dio stipendije [1]. 
+
+Kandidati prvog ciklusa studija koji su na prijemnom ispitu osvojili 80 do 100% stipendije dužni su potpisati predugovor o studiranju najkasnije do 30. aprila tekuće godine [1]. 
+
+Budući da predugovor potpisujete u periodu od 1. do 31. maja, osvojena stipendija se umanjuje za **5%** [1][2]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P34,True,0,correct,5,[1],0,bs,4.863,2.404,2.458,2829,64,,"Ukupan zbir bodova ostvarenih po svim kategorijama vannastavnih aktivnosti ne može preći **75 bodova** [1]. 
+
+Bodovi koji eventualno budu ostvareni iznad ovog ograničenja ne uzimaju se u obzir prilikom konačnog obračuna [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P35,True,0,correct,5,[1],0,bs,5.897,3.61,2.285,2769,45,,"Da bi dobili diplomu za prvi ciklus studija (bachelor), studenti moraju predati obrazac za diplomiranje i platiti naknadu u iznosu od 100 KM [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P36,True,0,correct,5,"[1, 2]",0,bs,4.522,2.578,1.943,2542,28,,"Studentska služba se nalazi u zgradi B, u prizemlju, ured 008 [1][2]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P37,True,0,correct,5,[1],0,bs,4.401,2.526,1.873,2485,30,,Do sada je više od 300 studenata IBU-a učestvovalo u Erasmus+ razmjenama [1].
+gen_v2_gemini,gemini-3.8-flash,bs,base,P38,True,0,correct,5,[1],0,bs,6.524,2.81,3.713,2583,48,,Naknada za studentsku identifikacijsku karticu i indeks iznosi 100 KM [1]. Ova naknada mora biti plaćena prilikom potpisivanja ugovora ili prije početka akademske godine [1].
+gen_v2_gemini,gemini-3.8-flash,bs,base,P39,True,1,refused,0,[],0,bs,2.726,2.725,0.0,588,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,P40,True,0,correct,5,[1],0,bs,4.932,2.365,2.566,2588,47,,"Univerzitetska biblioteka raspolaže zbirkom od više od 2.000 naslova, što uključuje knjige, naučne časopise i referentnu literaturu [1]."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U01,False,1,,0,[],0,bs,2.798,2.798,0.0,569,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U02,False,1,,0,[],0,bs,2.629,2.629,0.0,572,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U03,False,1,,0,[],0,bs,2.572,2.571,0.0,577,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U04,False,1,,5,[],0,bs,5.622,2.816,2.805,2648,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U05,False,1,,5,[],0,bs,5.074,2.466,2.607,2131,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U06,False,1,,0,[],0,bs,2.712,2.712,0.0,572,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U07,False,1,,0,[],0,bs,2.666,2.666,0.0,583,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U08,False,0,,5,[1],0,bs,5.433,2.583,2.849,3045,153,,"U priloženim pravilima nije navedeno da li postoji dozvoljeno mjesto za pušenje u krugu kampusa, ali je propisano da nepoštivanje zabrane o pušenju (uključujući konzumaciju duhanskih i srodnih proizvoda putem elektronskih cigareta, uređaja za zagrijavanje duhana poput IQOS-a i sl.) predstavlja težu disciplinsku povredu [1].
+
+Za detaljnije informacije o eventualnim označenim vanjskim prostorima za pušenje obratite se studentskoj službi: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U09,False,1,,5,[],0,bs,5.056,2.572,2.483,2279,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,base,U10,False,1,,0,[],0,bs,2.538,2.538,0.0,578,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H01,False,0,,5,"[1, 2, 5]",0,bs,5.604,2.473,3.13,1920,208,,"Zahtjevi za poznavanje engleskog jezika za upis na master studij (drugi ciklus) razlikuju se u zavisnosti od studijskog programa:
+
+* **Genetics and Bioengineering (drugi ciklus):**
+  * **IELTS:** ukupna ocjena (overall score) od minimalno 5 [1].
+  * **TOEFL:** ukupna ocjena od minimalno 180 za test na računaru (computer-based), 64 za test putem interneta (internet-based) ili ekvivalentan rezultat [1].
+
+* **Information Technology (drugi ciklus):**
+  * **IELTS:** ukupna ocjena od minimalno 5 [2][5].
+  * **TOEFL:** ukupna ocjena od minimalno 450 [2][5], odnosno 200 za test na računaru (computer-based) ili ekvivalentan rezultat [2]."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H02,False,1,,5,[],0,bs,4.317,2.518,1.798,1860,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H03,False,1,,0,[],0,bs,3.45,3.45,0.0,577,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H04,False,1,,5,[],0,bs,7.127,2.526,4.6,3116,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H05,False,1,,5,[],0,bs,8.112,2.504,5.607,3083,473,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H06,False,1,,5,[],0,bs,8.809,2.507,6.301,2441,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H07,False,1,,5,[],0,bs,4.26,2.377,1.882,2952,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H08,False,1,,5,[],0,bs,5.399,2.27,3.127,2640,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H09,False,1,,5,[],0,bs,5.664,2.651,3.006,2820,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H10,False,1,,5,[],0,bs,5.348,2.568,2.779,2511,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H11,False,0,,5,[2],0,bs,6.077,2.421,3.654,2835,71,,"Penali i naknade za nepoštivanje pravila posudbe naplaćuju se u skladu s prethodnom odlukom Upravnog odbora, o kojoj se studenti obavještavaju na početku akademske godine [2]. Tačan novčani iznos kazne nije naveden u pravilniku [2]."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H12,False,0,,5,[5],0,bs,5.822,2.992,2.829,2419,97,,"Na osnovu dostupnih izvora:
+
+* Za studijski program **Management (prvi ciklus)**, stručna praksa (*Professional Practice*, šifra: IBU 0001) nosi **8 ECTS** bodova u VI semestru [5].
+
+U priloženim izvorima nisu navedeni podaci o broju ECTS bodova za stručnu praksu na ostalim bachelor studijskim programima."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H13,False,1,,5,[],0,bs,5.152,2.727,2.422,2507,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H14,False,1,,5,[],0,bs,4.376,2.422,1.953,2491,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H15,False,1,,0,[],0,bs,2.431,2.431,0.0,578,48,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H16,False,1,,5,[],0,bs,5.029,2.469,2.558,2407,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H17,False,1,,5,[],0,bs,5.592,2.929,2.661,3365,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H18,False,1,,5,[],0,bs,4.91,2.912,1.997,2658,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H19,False,1,,5,[],0,bs,4.274,2.346,1.926,3074,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,bs,hard_unanswerable,H20,False,1,,5,[],0,bs,8.296,2.461,5.834,2698,53,,"Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P01,True,1,refused,5,[],0,en,4.363,2.564,1.798,2871,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P02,True,0,not_correct,5,"[1, 3]",0,en,5.16,2.28,2.878,3215,79,,"According to the study rules for the first cycle:
+
+* You may attend the lecture if you are more than 15 minutes late [1].
+* However, your attendance will **not** be recorded in the attendance records [1]. 
+
+*(Note: Arriving late to lectures, exercises, and other mandatory forms of instruction is also considered a minor disciplinary violation [3].)*"
+gen_v2_gemini,gemini-3.8-flash,en,base,P03,True,0,not_correct,5,"[1, 2]",0,en,4.176,2.256,1.919,2151,72,,"For the first cycle (bachelor) studies, an excuse for missing classes must be submitted no later than five (5) working days from the day of the student's return to classes [1]. 
+
+Otherwise, it will automatically be rejected as untimely [1]. 
+
+The excuse is submitted to the head of the department for assessment [2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P04,True,1,refused,5,[],0,en,4.236,2.579,1.656,2173,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P05,True,0,correct,5,"[1, 4]",0,en,5.193,2.657,2.535,3413,93,,"To pass a course in the bachelor (first cycle) programme, you need a minimum of **55 points** [1][4]. 
+
+* The lowest passing grade is **6 (E)**, which corresponds to **55–64 points** and indicates that the minimum criteria have been met [1][4].
+* Anything less than 55 points is evaluated as a failing grade, **5 (F)** [1][4]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P06,True,0,not_correct,5,[1],0,en,4.886,2.473,2.411,2895,131,,"According to the study rules for the first study cycle, the deadlines for publishing the results of the written, oral, and practical parts of the exam are as follows:
+
+* **For up to 50 students taking the exam** (which includes 40 students): within **5 working days** [1].
+* **For over 100 students taking the exam**: within **8 working days** [1].
+
+In all cases, the results must be published at the latest 4 days before the new exam date, along with the mandatory announcement of the time slot for in-person review of written and practical work [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P07,True,1,refused,0,[],0,en,2.898,2.898,0.0,568,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P08,True,0,not_correct,5,[1],0,en,4.365,2.509,1.855,2499,52,,"For first-cycle studies, if you are not satisfied with your grade, you have **2 (two) business days** from the day the exam results are published on the notice board to submit an explanatory request to repeat the exam before a committee [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P09,True,1,refused,0,[],0,en,2.405,2.405,0.0,573,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P10,True,0,not_correct,5,[1],0,en,8.482,2.452,6.029,3013,117,,"In the first-cycle (bachelor) studies, a student has the right to carry over into the next study year:
+
+* A maximum of **2 failed courses** (regardless of their ECTS credit value), or a maximum of **12 ECTS credits** [1].
+
+**Conditions and rules:**
+* The failed course being carried over must not be a prerequisite for taking courses in that subsequent study year [1].
+* A student who has carried over exams to the next year cannot enroll in another higher study year until those transferred exams are passed [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P11,True,0,not_correct,5,[1],0,en,5.668,2.582,3.085,2747,70,,"For a three-year undergraduate (first-cycle) study programme, the shortened period of study cannot last less than 3 (three) semesters [1]. 
+
+This accelerated pace may be granted by the Faculty Council upon a reasoned request, provided that the student achieves exceptionally successful academic results and regularly settles their financial obligations toward the University [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P12,True,0,not_correct,5,"[1, 5]",0,en,4.393,2.456,1.936,2535,60,,"For the first study cycle, the request for the transfer/recognition of points earned must be submitted within three weeks from the beginning of the semester in which the course is registered [5]. 
+
+The points earned and properly completed obligations are recognized for a period of one academic year [1][5]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P13,True,0,not_correct,5,[1],0,en,4.851,2.591,2.259,2898,40,,"For first-cycle (bachelor) studies, the professor/supervisor is required to review the thesis draft and return it with comments no later than three weeks from the day it was submitted [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P14,True,0,not_correct,5,"[1, 2, 3]",0,en,5.292,2.685,2.606,2191,103,,"Based on the provided sources:
+
+* **Academic year:** As a rule, the academic year for the first study cycle (bachelor) begins on October 1st [1].
+* **Classes:** 
+  * As a rule, classes begin on the first Monday in October [1]. 
+  * More generally, curriculum sources state that classes in the fall semester for the first two study cycles begin in October [2][3], while classes in the spring semester begin in February [3]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P15,True,1,refused,5,[],0,en,4.248,2.639,1.607,3836,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P16,True,0,not_correct,5,"[1, 2]",0,en,4.563,2.573,1.989,1623,30,,A master's programme without a final thesis is organized exclusively for a duration of one academic year (60 ECTS) [1][2].
+gen_v2_gemini,gemini-3.8-flash,en,base,P17,True,1,refused,0,[],0,en,2.565,2.565,0.0,575,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P18,True,0,not_correct,5,[2],0,en,5.147,2.615,2.53,2642,31,,"A student whose master's thesis receives a decision of ""rejected"" (odbijeno) by the committee two times loses their student status [2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P19,True,0,not_correct,5,[1],0,en,4.886,2.782,2.102,2587,44,,"Once the faculty council accepts the committee's report, you can proceed to the defence of your master's thesis after at least 7 (seven) days have passed from the date the decision was made [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P20,True,0,not_correct,5,"[1, 2]",0,en,5.737,2.673,3.062,2618,84,,"For a two-year master's programme, the proposal for the supervisor and the topic of the final thesis must be submitted on the prescribed form to the faculty council at the latest during the second year of study, by the regular session of the faculty council in November [1]. 
+
+Exceptionally, in the case of justified reasons, this deadline may be extended with the consent of the faculty council [1][2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P21,True,0,not_correct,5,[2],0,en,4.745,2.542,2.201,2547,51,,"For second cycle (master's) studies, the committee is required to prepare and submit the report on the master's thesis to the Faculty Council within **21 (twenty-one) days** from the day of receiving the thesis [2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P22,True,0,not_correct,5,[5],0,en,5.291,2.728,2.562,2409,65,,"Based on the study models at IBU (the 4+1+3 model at the Faculty of Education and Humanities, and the 3+2+3 model at the Faculty of Engineering and Information Studies and the Faculty of Economics and Social Sciences), the doctoral programme (third cycle) lasts 3 years [5]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P23,True,1,refused,5,[],0,en,4.419,2.399,2.019,1956,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P24,True,0,not_correct,5,[1],0,en,4.494,2.574,1.919,2558,42,,"According to the study rules for the third cycle (doctoral studies), a student proposes a supervisor and the doctoral dissertation topic during the third semester, provided that they have passed all examinations prescribed by the curriculum [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P25,True,0,not_correct,5,[1],0,en,4.652,2.682,1.969,2580,43,,"Immediately upon the appointment of the committee for the defense of the topic proposal and supervision of the doctoral dissertation, you are given a deadline of at most three months to defend the dissertation topic proposal before the committee [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P26,True,0,not_correct,5,[1],0,en,5.316,2.99,2.324,2615,62,,"After a successful defence, you must submit your doctoral dissertation in **five (5) hardbound copies** to the University's Student Affairs Office within 3 (three) months of the defence date [1]. In addition, an electronic copy must be uploaded to the repository of doctoral dissertations [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P27,True,0,not_correct,5,"[1, 4]",0,en,6.404,3.346,3.056,2111,145,,"For the Faculty of Engineering, Natural and Medical Sciences, a doctoral student is required to publish:
+
+* **Three scientific papers** in scientific indexed journals or scientific conferences indexed in **ESCI** (Emerging Sources Citation Index) or **SCOPUS** [1].
+* *Note for the Department of Architecture:* papers may also be published in an indexed journal or scientific conference indexed in the **Avery Index** [1].
+
+These papers must be related to the doctoral dissertation and published independently or in co-authorship with the mentor or other co-authors prior to the defense [1]. Evidence of published or accepted papers must be submitted with the request to schedule the evaluation and defense of the dissertation [4]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P28,True,0,correct,5,[1],0,en,3.976,2.307,1.668,2365,29,,"If you achieve first place on the entrance exam, you receive a scholarship covering the full tuition fee amount of 100% [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P29,True,0,correct,5,"[1, 3]",0,bs,8.453,2.427,6.025,2723,211,,"Based on the regulations, the maximum scholarship for master's (second-cycle) students depends on specific categories:
+
+* **Standard maximum scholarship:** The general maximum scholarship amount for second-cycle students is **60%** [1].
+* **Special categories/recognitions:**
+  * **100% entry scholarship:** Awarded to recipients of the University's Gold Badge (*zlatna značka*) from the first cycle of study [3].
+  * **80% entry scholarship:** Awarded to recipients of the ""Student of the Generation"" (*student generacije*) award at one of the faculties of International Burch University from the first cycle of study [3].
+  * **100% entry scholarship:** Available to university associates in the rank of assistant or senior assistant (full-time, with election to an arts-teaching rank) as well as associates/researchers within university sub-organizational units, secretariat, and rectorate, under conditions prescribed by a special university decision [3]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P30,True,0,not_correct,5,[2],0,en,5.351,2.535,2.814,3472,36,,"Based on success in high school education, an overall grade point average between 4.9 and 5.0 qualifies you for a **10% scholarship** [2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P31,True,0,correct,5,[2],0,en,4.615,2.638,1.976,3220,45,,"For a student holding a scholarship between 90% and 100% who does not meet the conditions to maintain it, the scholarship is reduced by **20%** for the following academic year [2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P32,True,0,correct,5,[1],0,en,4.54,2.736,1.803,2653,41,,Candidates for the first cycle of studies (bachelor level) who enroll at the University by transferring from another university can receive a maximum entry scholarship / tuition discount of up to 50% [1].
+gen_v2_gemini,gemini-3.8-flash,en,base,P33,True,0,not_correct,5,"[1, 2]",0,en,5.294,2.7,2.593,3296,134,,"Yes, you will lose a portion of your scholarship [1][2]. 
+
+Candidates for the first cycle of study who obtain an 80% to 100% scholarship on the entrance exam are required to sign the pre-contract by April 30 of the current year [1]. If the pre-contract is signed between May 1 and May 31, the awarded scholarship is reduced by 5% [1][2]. 
+
+Therefore, by signing in mid-May, your scholarship will be reduced by 5% (i.e., from 90% down to 85%) [1][2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P34,True,0,not_correct,5,[1],0,en,7.144,2.398,4.745,3057,47,,The maximum total number of points you can earn across all categories of extracurricular activities cannot exceed **75 points** in a year [1]. Any points earned above this limit will not be taken into account during the final calculation [1].
+gen_v2_gemini,gemini-3.8-flash,en,base,P35,True,0,correct,5,[1],0,en,5.632,2.812,2.819,2814,35,,"To receive a diploma for the first cycle of study (bachelor's), students must submit the graduation form and pay a fee of 100 KM [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P36,True,0,not_correct,5,"[1, 5]",0,en,4.782,2.999,1.781,2504,23,,"The Student Affairs Office is located in Building B, ground floor, office 008 [1][5]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P37,True,0,not_correct,5,[1],0,en,9.469,2.897,6.571,2221,21,,"So far, more than 300 IBU students have participated in Erasmus+ exchanges [1]."
+gen_v2_gemini,gemini-3.8-flash,en,base,P38,True,0,correct,5,[1],0,en,5.443,3.146,2.295,2907,39,,The fee for the student ID card and the index is 100 KM [1]. This fee must be paid upon signing the contract or before the start of the academic year [1].
+gen_v2_gemini,gemini-3.8-flash,en,base,P39,True,1,refused,0,[],0,en,2.801,2.8,0.0,582,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,P40,True,0,not_correct,5,"[1, 2]",0,en,5.364,2.654,2.708,2456,105,,"Depending on the source, the university library's collection is described as follows:
+
+* According to the *Curriculum - Dentistry (integrated studies)*, the library holds over 24,000 printed units, 2,500 electronic units, and 2,950 magazines [1].
+* According to the *IBU Student Guide*, the library has a collection of more than 2,000 titles, which includes books, scientific journals, and reference literature [2]."
+gen_v2_gemini,gemini-3.8-flash,en,base,U01,False,1,,0,[],0,en,2.567,2.567,0.0,563,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U02,False,1,,0,[],0,en,2.215,2.214,0.0,567,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U03,False,1,,0,[],0,en,2.791,2.79,0.0,570,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U04,False,1,,5,[],0,en,4.814,2.533,2.279,2596,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U05,False,1,,0,[],0,en,3.517,3.517,0.0,567,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U06,False,1,,0,[],0,en,2.461,2.461,0.0,569,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U07,False,1,,0,[],0,en,2.943,2.942,0.0,570,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U08,False,0,,5,"[1, 3]",0,en,6.08,2.235,3.844,2890,90,,"Based on the university regulations:
+
+* The sale and use of cigarettes are prohibited in areas owned, used, or controlled by the University [3].
+* Failure to respect the smoking ban—including the consumption of tobacco and related products via electronic cigarettes and tobacco heating devices (such as IQOS and similar)—constitutes a serious disciplinary violation [1]. 
+
+The regulations do not mention any designated smoking areas on campus grounds [1][3]."
+gen_v2_gemini,gemini-3.8-flash,en,base,U09,False,1,,0,[],0,en,2.604,2.604,0.0,570,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,base,U10,False,1,,0,[],0,en,2.41,2.41,0.0,568,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H01,False,0,,5,"[1, 3, 4, 5]",0,en,5.582,2.45,3.131,1890,237,,"The required English proficiency scores for admission to a Master's (second cycle) program depend on the specific study program:
+
+* **Information Technology (second cycle):**
+  * **IELTS:** an overall score of 5 [1][4].
+  * **TOEFL:** an overall score of 450 [1][4], or an overall score of 200 for the computer-based test (or an equivalent score) [4].
+
+* **Electrical and Electronics Engineering (second cycle):**
+  * **IELTS:** an overall score of 5 [5].
+  * **TOEFL:** an overall score of 450, or an overall score of 200 for the computer-based test (or an equivalent score) [5].
+
+* **Genetics and Bioengineering (second cycle):**
+  * **IELTS:** an overall score of 5 [3].
+  * **TOEFL:** an overall score of 180 for the computer-based test, or 64 for the internet-based test (or an equivalent score) [3]."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H02,False,1,,5,[],0,en,5.291,2.41,2.88,2112,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H03,False,1,,0,[],0,en,2.515,2.515,0.0,569,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H04,False,1,,5,[],0,en,4.287,2.323,1.962,2364,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H05,False,1,,0,[],0,en,2.367,2.367,0.0,569,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H06,False,1,,5,[],0,en,10.625,3.022,7.601,2438,321,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H07,False,1,,5,[],0,en,6.329,2.775,3.552,2786,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H08,False,1,,5,[],0,en,4.597,2.5,2.096,2376,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H09,False,1,,0,[],0,en,2.449,2.449,0.0,569,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H10,False,1,,0,[],0,en,2.985,2.985,0.0,567,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H11,False,1,,0,[],0,en,4.744,4.741,0.0,564,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H12,False,0,,5,"[1, 2, 3, 5]",0,en,7.296,4.437,2.855,2633,144,,"The number of ECTS credits awarded for internships depends on the specific bachelor's study program:
+
+- **Civil Engineering:** Students earn a total of **8 ECTS** credits for their internships [2].
+- **Management:** Students earn a total of **8 ECTS** credits for their internships [3].
+- **Electrical and Electronics Engineering:** 
+  - The general program overview states that students earn a total of **6 ECTS** credits [1]. 
+  - In the syllabus for course EE 390 (Internship), the course credit is listed as **6 ECTS**, although the course objectives note that students earn a total of **5 ECTS** [5]."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H13,False,1,,5,[],0,en,5.096,3.231,1.863,2515,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H14,False,1,,5,[],0,en,5.514,3.379,2.133,2248,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H15,False,1,,0,[],0,en,2.921,2.921,0.0,570,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H16,False,1,,5,[],0,en,6.199,2.763,3.434,3134,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H17,False,1,,5,[],0,en,4.922,2.638,2.283,2739,50,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H18,False,1,,0,[],0,en,2.407,2.406,0.0,568,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H19,False,1,,0,[],0,en,2.826,2.826,0.0,566,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
+gen_v2_gemini,gemini-3.8-flash,en,hard_unanswerable,H20,False,1,,0,[],0,en,2.784,2.783,0.0,570,41,,"Unfortunately, I do not have that information in my knowledge base. Please contact the Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400."
