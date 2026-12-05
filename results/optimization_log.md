@@ -216,3 +216,53 @@ Korak 8b (E3): `QUERY_CORRECTION_MODE=conservative` — bez permutacijskog score
 | naive | bs | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.267 (30) | 0.000 | 2838 | 0.025 [-0.025, +0.087] | 0.025 | 0.0 |
 | naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.567 (30) | 0.100 | 2599 | 0.0 [+0.000, +0.000] | 0.0 | 0.0 |
 | naive | typo | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.800 (10) | 0.000 | 2642 | 0.025 [-0.025, +0.087] | 0.025 | 0.2 |
+
+## final — 2026-12-05 12:24
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural`, `top_k=5`, α=0.5, korekcija=on, poređenje: `baseline_minilm`
+
+FINALNA konfiguracija (svi defaulti iz .env / koda). Poređenje s baselineom (MiniLM, puna baza, kod iz rada).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.267 (30) | 0.000 | 2618 | 0.595 [+0.462, +0.728] | 0.65 | 0.267 |
+| naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.567 (30) | 0.100 | 2417 | 0.674 [+0.542, +0.800] | 0.6 | 0.567 |
+| naive | typo | 0.875 | 0.925 | 0.950 | 0.902 | 0.822 | 0.950 | 0.800 (10) | 0.000 | 4235 | 0.582 [+0.453, +0.713] | 0.65 | 0.8 |
+| parent | bs | 0.750 | 0.875 | 0.900 | 0.809 | 0.728 | 0.900 | 0.367 (30) | 0.025 | 1234 | 0.464 [+0.333, +0.593] | 0.475 | 0.367 |
+| parent | en | 0.650 | 0.800 | 0.800 | 0.721 | 0.676 | 0.800 | 0.600 (30) | 0.050 | 1214 | 0.721 [+0.588, +0.842] | 0.65 | 0.6 |
+| parent | typo | 0.750 | 0.875 | 0.900 | 0.809 | 0.728 | 0.900 | 0.900 (10) | 0.025 | 1237 | 0.483 [+0.349, +0.613] | 0.5 | 0.9 |
+
+Napomena uz `final`: p95 latencija (~1.000 s) je artefakt — računar je tokom runa prešao u sleep.
+Latencija je ponovo izmjerena (`final_latency`, bs pitanja, `caffeinate`): naive p50 2,53 s / p95 3,52 s,
+parent p50 1,20 s / p95 1,34 s. Kvalitetne metrike oba runa su identične (pretraga je deterministička).
+
+
+## Sažetak: baseline vs. finalno
+
+Pretraga (`eval.py`), Naive RAG (default u aplikaciji), 40 pitanja s odgovorom; odbijanje na 30 pitanja
+bez odgovora (bs/en) odnosno 10 (typo). Baseline = kod i MiniLM indeks prije optimizacije, puna baza.
+
+| Metrika | bs: baseline → finalno | en: baseline → finalno | typo: baseline → finalno |
+|---|---|---|---|
+| Hit@1 | 0,225 → **0,875** | 0,000 → **0,600** | 0,225 → **0,875** |
+| Hit@3 | 0,350 → 0,925 | 0,000 → 0,725 | 0,350 → 0,925 |
+| Hit@5 | 0,450 → 0,950 | 0,000 → 0,775 | 0,500 → 0,950 |
+| MRR@5 | 0,308 → **0,902** | 0,000 → **0,674** | 0,320 → **0,902** |
+| nDCG@5 | 0,283 → 0,822 | 0,000 → 0,631 | 0,305 → 0,822 |
+| Odbijanje (bez odgovora) | 0,000 → 0,267 | 0,000 → 0,567 | 0,000 → 0,800 |
+| Lažno odbijanje | 0,000 → 0,000 | 0,000 → 0,100 | 0,000 → 0,000 |
+| Latencija pretrage p50 | 0,05 s → 2,5 s | 0,06 s → 2,4 s | 0,06 s → 2,5 s |
+
+ΔMRR (bs) = +0,595, 95 % bootstrap CI [+0,46, +0,73]. Parent RAG: bs MRR 0,345 → 0,809, en 0,000 → 0,721.
+
+Generisanje (`eval_generation.py`, Gemini, finalna pretraga; prompt v1 → v2): bs tačnost (auto_grade)
+0,85 → 0,90; odgovori s citatom 0 % → 100 %; jezik EN odgovora 0,49 → 0,99; odbijanje pitanja bez
+odgovora (pretraga + LLM) 0,87. Generisanje na staroj pretrazi nije mjereno u ovoj optimizaciji
+(za konfiguraciju iz rada postoje tabele D i G u `results/tables/`).
+
+Ograničenja: 40 pitanja s odgovorom (1 pitanje = 2,5 p.p.); sva iz pravilnika — kurikulumi (86 % baze)
+nisu pokriveni evaluacijom; dio pitanja iz `eval_questions_hard_unanswerable.json` (H01, H12) ima odgovor
+u kurikulumima pune baze, pa je stopa odbijanja na punoj bazi pristrasno niska; auto_grade potcjenjuje
+EN odgovore. Detalji po koraku: `results/optimization_log.md`.
+
+Napomena: `kb_full/` (indeksi koraka 1–3) obrisan nakon izgradnje kb_v2 (odobreno u fazi 1); koraci 1–3 i `results/baseline_before_optimization/run_baseline.py --kb bgem3` mogu se ponoviti nakon `python scripts/thesis/run_multilingual_retrieval.py --model bgem3 --build --kb kb_full --html` (i `kb_full/data` symlinkova na data/).

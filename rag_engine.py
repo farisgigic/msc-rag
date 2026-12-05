@@ -138,7 +138,7 @@ def source_label(doc: Document) -> str:
         parts.append(f"čl. {md['article']}" + (f" ({md['article_title']})" if md.get("article_title") else ""))
     if md.get("page") is not None and md.get("type") == "pdf":
         parts.append(f"str. {int(md['page']) + 1}")
-    return ", ".join(parts)
+    return " ".join(", ".join(parts).split())
 
 
 ModelType = Literal["groq", "gemini"]
