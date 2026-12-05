@@ -206,6 +206,24 @@ def build_all(all_documents: list[Document], chroma_path: str, parent_store_path
 
 
 EMBED_BATCH = 256
+# Putanja starog Chroma indeksa (isti EMBEDDING_MODEL): chunkovi s identičnim tekstom preuzimaju
+# postojeći vektor umjesto ponovnog embedanja (rezultat je isti, ingest ~3× brži nakon malih izmjena)
+EMBED_CACHE_FROM = os.getenv("EMBED_CACHE_FROM", "")
+
+
+def _load_embedding_cache(collection: str) -> dict[str, list[float]]:
+    if not EMBED_CACHE_FROM:
+        return {}
+    import chromadb
+    from embeddings import read_index_meta
+    store = Path(EMBED_CACHE_FROM).parent / "store"
+    built_with = read_index_meta(str(store)).get("embedding_model")
+    if built_with and built_with != EMBEDDING_MODEL:
+        print(f"  keš preskočen: {EMBED_CACHE_FROM} je napravljen modelom {built_with}")
+        return {}
+    raw = chromadb.PersistentClient(path=EMBED_CACHE_FROM).get_collection(collection).get(
+        include=["documents", "embeddings"])
+    return {doc: list(emb) for doc, emb in zip(raw["documents"], raw["embeddings"])}
 
 
 def _free_device_memory() -> None:
@@ -244,10 +262,22 @@ def build_all_structural(data_dir: Path, chroma_path: str, parent_store_path: st
     for name, chunks in [(NAIVE_COLLECTION, naive_chunks), (CHILD_COLLECTION, child_chunks)]:
         print(f"\n[{name}] {len(chunks)} chunkova — embedding...")
         store = Chroma(persist_directory=chroma_path, collection_name=name, embedding_function=embeddings)
+        cache = _load_embedding_cache(name)
+        hits = sum(d.page_content in cache for d in chunks)
+        if cache:
+            print(f"  keš embeddinga: {hits}/{len(chunks)} chunkova ima identičan tekst u {EMBED_CACHE_FROM}")
         # Serije: cijela kolekcija odjednom ne stane u MPS memoriju (BGE-M3)
         for i in range(0, len(chunks), EMBED_BATCH):
             batch = chunks[i:i + EMBED_BATCH]
-            store.add_documents(batch, ids=[d.metadata["chunk_id"] for d in batch])
+            new = [d for d in batch if d.page_content not in cache]
+            vectors = dict(zip((d.page_content for d in new),
+                               embeddings.embed_documents([d.page_content for d in new]))) if new else {}
+            store._collection.add(
+                ids=[d.metadata["chunk_id"] for d in batch],
+                embeddings=[cache.get(d.page_content) or vectors[d.page_content] for d in batch],
+                documents=[d.page_content for d in batch],
+                metadatas=[d.metadata for d in batch],
+            )
             _free_device_memory()
             print(f"  {min(i + EMBED_BATCH, len(chunks))}/{len(chunks)} ({time.time() - start:.0f}s)", flush=True)
         print(f"  ChromaDB kolekcija '{name}' kreirana ({time.time() - start:.0f}s).")
