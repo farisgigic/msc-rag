@@ -91,6 +91,8 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.5)
     ap.add_argument("--variants", nargs="+", default=["bs", "en", "typo"])
     ap.add_argument("--no-correction", action="store_true", help="isključi fuzzy korekciju upita")
+    ap.add_argument("--questions", nargs="+", default=None, metavar="JSON",
+                    help="drugi skup(ovi) pitanja umjesto podrazumijevanih (ime skupa = ime fajla)")
     ap.add_argument("--compare", default=None, help="config s kojim se računa delta (npr. baseline_minilm)")
     ap.add_argument("--log", action="store_true", help="dodaj red(ove) u results/optimization_log.md")
     ap.add_argument("--note", default="", help="kratka napomena za log")
@@ -106,7 +108,8 @@ def main():
     from rag_engine import RAGEngine
 
     questions = []
-    for set_name, path in QUESTION_SETS.items():
+    sets = {Path(p).stem: p for p in args.questions} if args.questions else QUESTION_SETS
+    for set_name, path in sets.items():
         with open(path, encoding="utf-8") as f:
             for q in json.load(f)["questions"]:
                 questions.append({**q, "set": set_name})
@@ -127,7 +130,7 @@ def main():
         engine.rag_type = rag_type
         for variant in args.variants:
             for q in questions:
-                if variant == "typo" and q["set"] != "base":
+                if variant == "typo" and q["set"] == "hard_unanswerable":
                     continue
                 t0 = time.time()
                 results, corrected, _ = engine.correct_and_retrieve(question_text(q, variant))
