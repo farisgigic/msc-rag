@@ -37,7 +37,7 @@ from embeddings import check_index_meta, embedding_kwargs, embedding_model
 from tokenizer import count_tokens, estimate_tokens_per_second
 from query_processor import QueryProcessor
 from settings import setting
-from text_utils import detect_language, tokenize
+from text_utils import detect_language, detect_scope, tokenize
 
 load_dotenv()
 
@@ -84,12 +84,22 @@ RERANKER_MODELS = {"bge-v2-m3": "BAAI/bge-reranker-v2-m3"}
 RERANKER = setting("RERANKER", "bge-v2-m3", paper="none")
 RERANK_CANDIDATES = int(setting("RERANK_CANDIDATES", "15", paper="30"))
 RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", os.getenv("EMBEDDING_DEVICE", "cpu"))
+RERANK_MAX_LENGTH = int(setting("RERANK_MAX_LENGTH", "512", paper="512"))  # tokena po paru (upit + chunk)
 # Skor parenta: top = skor najboljeg childa za sve parente (rad) | max | sum skorova njegove djece
 PARENT_SCORE = setting("PARENT_SCORE", "max", paper="top")
 # Odbijanje: retrieval_threshold = RAG_SIMILARITY_THRESHOLD na weighted skoru (rad)
 #            reranker_threshold  = odbij ako je najbolji reranker skor < REFUSAL_THRESHOLD
 REFUSAL_MODE = setting("REFUSAL_MODE", "reranker_threshold", paper="retrieval_threshold")
 REFUSAL_THRESHOLD = float(setting("REFUSAL_THRESHOLD", "0.009", paper="0.0"))  # scripts/calibrate_refusal.py
+# Program/ciklus iz upita (text_utils.detect_scope):
+#   off    — bez toga (rad)
+#   boost  — u skup kandidata dodaju se najbolji chunkovi tog programa/ciklusa (Chroma filter + BM25)
+#   filter — boost + izbacuju se kurikulumi drugih programa i dokumenti drugog ciklusa
+PROGRAM_FILTER = setting("PROGRAM_FILTER", "off", paper="off")
+# Bosanski upit se LLM-om prevodi na engleski i oba upita idu kroz pretragu (kurikulumi su na engleskom)
+QUERY_TRANSLATE = setting("QUERY_TRANSLATE", "off", paper="off")
+# Follow-up pitanje + historija razgovora → samostalno pitanje (LLM), samo kad historija postoji
+QUERY_REWRITE = setting("QUERY_REWRITE", "off", paper="off")
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
@@ -170,6 +180,7 @@ class RAGResult:
     generation_time: float = 0.0    # sekunde: samo LLM poziv
     token_source: str = ""          # 'api' (usage_metadata) | 'local_estimate'
     error: str = ""                 # prazno ako je LLM poziv uspio
+    rewritten_query: str = ""       # samostalna verzija follow-up pitanja (QUERY_REWRITE)
 
 
 def chunk_key(doc: Document) -> str:
@@ -314,6 +325,28 @@ def rrf_search(
     return [(doc, score / max_score) for _, (doc, score) in ranked[:top_k]]
 
 
+def rrf_merge(lists: list[list[tuple[Document, float]]], k: int = RRF_K) -> list[tuple[Document, float]]:
+    """Spaja više rangiranih lista (RRF po chunk_key); skor = suma 1/(k + rang)."""
+    fused: dict[str, list] = {}
+    for results in lists:
+        for rank, (doc, _) in enumerate(results, 1):
+            entry = fused.setdefault(chunk_key(doc), [doc, 0.0])
+            entry[1] += 1.0 / (k + rank)
+    ranked = sorted(fused.items(), key=lambda kv: (-kv[1][1], kv[0]))
+    return [(doc, score) for _, (doc, score) in ranked]
+
+
+def _in_scope(doc: Document, program: str, cycle: str) -> bool:
+    """Za PROGRAM_FILTER=filter: kurikulum mora biti traženog programa, dokument s ciklusom traženog ciklusa."""
+    md = doc.metadata
+    if program and md.get("doc_type") == "kurikulum" and md.get("program") and md["program"] != program:
+        return False
+    doc_cycle = md.get("cycle", "")
+    if cycle and doc_cycle in ("prvi", "drugi", "treći") and doc_cycle != cycle:
+        return False
+    return True
+
+
 # ── RAGEngine ──────────────────────────────────────────────────────────────────
 
 class RAGEngine:
@@ -357,6 +390,7 @@ class RAGEngine:
         self._parent_docs: list[dict] = []
         self._parent_map: dict[str, dict] = {}
         self._reranker = None
+        self._translations: dict[str, str] = {}
         self._llm = None
 
     # ── Lazy loaders ──────────────────────────────────────────────────────────
@@ -431,10 +465,19 @@ class RAGEngine:
 
     # ── Retrieval ─────────────────────────────────────────────────────────────
 
+    def warmup(self) -> None:
+        """Učitava modele i indekse unaprijed (app.py), da prvi korisnički upit ne čeka ~10 s."""
+        try:
+            self.correct_and_retrieve("Koliko traje studij?")
+            print("[RAG] Modeli i indeksi učitani.")
+        except Exception as e:
+            print(f"[RAG] Zagrijavanje nije uspjelo: {e}")
+
     def _get_reranker(self):
         if self._reranker is None:
             from sentence_transformers import CrossEncoder
-            self._reranker = CrossEncoder(RERANKER_MODELS[RERANKER], max_length=512, device=RERANKER_DEVICE)
+            self._reranker = CrossEncoder(RERANKER_MODELS[RERANKER], max_length=RERANK_MAX_LENGTH,
+                                          device=RERANKER_DEVICE)
         return self._reranker
 
     def _rerank(self, query: str, results: list[tuple[Document, float]],
@@ -447,31 +490,46 @@ class RAGEngine:
         ranked = sorted(zip(results, scores), key=lambda x: -float(x[1]))
         return [(doc, float(score)) for (doc, _), score in ranked[:top_n]]
 
-    def _retrieve_naive(self, query: str, alpha: float) -> list[tuple[Document, float]]:
+    def _candidates(self, query: str, alpha: float, vectorstore: Chroma, bm25_idx: BM25Okapi,
+                    bm25_docs: list[Document], n: int, query_en: str | None) -> list[tuple[Document, float]]:
+        """Kandidati iz fuzije; uz QUERY_TRANSLATE i PROGRAM_FILTER dodaju se i spajaju dodatne liste."""
+        def search(q: str, a: float) -> list[tuple[Document, float]]:
+            return hybrid_search(query=q, vectorstore=vectorstore, bm25_index=bm25_idx, bm25_docs=bm25_docs,
+                                 top_k=n, alpha=a, similarity_threshold=self.similarity_threshold)
+
+        results = search(query, alpha)
+        extra = []
+        if query_en:
+            extra.append(search(query_en, self.alpha))
+        program, cycle = detect_scope(query) if PROGRAM_FILTER != "off" else ("", "")
+        if program or cycle:
+            where = [{"program": program}] if program else []
+            if cycle and program != "Dentistry":
+                where.append({"cycle": cycle})
+            flt = where[0] if len(where) == 1 else {"$and": where}
+            extra.append([(d, 0.0) for d in vectorstore.similarity_search(query, k=n, filter=flt)])
+            scores = bm25_idx.get_scores(tokenize(query, BM25_TOKENIZER))
+            idx = [i for i, d in enumerate(bm25_docs) if _in_scope(d, program, cycle)
+                   and (not program or d.metadata.get("program") == program) and scores[i] > 0]
+            extra.append([(bm25_docs[i], float(scores[i]))
+                          for i in sorted(idx, key=lambda i: -scores[i])[:n]])
+        if extra:
+            results = rrf_merge([results, *extra])
+        if PROGRAM_FILTER == "filter" and (program or cycle):
+            results = [(d, s) for d, s in results if _in_scope(d, program, cycle)]
+        return results[:n]
+
+    def _retrieve_naive(self, query: str, alpha: float, query_en: str | None = None) -> list[tuple[Document, float]]:
         bm25_idx, bm25_docs = self._get_bm25_naive()
-        results = hybrid_search(
-            query=query,
-            vectorstore=self._get_naive_vs(),
-            bm25_index=bm25_idx,
-            bm25_docs=bm25_docs,
-            top_k=RERANK_CANDIDATES if RERANKER != "none" else self.top_k,
-            alpha=alpha,
-            similarity_threshold=self.similarity_threshold,
-        )
+        results = self._candidates(query, alpha, self._get_naive_vs(), bm25_idx, bm25_docs,
+                                   RERANK_CANDIDATES if RERANKER != "none" else self.top_k, query_en)
         return self._rerank(query, results, self.top_k)
 
-    def _retrieve_parent(self, query: str, alpha: float) -> list[tuple[Document, float]]:
+    def _retrieve_parent(self, query: str, alpha: float, query_en: str | None = None) -> list[tuple[Document, float]]:
         """Pretražuje child chunkove, vraća odgovarajuće parent dokumente."""
         bm25_idx, bm25_docs = self._get_bm25_child()
-        child_results = hybrid_search(
-            query=query,
-            vectorstore=self._get_child_vs(),
-            bm25_index=bm25_idx,
-            bm25_docs=bm25_docs,
-            top_k=RERANK_CANDIDATES if RERANKER != "none" else self.top_k * 2,
-            alpha=alpha,
-            similarity_threshold=self.similarity_threshold,
-        )
+        child_results = self._candidates(query, alpha, self._get_child_vs(), bm25_idx, bm25_docs,
+                                         RERANK_CANDIDATES if RERANKER != "none" else self.top_k * 2, query_en)
         child_results = self._rerank(query, child_results, len(child_results))
 
         if not child_results:
@@ -518,12 +576,12 @@ class RAGEngine:
         is_en = LANG_ROUTING == "on" and detect_language(question) == "en"
         return is_en, (1.0 if is_en else self.alpha)
 
-    def retrieve(self, query: str) -> list[tuple[Document, float]]:
+    def retrieve(self, query: str, query_en: str | None = None) -> list[tuple[Document, float]]:
         _, alpha = self._routed(query)
         if self.rag_type == "parent":
-            results = self._retrieve_parent(query, alpha)
+            results = self._retrieve_parent(query, alpha, query_en)
         else:
-            results = self._retrieve_naive(query, alpha)
+            results = self._retrieve_naive(query, alpha, query_en)
         # Odbijanje na skoru rerankera (prazna lista → fallback poruka u query())
         if (REFUSAL_MODE == "reranker_threshold" and RERANKER != "none" and results
                 and results[0][1] < REFUSAL_THRESHOLD):
@@ -540,7 +598,44 @@ class RAGEngine:
             corrected, corrections = self._query_processor.correct(question)
         else:
             corrected, corrections = question, []
-        return self.retrieve(corrected), corrected, corrections
+        query_en = self.translate_to_english(question) if QUERY_TRANSLATE == "on" and not is_en else None
+        return self.retrieve(corrected, query_en), corrected, corrections
+
+    # ── LLM pomoć za upit (prevod, prepisivanje follow-up pitanja) ─────────────
+
+    def _aux_llm(self, system: str, user: str) -> str:
+        """Kratak LLM poziv za obradu upita; pri grešci vraća prazan string (pretraga ide bez toga)."""
+        try:
+            response = self._invoke_with_timeout([SystemMessage(content=system), HumanMessage(content=user)])
+            text = response.content
+            if isinstance(text, list):
+                text = "".join(p.get("text", "") if isinstance(p, dict) else str(p) for p in text
+                               if not isinstance(p, dict) or p.get("type", "text") == "text")
+            return " ".join(str(text).split()).strip().strip('"')
+        except Exception as e:
+            print(f"[RAG] Pomoćni LLM poziv nije uspio: {str(e)[:120]}")
+            self._llm = None
+            return ""
+
+    def translate_to_english(self, question: str) -> str | None:
+        if question not in self._translations:
+            self._translations[question] = self._aux_llm(
+                "Translate the student's question from Bosnian to English. Keep names of study programmes, "
+                "courses, codes and numbers unchanged. Output only the translated question.", question)
+        return self._translations[question] or None
+
+    def contextualize(self, question: str, history: list[dict] | None) -> str:
+        """Follow-up pitanje → samostalno pitanje na osnovu zadnjih poruka (QUERY_REWRITE=on)."""
+        if QUERY_REWRITE != "on" or not history:
+            return question
+        convo = "\n".join(f"{'Student' if m['role'] == 'user' else 'Asistent'}: {m['content'][:600]}"
+                           for m in history[-4:])
+        rewritten = self._aux_llm(
+            "Prepiši POSLJEDNJE pitanje studenta tako da bude razumljivo samo za sebe: dopuni ga programom, "
+            "ciklusom studija, predmetom ili temom iz razgovora. Ne odgovaraj na pitanje. Zadrži jezik "
+            "posljednjeg pitanja. Vrati samo prepisano pitanje.",
+            f"Razgovor:\n{convo}\n\nPosljednje pitanje: {question}")
+        return rewritten or question
 
     # ── Kontekst ──────────────────────────────────────────────────────────────
 
@@ -581,12 +676,15 @@ class RAGEngine:
 
     # ── Glavni query ──────────────────────────────────────────────────────────
 
-    def query(self, question: str) -> RAGResult:
+    def query(self, question: str, history: list[dict] | None = None) -> RAGResult:
         start = time.time()
 
-        corrected_question, corrections = question, []
+        # Follow-up pitanje ("a za drugi ciklus?") → samostalno pitanje za pretragu i LLM
+        standalone = self.contextualize(question, history)
+        rewritten = standalone if standalone != question else ""
+        corrected_question, corrections = standalone, []
         try:
-            results, corrected_question, corrections = self.correct_and_retrieve(question)
+            results, corrected_question, corrections = self.correct_and_retrieve(standalone)
         except Exception as e:
             print(f"[RAG] Retrieval greška: {e}")
             results = []
@@ -628,6 +726,8 @@ class RAGEngine:
         else:
             label = "Izvori" if PROMPT_VERSION == "v2" else "Kontekst"
             user_message = f"{label}:\n{context}\n\nPitanje studenta: {question}"
+            if rewritten:
+                user_message += f"\n(Pitanje u kontekstu razgovora: {rewritten})"
             prompt_tokens = count_tokens(system_prompt + user_message, self.model)
 
             messages = [
@@ -696,4 +796,5 @@ class RAGEngine:
             generation_time=generation_time,
             token_source=token_source,
             error=error,
+            rewritten_query=rewritten,
         )

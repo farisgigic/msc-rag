@@ -88,3 +88,40 @@ def detect_language(text: str) -> str:
     en = sum(w in _EN_MARKERS for w in words)
     bs = sum(w in _BS_MARKERS for w in words)
     return "en" if en > bs else "bs"
+
+
+# ── Program i ciklus iz upita (za PROGRAM_FILTER u rag_engine.py) ──────────────
+
+# program (kao u metapodatku "program" iz chunking.doc_info) → oblici u upitu (bez dijakritika, lowercase)
+PROGRAM_ALIASES = {
+    "Architecture": [r"architect", r"arhitekt"],
+    "Civil Engineering": [r"civil engineer", r"gradjevin", r"gradevin"],
+    "Dentistry": [r"dentist", r"dental", r"stomatolog"],
+    "Digital Communications and Public Relations": [r"digital communicat", r"public relations",
+                                                    r"odnos\w* s javnos", r"digitaln\w* komunikac"],
+    "Economics and Finance": [r"economics", r"ekonomij", r"economics and finance"],
+    "Electrical and Electronics Engineering": [r"electrical", r"electronics", r"elektrotehn", r"elektronik"],
+    "Film and Video Production": [r"\bfilm"],
+    "Genetics and Bioengineering": [r"genetic", r"genetik", r"bioengineer", r"bioinzenj"],
+    "Graphic Design and Multimedia": [r"graphic design", r"graficki dizajn", r"grafick\w* dizajn", r"multimedi"],
+    "Information Technology": [r"information technolog", r"informacion\w* tehnolog"],  # + "IT" (vidi niže)
+    "International Relations and European Studies": [r"international relations", r"medjunarodn\w* odnos",
+                                                     r"european studies", r"evropsk\w* studij"],
+    "Management": [r"\bmanagement", r"menadzment", r"\bmba\b"],
+}
+CYCLE_ALIASES = {
+    "prvi": [r"bachelor", r"prv\w* ciklus", r"first cycle", r"undergraduate", r"dodiplomsk", r"osnovn\w* studij"],
+    "drugi": [r"\bmaster", r"magistar", r"magistars", r"drug\w* ciklus", r"second cycle", r"\bmba\b", r"postgraduate"],
+    "treći": [r"doktor", r"doctor", r"\bphd\b", r"trec\w* ciklus", r"third cycle"],
+}
+
+
+def detect_scope(text: str) -> tuple[str, str]:
+    """(program, ciklus) spomenut u upitu; prazan string ako nije ili ako je spomenuto više programa."""
+    t = fold_diacritics(text.lower())
+    programs = [p for p, pats in PROGRAM_ALIASES.items() if any(re.search(x, t) for x in pats)]
+    # "IT" samo velikim slovima — inače bi engleska zamjenica "it" bila program
+    if re.search(r"\bIT\b", text) and "Information Technology" not in programs:
+        programs.append("Information Technology")
+    cycles = [c for c, pats in CYCLE_ALIASES.items() if any(re.search(x, t) for x in pats)]
+    return (programs[0] if len(programs) == 1 else "", cycles[0] if len(cycles) == 1 else "")

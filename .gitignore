@@ -20,6 +20,7 @@ venv/
 /kb_full/
 /kb6/
 /kb_v2/
+/kb_v3/
 /weaviate_data/
 *.pkl
 *.sqlite3

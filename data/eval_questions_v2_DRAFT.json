@@ -1,0 +1,1494 @@
+{
+  "_meta": {
+    "status": "NACRT (DRAFT) — pitanja, stranice i očekivane odgovore treba RUČNO provjeriti u PDF-u prije upotrebe",
+    "created": "2026-12-05",
+    "generator": "scripts/build_eval_v2_draft.py",
+    "groups": {
+      "K16-K30": "kurikulumi",
+      "M05-M10": "multi-hop (2 fajla)",
+      "E04-E15": "izvorno engleska pitanja o pravilnicima (question_en je original)",
+      "KU05-KU14": "bez odgovora (regex dokaz odsustva u generatoru)",
+      "F01-F10": "follow-up; polje history = prethodni par user/assistant; ostala polja se odnose na follow-up"
+    },
+    "source_page": "1-based stranica PDF-a (None = više izvora / HTML)",
+    "note": "relevant_contains su provjereni automatski nad indeksom kb_v2; answer_keyphrases su prijedlog na bosanskom, answer_keyphrases_en engleski ekvivalenti (brojevi/šifre identični). history_relevant_* služe samo za provjeru utemeljenosti prvog pitanja u F parovima."
+  },
+  "questions": [
+    {
+      "id": "K16",
+      "question_bs": "Koji je preduslov za predmet Artificial Intelligence in Economics and Finance na studiju Economics and Finance?",
+      "question_en": "What is the prerequisite for the course Artificial Intelligence in Economics and Finance in the Economics and Finance programme?",
+      "question_typo": "Koji je preduslov za predmet Artificial Inteligence in Economics and Finance na studiju Economics and Finance?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Economics and Finance (prvi ciklus).pdf"
+      ],
+      "source_page": 99,
+      "relevant_contains": [
+        "Prerequisite Course(s) Econometrics for Economics and Finance",
+        "FESS 0054 Course name: ARTIFICIAL INTELLIGENCE IN ECONOMICS AND FINANCE"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Preduslov je Econometrics for Economics and Finance. Predmet FESS 0054 je obavezan, u VI semestru (III godina), 6 ECTS.",
+      "answer_keyphrases": [
+        "Econometrics for Economics and Finance",
+        "FESS 0054"
+      ],
+      "answer_keyphrases_en": [
+        "Econometrics for Economics and Finance",
+        "FESS 0054"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_preduslov"
+    },
+    {
+      "id": "K17",
+      "question_bs": "Kako se formira ocjena iz predmeta Principles of Microeconomics (Economics and Finance)?",
+      "question_en": "How is the grade formed in Principles of Microeconomics (Economics and Finance)?",
+      "question_typo": "Kako se formira ocjena iz predmeta Principles of Microeconomics (Economics and Finanse)?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Economics and Finance (prvi ciklus).pdf"
+      ],
+      "source_page": 6,
+      "relevant_contains": [
+        "Participation Midterm Exam Final Exam 10% 40% 50%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Učešće (participation) 10%, parcijalni (midterm) ispit 40%, završni (final) ispit 50%.",
+      "answer_keyphrases": [
+        "10%",
+        "40%",
+        "50%"
+      ],
+      "answer_keyphrases_en": [
+        "10%",
+        "40%",
+        "50%"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_ocjenjivanje"
+    },
+    {
+      "id": "K18",
+      "question_bs": "Koliko ECTS nosi Circuit Theory II na bachelor studiju Electrical and Electronics Engineering, u kojem je semestru i koji su preduslovi?",
+      "question_en": "How many ECTS is Circuit Theory II worth in the Electrical and Electronics Engineering bachelor, in which semester is it, and what are the prerequisites?",
+      "question_typo": "Koliko ECTS nosi Circuit Theory II na bachelor studiju Electrical and Electronic Engineering, u kojem je semestru i koji su preduslovi?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Electrical and Electronics Engineering (prvi ciklus).pdf",
+        "Kurikulum - Electrical and Electronics Engineering (prvi ciklus) - semestar 3.html"
+      ],
+      "source_page": 21,
+      "relevant_contains": [
+        "EE 201 CIRCUIT THEORY II Level: Undergraduate Year: II Semester: III ECTS Credits: 6",
+        "Prerequisite Course(s) Circuit Theory I Calculus I",
+        "Circuit Theory II EE 201 6 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "6 ECTS, treći semestar (druga godina); preduslovi su Circuit Theory I i Calculus I.",
+      "answer_keyphrases": [
+        "6 ECTS",
+        "Circuit Theory I",
+        "Calculus I"
+      ],
+      "answer_keyphrases_en": [
+        "6 ECTS",
+        "Circuit Theory I",
+        "Calculus I"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_preduslov"
+    },
+    {
+      "id": "K19",
+      "question_bs": "Šta je potrebno za diplomu na bachelor studiju Electrical and Electronics Engineering?",
+      "question_en": "What is required to obtain the diploma in the Electrical and Electronics Engineering bachelor programme?",
+      "question_typo": "Šta je potrebno za diplomu na bachelor studiju Electrical and Electronics Enginering?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Electrical and Electronics Engineering (prvi ciklus).pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "minimum of 180 ECTS credits",
+        "30 days of approved practical training"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Najmanje 180 ECTS bodova formalne nastave i 30 dana odobrene stručne prakse (trogodišnji bachelor).",
+      "answer_keyphrases": [
+        "180 ECTS",
+        "30 dana"
+      ],
+      "answer_keyphrases_en": [
+        "180 ECTS",
+        "30 days"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_trajanje"
+    },
+    {
+      "id": "K20",
+      "question_bs": "Koje opcije master studija nudi Electrical and Electronics Engineering i koliko ECTS nosi svaka?",
+      "question_en": "Which Master's options does Electrical and Electronics Engineering offer and how many ECTS is each worth?",
+      "question_typo": "Koje opcije master studija nudi Electrical and Electronics Engineering i koliko ECTS nosi svaka?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Electrical and Electronics Engineering (drugi ciklus).pdf"
+      ],
+      "source_page": 3,
+      "relevant_contains": [
+        "Program with 120 ECTS credits (3+2)",
+        "program with 60 ECTS (4+1)"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Dvogodišnji master od 120 ECTS (3+2) i jednogodišnji master od 60 ECTS (4+1).",
+      "answer_keyphrases": [
+        "120 ECTS",
+        "60 ECTS"
+      ],
+      "answer_keyphrases_en": [
+        "120 ECTS",
+        "60 ECTS"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_struktura"
+    },
+    {
+      "id": "K21",
+      "question_bs": "Koje zvanje dobija student nakon završenog prvog ciklusa International Relations and European Studies?",
+      "question_en": "What degree does a student receive after completing the International Relations and European Studies bachelor programme?",
+      "question_typo": "Koje zvanje dobija student nakon zavrsenog prvog ciklusa International Relations and European Studies?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - International Relations and European Studies (prvi ciklus).pdf"
+      ],
+      "source_page": 5,
+      "relevant_contains": [
+        "Bachelor of Arts degree in International Relations and European Studies"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Bachelor of Arts degree in International Relations and European Studies.",
+      "answer_keyphrases": [
+        "Bachelor of Arts"
+      ],
+      "answer_keyphrases_en": [
+        "Bachelor of Arts"
+      ],
+      "difficulty": "easy",
+      "category": "kurikulum_zvanje"
+    },
+    {
+      "id": "K22",
+      "question_bs": "Koliko traje bachelor studij Genetics and Bioengineering i da li je praksa obavezna?",
+      "question_en": "How long is the Genetics and Bioengineering bachelor programme and is an internship mandatory?",
+      "question_typo": "Koliko traje bachelor studij Genetics and Bioengeneering i da li je praksa obavezna?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Genetics and Bioengineering (prvi ciklus).pdf"
+      ],
+      "source_page": 3,
+      "relevant_contains": [
+        "The undergraduate program lasts four years",
+        "students also must have an internship practice"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Studij traje četiri godine; pored laboratorijskih vježbi studenti moraju obaviti i stručnu praksu (internship).",
+      "answer_keyphrases": [
+        "četiri",
+        "praksa"
+      ],
+      "answer_keyphrases_en": [
+        "four",
+        "internship"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_trajanje"
+    },
+    {
+      "id": "K23",
+      "question_bs": "Koje zvanje i koliko ECTS dobija diplomac bachelor studija Graphic Design and Multimedia?",
+      "question_en": "What title and how many ECTS does a graduate of the Graphic Design and Multimedia bachelor programme receive?",
+      "question_typo": "Koje zvanje i koliko ECTS dobija diplomac bachelor studija Graphic Desing and Multimedia?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Graphic Design and Multimedia (prvi ciklus).pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "professional title (title): Bachelor in Graphic Design and Multimedia",
+        "the collection of 240 ECTS credits"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Bachelor in Graphic Design and Multimedia, uz 240 ECTS bodova.",
+      "answer_keyphrases": [
+        "Bachelor in Graphic Design and Multimedia",
+        "240 ECTS"
+      ],
+      "answer_keyphrases_en": [
+        "Bachelor in Graphic Design and Multimedia",
+        "240 ECTS"
+      ],
+      "difficulty": "easy",
+      "category": "kurikulum_zvanje"
+    },
+    {
+      "id": "K24",
+      "question_bs": "Koliko traje studij Film and Video Production i koliko ECTS nosi?",
+      "question_en": "How long is the Film and Video Production programme and how many ECTS is it worth?",
+      "question_typo": "Koliko traje studij Film and Video Produkcion i koliko ECTS nosi?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Film and Video Production (prvi ciklus).pdf"
+      ],
+      "source_page": 5,
+      "relevant_contains": [
+        "The program lasts four years, comprising eight semesters and totaling 240 ECTS credits"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Četiri godine (osam semestara), ukupno 240 ECTS.",
+      "answer_keyphrases": [
+        "240 ECTS",
+        "četiri"
+      ],
+      "answer_keyphrases_en": [
+        "240 ECTS",
+        "four"
+      ],
+      "difficulty": "easy",
+      "category": "kurikulum_trajanje"
+    },
+    {
+      "id": "K25",
+      "question_bs": "Koji je obavezni predmet u prvom semestru master studija Civil Engineering i koliko ECTS nosi?",
+      "question_en": "Which mandatory course is in the first semester of the Civil Engineering Master's and how many ECTS is it worth?",
+      "question_typo": "Koji je obavezni predmet u prvom semestru master studija Civil Enginering i koliko ECTS nosi?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Civil Engineering (drugi ciklus).pdf",
+        "Kurikulum - Civil Engineering (drugi ciklus) - semestar 1.html"
+      ],
+      "source_page": 11,
+      "relevant_contains": [
+        "IBU 501 Scientific Research Methods 3 0 6",
+        "Scientific Research Methods IBU 501 6 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Scientific Research Methods (IBU 501), 6 ECTS; ostatak semestra su izborni predmeti (ukupno 30 ECTS).",
+      "answer_keyphrases": [
+        "Scientific Research Methods",
+        "IBU 501",
+        "6 ECTS"
+      ],
+      "answer_keyphrases_en": [
+        "Scientific Research Methods",
+        "IBU 501",
+        "6 ECTS"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_predmet"
+    },
+    {
+      "id": "K26",
+      "question_bs": "Moram li objaviti rad da bih branio master tezu na dvogodišnjem masteru Information Technology?",
+      "question_en": "Do I have to publish a paper to defend my thesis in the two-year Information Technology Master's?",
+      "question_typo": "Moram li objaviti rad da bih branio master tezu na dvogodisnjem masteru Information Technology?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Information Technology (drugi ciklus).pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "required to publish a publication in an international conference or journal",
+        "in order to qualify for the thesis defense"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da — za pristup odbrani teze student mora objaviti rad na međunarodnoj konferenciji ili u časopisu (program 120 ECTS, 4 semestra).",
+      "answer_keyphrases": [
+        "konferencij",
+        "časopis"
+      ],
+      "answer_keyphrases_en": [
+        "conference",
+        "journal"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_zavrsni_rad"
+    },
+    {
+      "id": "K27",
+      "question_bs": "Koliko ECTS nosi Farmakologija (Pharmacology) na studiju stomatologije i u kojem semestru?",
+      "question_en": "How many ECTS is Pharmacology worth in the Dentistry programme and in which semester?",
+      "question_typo": "Koliko ECTS nosi Farmakologija na studiju stomatologije i u kojem semstru?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Dentistry (integrisani studij).pdf",
+        "Kurikulum - Dentistry (integrisani studij) - semestar 5.html"
+      ],
+      "source_page": 66,
+      "relevant_contains": [
+        "DEN 304 PHARMACOLOGY Level: Undergraduate Year: III Semester: V ECTS Credits: 6",
+        "Pharmacology / Farmakologija DEN 304 6 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "6 ECTS, peti semestar (treća godina), predmet DEN 304.",
+      "answer_keyphrases": [
+        "6 ECTS",
+        "DEN 304"
+      ],
+      "answer_keyphrases_en": [
+        "6 ECTS",
+        "DEN 304"
+      ],
+      "difficulty": "easy",
+      "category": "kurikulum_predmet"
+    },
+    {
+      "id": "K28",
+      "question_bs": "Koliko ECTS nosi Architectural Design I na prvom ciklusu arhitekture?",
+      "question_en": "How many ECTS is Architectural Design I worth in the Architecture bachelor programme?",
+      "question_typo": "Koliko ECTS nosi Architectural Desing I na prvom ciklusu arhitekture?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Architecture (prvi ciklus).pdf",
+        "Kurikulum - Architecture (prvi ciklus) - semestar 1.html"
+      ],
+      "source_page": 26,
+      "relevant_contains": [
+        "ARCH 101 ARCHITECTURAL DESIGN I Level: Undergraduate Year: I Semester: I ECTS Credits: 7",
+        "Architectural Design I ARCH 101 7 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "7 ECTS; obavezan predmet u prvom semestru prve godine (ARCH 101).",
+      "answer_keyphrases": [
+        "7 ECTS",
+        "ARCH 101"
+      ],
+      "answer_keyphrases_en": [
+        "7 ECTS",
+        "ARCH 101"
+      ],
+      "difficulty": "easy",
+      "category": "kurikulum_predmet"
+    },
+    {
+      "id": "K29",
+      "question_bs": "Koliko ECTS nosi predmet Conflict Prevention na masteru International Relations and European Studies i da li je obavezan?",
+      "question_en": "How many ECTS is Conflict Prevention worth in the International Relations and European Studies Master's and is it mandatory?",
+      "question_typo": "Koliko ECTS nosi predmet Conflict Prevension na masteru International Relations and European Studies i da li je obavezan?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - International Relations and European Studies (drugi ciklus).pdf"
+      ],
+      "source_page": 61,
+      "relevant_contains": [
+        "IRE 558 Course Title : CONFLICT PREVENTION"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "6 ECTS; izborni predmet (IRE 558), I ili II semestar prve godine.",
+      "answer_keyphrases": [
+        "6 ECTS",
+        "izborni"
+      ],
+      "answer_keyphrases_en": [
+        "6 ECTS",
+        "elective"
+      ],
+      "difficulty": "medium",
+      "category": "kurikulum_predmet"
+    },
+    {
+      "id": "K30",
+      "question_bs": "Koliko ECTS nosi Advanced Clinical Practice I na stomatologiji i u kojem je semestru?",
+      "question_en": "How many ECTS is Advanced Clinical Practice I worth in Dentistry and in which semester is it?",
+      "question_typo": "Koliko ECTS nosi Advanced Clinical Practise I na stomatologiji i u kojem je semestru?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Dentistry (integrisani studij).pdf",
+        "Kurikulum - Dentistry (integrisani studij) - semestar 9.html"
+      ],
+      "source_page": 119,
+      "relevant_contains": [
+        "DEN 501 ADVANCED CLINICAL PRACTICE I Level: Undergraduate Year: V Semester: IX ECTS Credits: 10",
+        "Advanced Clinical Practice I / Napredna studentska praksa I DEN 501 10 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "10 ECTS, deveti semestar (peta godina), DEN 501.",
+      "answer_keyphrases": [
+        "10 ECTS",
+        "DEN 501"
+      ],
+      "answer_keyphrases_en": [
+        "10 ECTS",
+        "DEN 501"
+      ],
+      "difficulty": "easy",
+      "category": "kurikulum_predmet"
+    },
+    {
+      "id": "M05",
+      "question_bs": "Koji bachelor studij traje duže: Electrical and Electronics Engineering ili Genetics and Bioengineering?",
+      "question_en": "Which bachelor programme lasts longer: Electrical and Electronics Engineering or Genetics and Bioengineering?",
+      "question_typo": "Koji bachelor studij traje duze: Electrical and Electronics Engineering ili Genetics and Bioengineering?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Electrical and Electronics Engineering (prvi ciklus).pdf",
+        "Kurikulum - Genetics and Bioengineering (prvi ciklus).pdf"
+      ],
+      "source_page": null,
+      "relevant_contains": [
+        "minimum of 180 ECTS credits",
+        "The undergraduate program lasts four years"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Genetics and Bioengineering traje duže (četiri godine); Electrical and Electronics Engineering je trogodišnji bachelor sa najmanje 180 ECTS.",
+      "answer_keyphrases": [
+        "180 ECTS",
+        "četiri"
+      ],
+      "answer_keyphrases_en": [
+        "180 ECTS",
+        "four"
+      ],
+      "difficulty": "hard",
+      "category": "multi_hop"
+    },
+    {
+      "id": "M06",
+      "question_bs": "Koliko ECTS nosi Capstone Film Project I na Film and Video Production, a koliko bachelor rad na International Relations and European Studies?",
+      "question_en": "How many ECTS is Capstone Film Project I in Film and Video Production, and how many is the bachelor thesis in International Relations and European Studies?",
+      "question_typo": "Koliko ECTS nosi Capstone Film Project I na Film and Video Production, a koliko bachelor rad na International Relations and European Studies?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Film and Video Production (prvi ciklus).pdf",
+        "Kurikulum - International Relations and European Studies (prvi ciklus).pdf"
+      ],
+      "source_page": null,
+      "relevant_contains": [
+        "FV 401 Capstone Film Project I 2 2 12",
+        "IRE 2310 Bachelor Thesis 0 0 10"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Capstone Film Project I (FV 401) nosi 12 ECTS (VII semestar); Bachelor Thesis na IRES (IRE 2310) nosi 10 ECTS (VI semestar).",
+      "answer_keyphrases": [
+        "12",
+        "10"
+      ],
+      "answer_keyphrases_en": [
+        "12",
+        "10"
+      ],
+      "difficulty": "hard",
+      "category": "multi_hop"
+    },
+    {
+      "id": "M07",
+      "question_bs": "Koliko naučnih radova moram objaviti prije odbrane master teze na IT (3+2) i gdje, prema kurikulumu i Pravilima studiranja za drugi ciklus?",
+      "question_en": "How many papers must I publish before defending my IT Master's thesis (3+2) and where, according to the curriculum and the second-cycle Study Rules?",
+      "question_typo": "Koliko naucnih radova moram objaviti prije odbrane master teze na IT (3+2) i gdje, prema kurikulumu i Pravilima studiranja za drugi ciklus?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Information Technology (drugi ciklus).pdf",
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": null,
+      "relevant_contains": [
+        "required to publish a publication in an international conference or journal",
+        "jedan naučni rad iz naučne oblasti završnog rada objavljen ili prihvaćen"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Jedan naučni rad iz oblasti završnog rada, objavljen ili prihvaćen u indeksiranom časopisu ili na međunarodnoj naučnoj konferenciji (Fakultet za inžinjering, prirodne i medicinske nauke, program 3+2). Kurikulum IT to potvrđuje (objava na međunarodnoj konferenciji ili u časopisu).",
+      "answer_keyphrases": [
+        "jedan",
+        "konferencij",
+        "časopis"
+      ],
+      "answer_keyphrases_en": [
+        "one",
+        "conference",
+        "journal"
+      ],
+      "difficulty": "hard",
+      "category": "multi_hop"
+    },
+    {
+      "id": "M08",
+      "question_bs": "Koliko dana stručne prakse treba za diplomu na Electrical and Electronics Engineering i šta prema Pravilima studiranja moram evidentirati tokom prakse?",
+      "question_en": "How many days of practical training are required for the Electrical and Electronics Engineering diploma, and what must I record during the internship according to the Study Rules?",
+      "question_typo": "Koliko dana strucne prakse treba za diplomu na Electrical and Electronics Engineering i sta prema Pravilima studiranja moram evidentirati tokom prakse?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Electrical and Electronics Engineering (prvi ciklus).pdf",
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": null,
+      "relevant_contains": [
+        "30 days of approved practical training",
+        "podaci o poslodavcu, opis poslova"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "30 dana odobrene prakse; student vodi evidenciju koju predočava predmetnom profesoru, a u nju se unose podaci o poslodavcu, opis poslova, podaci o mentorstvu i stečenim vještinama.",
+      "answer_keyphrases": [
+        "30 dana",
+        "poslodavc",
+        "mentorstv"
+      ],
+      "answer_keyphrases_en": [
+        "30 days",
+        "employer",
+        "mentor"
+      ],
+      "difficulty": "hard",
+      "category": "multi_hop"
+    },
+    {
+      "id": "M09",
+      "question_bs": "Da li predmet Data Science (FENMS 510) nosi isti broj ECTS na masteru Information Technology i na masteru Civil Engineering?",
+      "question_en": "Is Data Science (FENMS 510) worth the same number of ECTS in the Information Technology Master's and the Civil Engineering Master's?",
+      "question_typo": "Da li predmet Data Science (FENMS 510) nosi isti broj ECTS na masteru Information Technology i na masteru Civil Enginering?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Information Technology (drugi ciklus) - semestar 1.html",
+        "Kurikulum - Civil Engineering (drugi ciklus).pdf"
+      ],
+      "source_page": null,
+      "relevant_contains": [
+        "Data Science FENMS 510 8 ECTS",
+        "FENMS 510 Data Science General Course 3 0 8"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da — u oba programa nosi 8 ECTS (na IT masteru je u prvom semestru; na Civil Engineering je na listi općih izbornih predmeta).",
+      "answer_keyphrases": [
+        "8 ECTS",
+        "FENMS 510"
+      ],
+      "answer_keyphrases_en": [
+        "8 ECTS",
+        "FENMS 510"
+      ],
+      "difficulty": "hard",
+      "category": "multi_hop"
+    },
+    {
+      "id": "M10",
+      "question_bs": "Imaju li masteri Electrical and Electronics Engineering i Information Technology iste opcije trajanja i ECTS?",
+      "question_en": "Do the Electrical and Electronics Engineering and Information Technology Master's programmes have the same duration and ECTS options?",
+      "question_typo": "Imaju li masteri Electrical and Electronics Engineering i Information Tehnology iste opcije trajanja i ECTS?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Electrical and Electronics Engineering (drugi ciklus).pdf",
+        "Kurikulum - Information Technology (drugi ciklus).pdf"
+      ],
+      "source_page": null,
+      "relevant_contains": [
+        "Program with 120 ECTS credits (3+2)",
+        "120 ECTS credits (2 years program with 4 semesters)"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da — oba nude dvogodišnji program od 120 ECTS i jednogodišnji program od 60 ECTS.",
+      "answer_keyphrases": [
+        "120 ECTS",
+        "60 ECTS"
+      ],
+      "answer_keyphrases_en": [
+        "120 ECTS",
+        "60 ECTS"
+      ],
+      "difficulty": "hard",
+      "category": "multi_hop"
+    },
+    {
+      "id": "E04",
+      "question_bs": "Imam stipendiju, ali moram prvo pohađati Pripremnu školu engleskog jezika. Zadržavam li stipendiju i šta ako ne položim završni test?",
+      "question_en": "I have a scholarship but I have to attend the English Preparatory School first. Do I keep my scholarship, and what happens if I fail the final test?",
+      "question_typo": "Imam stipendiju, ali moram prvo pohadjati Pripremnu skolu engleskog jezika. Zadrzavam li stipendiju i sta ako ne polozim zavrsni test?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 12,
+      "relevant_contains": [
+        "zadržava ulaznu stipendiju za prvu godinu pohađanja Pripremne škole",
+        "ulazna stipendija se umanjuje za iznos od 20%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da, stipendija se zadržava za prvu godinu Pripremne škole; ako student ne položi završni test na kraju drugog semestra, ulazna stipendija se umanjuje za 20%.",
+      "answer_keyphrases": [
+        "20%"
+      ],
+      "answer_keyphrases_en": [
+        "20%"
+      ],
+      "difficulty": "medium",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E05",
+      "question_bs": "Na kojem jeziku se izvodi nastava na bachelor studiju na IBU?",
+      "question_en": "What language are bachelor classes taught in at IBU?",
+      "question_typo": "Na kojem jeziku se izvodi nastava na bachelor studiju na IBU?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 6,
+      "relevant_contains": [
+        "izvodi se na engleskom jeziku i/ili bosanskom/hrvatskom/srpskom"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Na engleskom i/ili bosanskom/hrvatskom/srpskom jeziku; izuzetak je smjer Turski jezik i književnost (Odsjek za orijentalnu filologiju) gdje je nastava na turskom.",
+      "answer_keyphrases": [
+        "engleskom",
+        "turskom"
+      ],
+      "answer_keyphrases_en": [
+        "English",
+        "Turkish"
+      ],
+      "difficulty": "easy",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E06",
+      "question_bs": "Koje disciplinske mjere mogu dobiti za lakšu disciplinsku povredu?",
+      "question_en": "What disciplinary measures can I get for a minor disciplinary offence?",
+      "question_typo": "Koje disciplinske mjere mogu dobiti za laksu disciplinsku povredu?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "a) usmena opomena; b) javna opomena",
+        "c) opomena pred isključenje"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Usmena opomena, javna opomena (na oglasnoj tabli Univerziteta) i opomena pred isključenje.",
+      "answer_keyphrases": [
+        "usmena opomena",
+        "javna opomena",
+        "opomena pred isključenje"
+      ],
+      "answer_keyphrases_en": [
+        "oral warning",
+        "public warning",
+        "warning before expulsion"
+      ],
+      "difficulty": "medium",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E07",
+      "question_bs": "U kojem roku mogu uložiti žalbu na disciplinsku odluku i koliko komisija ima vremena da odluči?",
+      "question_en": "How long do I have to appeal a disciplinary decision, and how long does the committee have to decide?",
+      "question_typo": "U kojem roku mogu uloziti zalbu na disciplinsku odluku i koliko komisija ima vremena da odluci?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf"
+      ],
+      "source_page": 14,
+      "relevant_contains": [
+        "Žalba se izjavljuje u roku od osam (8) dana",
+        "odlučuje o žalbi u roku od petnaest (15) dana"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Žalba se izjavljuje u roku od 8 dana od dostavljanja prvostepene odluke; drugostepena komisija odlučuje u roku od 15 dana.",
+      "answer_keyphrases": [
+        "8 dana",
+        "15 dana"
+      ],
+      "answer_keyphrases_en": [
+        "8 days",
+        "15 days"
+      ],
+      "difficulty": "medium",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E08",
+      "question_bs": "Da li je prepisivanje na ispitu teža disciplinska povreda i šta mi se može desiti?",
+      "question_en": "Is cheating on an exam considered a serious disciplinary offence, and what can happen to me?",
+      "question_typo": "Da li je prepisivanje na ispitu teza disciplinska povreda i sta mi se moze desiti?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf"
+      ],
+      "source_page": 5,
+      "relevant_contains": [
+        "varanje na ispitu (prepisivanje)",
+        "Teže disciplinske povrede učinjene na fakultetu"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da — varanje (prepisivanje) na ispitu je teža povreda; mjere mogu biti zabrana polaganja ispita u jednom ili više rokova, oduzimanje/smanjenje stipendije, suspenzija ili isključenje sa studija.",
+      "answer_keyphrases": [
+        "teža",
+        "isključenje"
+      ],
+      "answer_keyphrases_en": [
+        "serious",
+        "expulsion"
+      ],
+      "difficulty": "medium",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E09",
+      "question_bs": "Da li stipendija IBU pokriva smještaj i hranu?",
+      "question_en": "Does the IBU scholarship cover accommodation and food?",
+      "question_typo": "Da li stipendija IBU pokriva smjestaj i hranu?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 2,
+      "relevant_contains": [
+        "troškovi za smještaj, ishranu, prijevoz"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Ne — stipendija je popust na školarinu i ne uključuje troškove smještaja, ishrane, prijevoza ni školskog pribora.",
+      "answer_keyphrases": [
+        "smještaj",
+        "ishran"
+      ],
+      "answer_keyphrases_en": [
+        "accommodation",
+        "food"
+      ],
+      "difficulty": "easy",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E10",
+      "question_bs": "Prelazim na master na IBU s drugog univerziteta. Kolika je najveća stipendija koju mogu dobiti?",
+      "question_en": "I'm transferring to a Master's programme at IBU from another university. What is the maximum scholarship I can get?",
+      "question_typo": "Prelazim na master na IBU s drugog univerziteta. Kolika je najveca stipendija koju mogu dobiti?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 12,
+      "relevant_contains": [
+        "ograničenje maksimalne ulazne stipendije/popusta na školarinu na iznos od 40%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Najviše 40% cijene školarine (prema kriterijima iz člana 7).",
+      "answer_keyphrases": [
+        "40%"
+      ],
+      "answer_keyphrases_en": [
+        "40%"
+      ],
+      "difficulty": "medium",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E11",
+      "question_bs": "Šta se dešava sa troškovima ako ne odbranim master rad u predviđenom roku?",
+      "question_en": "What happens to fees if I don't defend my Master's thesis within the expected time?",
+      "question_typo": "Sta se desava sa troskovima ako ne odbranim master rad u predvidjenom roku?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "magistarski rad nije odbranjen u roku predviđenom studijskim programom"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za svaki sljedeći semestar plaća se registracija semestra od 1.000,00 KM (za magistarski projekat 500,00 KM).",
+      "answer_keyphrases": [
+        "1.000",
+        "KM"
+      ],
+      "answer_keyphrases_en": [
+        "1,000",
+        "KM"
+      ],
+      "difficulty": "hard",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E12",
+      "question_bs": "Koliko studenata je potrebno da se osnuje novi studentski klub?",
+      "question_en": "How many students are needed to start a new student club?",
+      "question_typo": "Koliko studenata je potrebno da se osnuje novi studenski klub?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o radu studentskih klubova.pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "Klub može osnovati najmanje 10 (deset) redovnih studenata"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Najmanje 10 redovnih studenata Univerziteta sa zajedničkim interesom; postupak počinje registracijskom formom.",
+      "answer_keyphrases": [
+        "10"
+      ],
+      "answer_keyphrases_en": [
+        "10"
+      ],
+      "difficulty": "easy",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E13",
+      "question_bs": "Priznajem inostranu diplomu na IBU — koliko imam vremena da dopunim nepotpun zahtjev i mogu li se žaliti na rješenje?",
+      "question_en": "I'm getting my foreign degree recognised at IBU — how long do I have to complete an incomplete application, and can I appeal the decision?",
+      "question_typo": "Priznajem inostranu diplomu na IBU — koliko imam vremena da dopunim nepotpun zahtjev i mogu li se zaliti na rjesenje?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o priznavanju inostranih visokoškolskih kvalifikacija.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "za upotpunjavanje zahtjeva",
+        "Senatu univerziteta u roku od 15 dana"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za upotpunjavanje zahtjeva ostavlja se najviše 30 dana; protiv prvostepenog rješenja žalba se podnosi Senatu u roku od 15 dana od prijema rješenja.",
+      "answer_keyphrases": [
+        "30 dana",
+        "15 dana",
+        "Senat"
+      ],
+      "answer_keyphrases_en": [
+        "30 days",
+        "15 days",
+        "Senate"
+      ],
+      "difficulty": "hard",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E14",
+      "question_bs": "Strani sam državljanin — mogu li se upisati na doktorski studij pod istim uslovima kao domaći studenti?",
+      "question_en": "I'm a foreign citizen — can I enrol in the doctoral programme under the same conditions as local students?",
+      "question_typo": "Strani sam drzavljanin — mogu li se upisati na doktorski studij pod istim uslovima kao domaci studenti?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 6,
+      "relevant_contains": [
+        "Strani državljani imaju pravo upisa na studij trećeg ciklusa pod jednakim uslovima"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da — strani državljani imaju pravo upisa na treći ciklus pod jednakim uslovima kao državljani BiH, u skladu sa Zakonom.",
+      "answer_keyphrases": [
+        "jednakim uslovima"
+      ],
+      "answer_keyphrases_en": [
+        "same conditions"
+      ],
+      "difficulty": "easy",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "E15",
+      "question_bs": "Mogu li anonimno prijaviti vršnjačko nasilje (bullying) i kome se prijava podnosi?",
+      "question_en": "Can I report bullying anonymously, and to whom are reports submitted?",
+      "question_typo": "Mogu li anonimno prijaviti vrsnjacko nasilje (buling) i kome se prijava podnosi?",
+      "answerable": true,
+      "relevant_files": [
+        "ANTI-BULLYING, ANTI-HARASSMENT, AND ANTI-ABUSIVE BEHAVIOR POLICY_IBU (1).pdf"
+      ],
+      "source_page": 8,
+      "relevant_contains": [
+        "every effort will be made to handle issues sensitively",
+        "Office for Human Resources or the Student Affairs Office"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Anonimnost se ne može uvijek garantovati, ali će se nastojati slučaj voditi diskretno i, kad je moguće, anonimno; prijave se podnose Uredu za ljudske resurse ili Studentskoj službi (Student Affairs Office).",
+      "answer_keyphrases": [
+        "anonimn",
+        "Studentsk"
+      ],
+      "answer_keyphrases_en": [
+        "anonym",
+        "Student Affairs"
+      ],
+      "difficulty": "medium",
+      "category": "izvorno_en"
+    },
+    {
+      "id": "KU05",
+      "question_bs": "Pomaže li IBU stranim studentima pri dobijanju vize i boravišne dozvole?",
+      "question_en": "Does IBU help international students obtain a visa and residence permit?",
+      "question_typo": "Pomaze li IBU stranim studentima pri dobijanju vize i boravisne dozvole?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU06",
+      "question_bs": "Sa kojim stranim univerzitetom IBU trenutno ima program dvojne diplome za studij Management?",
+      "question_en": "Which foreign university does IBU currently run a double-degree programme with for Management?",
+      "question_typo": "Sa kojim stranim univerzitetom IBU trenutno ima program dvojne diplome za studij Managment?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU07",
+      "question_bs": "Kojeg datuma počinje januarski ispitni rok 2027. godine?",
+      "question_en": "On what date does the January 2027 exam period start?",
+      "question_typo": "Kojeg datuma pocinje januarski ispitni rok 2027. godine?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU08",
+      "question_bs": "Mogu li studenti Film and Video Production besplatno iznajmiti kameru i opremu za snimanje?",
+      "question_en": "Can Film and Video Production students borrow cameras and filming equipment for free?",
+      "question_typo": "Mogu li studenti Film and Video Production besplatno iznajmiti kameru i opremu za snimanje?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU09",
+      "question_bs": "Koliko KM košta priznavanje inostrane diplome na IBU?",
+      "question_en": "How much (in KM) does the recognition of a foreign diploma cost at IBU?",
+      "question_typo": "Koliko KM kosta priznavanje inostrane diplome na IBU?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU10",
+      "question_bs": "Koji je broj telefona IT helpdeska ako ne mogu pristupiti SIS-u?",
+      "question_en": "What is the IT helpdesk phone number if I can't access SIS?",
+      "question_typo": "Koji je broj telefona IT helpdeska ako ne mogu pristupit SIS-u?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU11",
+      "question_bs": "Koliko upisnih mjesta ima master studij Civil Engineering ove godine?",
+      "question_en": "How many places are available in the Civil Engineering Master's programme this year?",
+      "question_typo": "Koliko upisnih mjesta ima master studij Civil Engineering ove godine?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU12",
+      "question_bs": "Da li studenti stomatologije dobijaju komplet stomatoloških instrumenata od fakulteta ili ga moraju kupiti sami?",
+      "question_en": "Do Dentistry students receive a dental instrument kit from the faculty or do they have to buy it themselves?",
+      "question_typo": "Da li studenti stomatologije dobijaju komplet stomatoloskih instrumenata od fakulteta ili ga moraju kupiti sami?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU13",
+      "question_bs": "Ima li IBU vrtić ili čuvanje djece za studente koji su roditelji?",
+      "question_en": "Does IBU offer a kindergarten or childcare for students who are parents?",
+      "question_typo": "Ima li IBU vrtic ili cuvanje djece za studente koji su roditelji?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "KU14",
+      "question_bs": "Kada je tačno svečana promocija diplomanata u 2027. godini?",
+      "question_en": "When exactly is the graduation ceremony in 2027?",
+      "question_typo": "Kada je tacno svecana promocija diplomanata u 2027. godini?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "",
+      "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "F01",
+      "question_bs": "A nakon mastera?",
+      "question_en": "And after the Master's?",
+      "question_typo": "A nakon mastra?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - International Relations and European Studies (drugi ciklus).pdf"
+      ],
+      "source_page": 6,
+      "relevant_contains": [
+        "Master of Arts degree in International Relations and European Studies"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Nakon master studija International Relations and European Studies dobija se zvanje Master of Arts degree in International Relations and European Studies.",
+      "answer_keyphrases": [
+        "Master of Arts"
+      ],
+      "answer_keyphrases_en": [
+        "Master of Arts"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koje zvanje dobija student nakon bachelor studija International Relations and European Studies?"
+        },
+        {
+          "role": "assistant",
+          "content": "Bachelor of Arts degree in International Relations and European Studies."
+        }
+      ],
+      "history_relevant_files": [
+        "Kurikulum - International Relations and European Studies (prvi ciklus).pdf"
+      ],
+      "history_relevant_contains": [
+        "Bachelor of Arts degree in International Relations and European Studies"
+      ]
+    },
+    {
+      "id": "F02",
+      "question_bs": "A na doktorskom?",
+      "question_en": "And for the doctoral programme?",
+      "question_typo": "A na doktorskom",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 8,
+      "relevant_contains": [
+        "300 KM za treći ciklus studija"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za treći ciklus (doktorski studij) naknada za mirovanje (zaleđivanje) iznosi 300 KM.",
+      "answer_keyphrases": [
+        "300 KM"
+      ],
+      "answer_keyphrases_en": [
+        "300 KM"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko košta zaleđivanje (mirovanje) studija na prvom ciklusu?"
+        },
+        {
+          "role": "assistant",
+          "content": "Naknada iznosi 100 KM; zahtjev se podnosi tokom prve tri sedmice."
+        }
+      ],
+      "history_relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "history_relevant_contains": [
+        "Naknade iznose 100 KM za prvi ciklus studija"
+      ]
+    },
+    {
+      "id": "F03",
+      "question_bs": "A za doktorande?",
+      "question_en": "And for doctoral students?",
+      "question_typo": "A za doktorante?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 6,
+      "relevant_contains": [
+        "Maksimalan iznos stipendije za studente trećeg ciklusa studija može iznositi 30%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za studente trećeg ciklusa maksimalna stipendija iznosi 30%.",
+      "answer_keyphrases": [
+        "30%"
+      ],
+      "answer_keyphrases_en": [
+        "30%"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Kolika je maksimalna stipendija za master studente?"
+        },
+        {
+          "role": "assistant",
+          "content": "Najviše 60%."
+        }
+      ],
+      "history_relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "history_relevant_contains": [
+        "Maksimalan iznos stipendije za studente drugog ciklusa studija može iznositi 60%"
+      ]
+    },
+    {
+      "id": "F04",
+      "question_bs": "A koji su preduslovi za taj predmet?",
+      "question_en": "And what are the prerequisites for that course?",
+      "question_typo": "A koji su preduslovi za taj predmt?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Economics and Finance (prvi ciklus).pdf"
+      ],
+      "source_page": 82,
+      "relevant_contains": [
+        "Prerequisite Course(s) Probability and Statistics Quantitative Methods"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Preduslovi za Econometrics for Economics and Finance su Probability and Statistics i Quantitative Methods.",
+      "answer_keyphrases": [
+        "Probability and Statistics",
+        "Quantitative Methods"
+      ],
+      "answer_keyphrases_en": [
+        "Probability and Statistics",
+        "Quantitative Methods"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko ECTS nosi Econometrics for Economics and Finance i u kojem je semestru?"
+        },
+        {
+          "role": "assistant",
+          "content": "6 ECTS, šesti semestar (treća godina), predmet FESS 1046."
+        }
+      ],
+      "history_relevant_files": [
+        "Kurikulum - Economics and Finance (prvi ciklus).pdf"
+      ],
+      "history_relevant_contains": [
+        "FESS 1046 Course name: ECONOMETRICS FOR ECONOMICS AND FINANCE Level: Under graduate Year: III Semester: VI ECTS Credits: 6"
+      ]
+    },
+    {
+      "id": "F05",
+      "question_bs": "A na koliko dana?",
+      "question_en": "And for how many days?",
+      "question_typo": "A na kolko dana?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o biblioteci i bibliotečkoj djelatnosti_IBU.pdf"
+      ],
+      "source_page": 14,
+      "relevant_contains": [
+        "rok posudbe je 15 dana",
+        "rok posudbe može biti 20 dana"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za popularne/tražene naslove rok posudbe je 15 dana, a za manje tražene naslove ili knjige s više primjeraka do 20 dana.",
+      "answer_keyphrases": [
+        "15 dana",
+        "20 dana"
+      ],
+      "answer_keyphrases_en": [
+        "15 days",
+        "20 days"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko knjiga mogu istovremeno posuditi iz univerzitetske biblioteke?"
+        },
+        {
+          "role": "assistant",
+          "content": "Najviše tri knjige istovremeno."
+        }
+      ],
+      "history_relevant_files": [
+        "Pravilnik o biblioteci i bibliotečkoj djelatnosti_IBU.pdf"
+      ],
+      "history_relevant_contains": [
+        "može posuditi najviše tri knjige istovremeno"
+      ]
+    },
+    {
+      "id": "F06",
+      "question_bs": "A Post production I?",
+      "question_en": "And Post production I?",
+      "question_typo": "A Post produkcion I?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Film and Video Production (prvi ciklus).pdf",
+        "Kurikulum - Film and Video Production (prvi ciklus) - semestar 7.html"
+      ],
+      "source_page": 9,
+      "relevant_contains": [
+        "FV 405 Post production I 2 2 8",
+        "Post production I FV 405 8 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Post production I (FV 405) nosi 8 ECTS, također u sedmom semestru.",
+      "answer_keyphrases": [
+        "8 ECTS",
+        "FV 405"
+      ],
+      "answer_keyphrases_en": [
+        "8 ECTS",
+        "FV 405"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko ECTS nosi Capstone Film Project I na Film and Video Production?"
+        },
+        {
+          "role": "assistant",
+          "content": "12 ECTS, sedmi semestar (FV 401)."
+        }
+      ],
+      "history_relevant_files": [
+        "Kurikulum - Film and Video Production (prvi ciklus).pdf",
+        "Kurikulum - Film and Video Production (prvi ciklus) - semestar 7.html"
+      ],
+      "history_relevant_contains": [
+        "FV 401 Capstone Film Project I 2 2 12",
+        "Capstone Film Project I FV 401 12 ECTS"
+      ]
+    },
+    {
+      "id": "F07",
+      "question_bs": "A ako imam 240 ECTS?",
+      "question_en": "And if I have 240 ECTS?",
+      "question_typo": "A ako imam 240 ects?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Civil Engineering (drugi ciklus).pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "or one year for those who have completed their undergraduate studies with 240 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Sa bachelor diplomom od 240 ECTS master Civil Engineering traje jednu godinu.",
+      "answer_keyphrases": [
+        "jednu godinu",
+        "240 ECTS"
+      ],
+      "answer_keyphrases_en": [
+        "one year",
+        "240 ECTS"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko traje master Civil Engineering ako imam bachelor od 180 ECTS?"
+        },
+        {
+          "role": "assistant",
+          "content": "Dvije godine."
+        }
+      ],
+      "history_relevant_files": [
+        "Kurikulum - Civil Engineering (drugi ciklus).pdf"
+      ],
+      "history_relevant_contains": [
+        "The program lasts for two years for those who have completed their undergraduate studies with 180 ECTS"
+      ]
+    },
+    {
+      "id": "F08",
+      "question_bs": "A za težu?",
+      "question_en": "And for a serious one?",
+      "question_typo": "A za tezu?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 12,
+      "relevant_contains": [
+        "ako se radi o težoj disciplinskoj povredi, studentu se umanjuje stipendija u iznosu do 20%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za težu disciplinsku povredu stipendija se umanjuje do 20%.",
+      "answer_keyphrases": [
+        "20%"
+      ],
+      "answer_keyphrases_en": [
+        "20%"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko mi se smanjuje stipendija ako počinim lakšu disciplinsku povredu?"
+        },
+        {
+          "role": "assistant",
+          "content": "Do 10%."
+        }
+      ],
+      "history_relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "history_relevant_contains": [
+        "ako se radi o lakšoj disciplinskoj povredi, studentu se umanjuje stipendija u iznosu do 10%"
+      ]
+    },
+    {
+      "id": "F09",
+      "question_bs": "A Genetics and Bioengineering Project?",
+      "question_en": "And the Genetics and Bioengineering Project?",
+      "question_typo": "A Genetics and Bioengineering Projekt?",
+      "answerable": true,
+      "relevant_files": [
+        "Kurikulum - Genetics and Bioengineering (prvi ciklus).pdf",
+        "Kurikulum - Genetics and Bioengineering (prvi ciklus) - semestar 8.html"
+      ],
+      "source_page": 77,
+      "relevant_contains": [
+        "GB 406 GENETICS AND BIOENGINEERING PROJECT Level: Undergraduate Year: IV Semester: VIII ECTS Credits: 10",
+        "Genetics and Bioengineering Project GB 406 10 ECTS"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Genetics and Bioengineering Project (GB 406) nosi 10 ECTS i u osmom je semestru (četvrta godina).",
+      "answer_keyphrases": [
+        "10 ECTS",
+        "GB 406"
+      ],
+      "answer_keyphrases_en": [
+        "10 ECTS",
+        "GB 406"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko ECTS nosi Forensic Genetics na bachelor studiju Genetics and Bioengineering?"
+        },
+        {
+          "role": "assistant",
+          "content": "5 ECTS, šesti semestar (GB 306)."
+        }
+      ],
+      "history_relevant_files": [
+        "Kurikulum - Genetics and Bioengineering (prvi ciklus).pdf",
+        "Kurikulum - Genetics and Bioengineering (prvi ciklus) - semestar 6.html"
+      ],
+      "history_relevant_contains": [
+        "GB 306 FORENSIC GENETICS Level: Undergraduate Year: III Semester: VI ECTS Credits: 5",
+        "Forensic Genetics GB 306 5 ECTS"
+      ]
+    },
+    {
+      "id": "F10",
+      "question_bs": "A na masteru?",
+      "question_en": "And for the Master's?",
+      "question_typo": "A na mastru?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "odnosno 150 KM za drugi i treći ciklus"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za drugi (i treći) ciklus naknada za diplomu iznosi 150 KM.",
+      "answer_keyphrases": [
+        "150 KM"
+      ],
+      "answer_keyphrases_en": [
+        "150 KM"
+      ],
+      "difficulty": "medium",
+      "category": "follow_up",
+      "history": [
+        {
+          "role": "user",
+          "content": "Koliko se plaća izdavanje diplome na prvom ciklusu?"
+        },
+        {
+          "role": "assistant",
+          "content": "100 KM, uz predaju obrasca za diplomiranje."
+        }
+      ],
+      "history_relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "history_relevant_contains": [
+        "platiti naknadu od 100 KM za prvi ciklus studija"
+      ]
+    }
+  ]
+}

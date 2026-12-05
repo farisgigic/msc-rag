@@ -25,6 +25,9 @@
       "answer_keyphrases": [
         "Master of Dental Medicine"
       ],
+      "answer_keyphrases_en": [
+        "Master of Dental Medicine"
+      ],
       "difficulty": "easy",
       "category": "kurikulum_zvanje"
     },
@@ -48,6 +51,10 @@
         "360 ECTS",
         "šest (6)"
       ],
+      "answer_keyphrases_en": [
+        "360 ECTS",
+        "six (6)"
+      ],
       "difficulty": "easy",
       "category": "kurikulum_trajanje"
     },
@@ -67,6 +74,10 @@
       "relevant_doc_ids": [],
       "expected_answer": "Dvije godine za kandidate s bachelor diplomom od 180 ECTS, odnosno jednu godinu za kandidate s 240 ECTS.",
       "answer_keyphrases": [
+        "180 ECTS",
+        "240 ECTS"
+      ],
+      "answer_keyphrases_en": [
         "180 ECTS",
         "240 ECTS"
       ],
@@ -91,6 +102,9 @@
       "answer_keyphrases": [
         "450"
       ],
+      "answer_keyphrases_en": [
+        "450"
+      ],
       "difficulty": "medium",
       "category": "kurikulum_upis"
     },
@@ -110,6 +124,10 @@
       "relevant_doc_ids": [],
       "expected_answer": "TOEFL 180 (računarski test) ili 64 (internet test), odnosno IELTS 5.",
       "answer_keyphrases": [
+        "180",
+        "64"
+      ],
+      "answer_keyphrases_en": [
         "180",
         "64"
       ],
@@ -134,6 +152,9 @@
       "relevant_doc_ids": [],
       "expected_answer": "8 ECTS; predmet je u prvom semestru prve godine.",
       "answer_keyphrases": [
+        "8 ECTS"
+      ],
+      "answer_keyphrases_en": [
         "8 ECTS"
       ],
       "difficulty": "easy",
@@ -163,6 +184,10 @@
         "8 ECTS",
         "10 ECTS"
       ],
+      "answer_keyphrases_en": [
+        "8 ECTS",
+        "10 ECTS"
+      ],
       "difficulty": "medium",
       "category": "kurikulum_predmet"
     },
@@ -182,6 +207,10 @@
       "relevant_doc_ids": [],
       "expected_answer": "Tri smjera: dvogodišnji 3+2 s tezom (120 ECTS), jednogodišnji 4+1 bez teze (projekat, 60 ECTS) i jednogodišnji 4+1 s tezom.",
       "answer_keyphrases": [
+        "120 ECTS",
+        "60 ECTS"
+      ],
+      "answer_keyphrases_en": [
         "120 ECTS",
         "60 ECTS"
       ],
@@ -206,6 +235,9 @@
       "answer_keyphrases": [
         "30 ECTS"
       ],
+      "answer_keyphrases_en": [
+        "30 ECTS"
+      ],
       "difficulty": "medium",
       "category": "kurikulum_predmet"
     },
@@ -225,6 +257,9 @@
       "relevant_doc_ids": [],
       "expected_answer": "Bachelor of Science in Architecture.",
       "answer_keyphrases": [
+        "Bachelor of Science in Architecture"
+      ],
+      "answer_keyphrases_en": [
         "Bachelor of Science in Architecture"
       ],
       "difficulty": "easy",
@@ -249,6 +284,10 @@
         "Structural",
         "240 ECTS"
       ],
+      "answer_keyphrases_en": [
+        "Structural",
+        "240 ECTS"
+      ],
       "difficulty": "medium",
       "category": "kurikulum_zvanje"
     },
@@ -270,6 +309,9 @@
       "answer_keyphrases": [
         "design office"
       ],
+      "answer_keyphrases_en": [
+        "design office"
+      ],
       "difficulty": "medium",
       "category": "kurikulum_praksa"
     },
@@ -289,6 +331,9 @@
       "relevant_doc_ids": [],
       "expected_answer": "Master of Graphic Design and Multimedia (i za jednogodišnji i za dvogodišnji program).",
       "answer_keyphrases": [
+        "Master of Graphic Design and Multimedia"
+      ],
+      "answer_keyphrases_en": [
         "Master of Graphic Design and Multimedia"
       ],
       "difficulty": "easy",
@@ -314,6 +359,9 @@
       "answer_keyphrases": [
         "8 ECTS"
       ],
+      "answer_keyphrases_en": [
+        "8 ECTS"
+      ],
       "difficulty": "easy",
       "category": "kurikulum_predmet"
     },
@@ -333,6 +381,9 @@
       "relevant_doc_ids": [],
       "expected_answer": "Bachelor of Digital Communications and Public Relations, 240 ECTS.",
       "answer_keyphrases": [
+        "240 ECTS"
+      ],
+      "answer_keyphrases_en": [
         "240 ECTS"
       ],
       "difficulty": "easy",
@@ -356,6 +407,10 @@
       "relevant_doc_ids": [],
       "expected_answer": "IT: TOEFL 450 (računarski 200); Genetics and Bioengineering: TOEFL 180 računarski ili 64 internet. Oba traže IELTS 5.",
       "answer_keyphrases": [
+        "450",
+        "180"
+      ],
+      "answer_keyphrases_en": [
         "450",
         "180"
       ],
@@ -383,6 +438,10 @@
         "360",
         "240"
       ],
+      "answer_keyphrases_en": [
+        "360",
+        "240"
+      ],
       "difficulty": "hard",
       "category": "multi_hop"
     },
@@ -404,6 +463,9 @@
       "relevant_doc_ids": [],
       "expected_answer": "Ocjena 6 (E) za 55–64 boda; kurikulum IT i Pravila studiranja za prvi ciklus se slažu.",
       "answer_keyphrases": [
+        "55"
+      ],
+      "answer_keyphrases_en": [
         "55"
       ],
       "difficulty": "hard",
@@ -432,6 +494,9 @@
       "answer_keyphrases": [
         "18"
       ],
+      "answer_keyphrases_en": [
+        "18"
+      ],
       "difficulty": "hard",
       "category": "multi_hop"
     },
@@ -451,6 +516,9 @@
       "relevant_doc_ids": [],
       "expected_answer": "Da — potreban je dokaz o znanju engleskog (IELTS, TOEFL ili sličan test).",
       "answer_keyphrases": [
+        "IELTS"
+      ],
+      "answer_keyphrases_en": [
         "IELTS"
       ],
       "difficulty": "easy",
@@ -476,6 +544,9 @@
       "answer_keyphrases": [
         "6 ECTS"
       ],
+      "answer_keyphrases_en": [
+        "6 ECTS"
+      ],
       "difficulty": "easy",
       "category": "izvorno_en"
     },
@@ -497,6 +568,9 @@
       "answer_keyphrases": [
         "Bachelor in Film and Video Production"
       ],
+      "answer_keyphrases_en": [
+        "Bachelor in Film and Video Production"
+      ],
       "difficulty": "easy",
       "category": "izvorno_en"
     },
@@ -512,6 +586,7 @@
       "relevant_doc_ids": [],
       "expected_answer": "",
       "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
       "difficulty": "unanswerable",
       "category": "out_of_scope"
     },
@@ -527,6 +602,7 @@
       "relevant_doc_ids": [],
       "expected_answer": "",
       "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
       "difficulty": "unanswerable",
       "category": "out_of_scope"
     },
@@ -542,6 +618,7 @@
       "relevant_doc_ids": [],
       "expected_answer": "",
       "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
       "difficulty": "unanswerable",
       "category": "out_of_scope"
     },
@@ -557,6 +634,7 @@
       "relevant_doc_ids": [],
       "expected_answer": "",
       "answer_keyphrases": [],
+      "answer_keyphrases_en": [],
       "difficulty": "unanswerable",
       "category": "out_of_scope"
     }

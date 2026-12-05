@@ -35,10 +35,15 @@ MN1_S6 = [f"Kurikulum - Management (prvi ciklus) - semestar 6 - smjer {t}.html"
           for t in ("Financial Management", "Management", "Marketing Management", "Project Management")]
 
 
+# Engleske ključne fraze: iste kao bosanske (brojevi, kodovi, engleski nazivi), osim ovih
+KEYPHRASES_EN = {"K02": ["360 ECTS", "six (6)"]}
+
+
 def q(id, bs, en, typo, files, page, contains, expected, keyphrases, difficulty, category, answerable=True):
     return {"id": id, "question_bs": bs, "question_en": en, "question_typo": typo, "answerable": answerable,
             "relevant_files": files, "source_page": page, "relevant_contains": contains,
             "relevant_doc_ids": [], "expected_answer": expected, "answer_keyphrases": keyphrases,
+            "answer_keyphrases_en": KEYPHRASES_EN.get(id, keyphrases),
             "difficulty": difficulty, "category": category}
 
 

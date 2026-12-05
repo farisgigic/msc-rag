@@ -42,6 +42,8 @@ def main():
     ap.add_argument("--model", default="groq", choices=["groq", "gemini"])
     ap.add_argument("--rag-type", default="naive")
     ap.add_argument("--variants", nargs="+", default=["bs", "en"])
+    ap.add_argument("--suite", default="paper", choices=["paper", "full"])
+    ap.add_argument("--questions", nargs="+", default=None, metavar="JSON")
     ap.add_argument("--limit", type=int, default=None, help="samo prvih N pitanja po skupu (probni prolaz)")
     ap.add_argument("--delay", type=float, default=2.0, help="pauza (s) između LLM poziva")
     ap.add_argument("--log", action="store_true")
@@ -59,12 +61,12 @@ def main():
     from run_experiments import DailyLimitReached, query_with_retry, question_text
     from text_utils import detect_language
 
-    questions = []
-    for set_name, path in [("base", "data/eval_questions.json"),
-                           ("hard_unanswerable", "data/eval_questions_hard_unanswerable.json")]:
-        with open(path, encoding="utf-8") as f:
-            qs = json.load(f)["questions"]
-        questions += [{**q, "set": set_name} for q in (qs[: args.limit] if args.limit else qs)]
+    from eval_sets import load_suite
+    questions, per_set = [], {}
+    for q in load_suite(args.suite, args.questions):
+        per_set[q["set"]] = per_set.get(q["set"], 0) + 1
+        if not args.limit or per_set[q["set"]] <= args.limit:
+            questions.append(q)
 
     engine = RAGEngine(model=args.model, rag_type=args.rag_type)
     out = OUT_DIR / f"{args.config}.csv"
@@ -83,7 +85,7 @@ def main():
                 continue
             text = question_text(q, variant)
             try:
-                r = query_with_retry(engine, text)
+                r = query_with_retry(engine, text, history=q.get("history"))
             except DailyLimitReached as e:
                 print(f"DNEVNI LIMIT — prekidam (nastavak istom komandom): {e}")
                 break
@@ -92,7 +94,9 @@ def main():
             row = {
                 "config": args.config, "model": r.model_name, "variant": variant, "set": q["set"],
                 "question_id": q["id"], "answerable": q["answerable"], "refused": int(refused),
-                "grade": auto_grade(r.answer, q.get("answer_keyphrases", [])) if q["answerable"] else "",
+                # EN odgovor se ocjenjuje engleskim ključnim frazama (ako postoje), inače bosanskim
+                "grade": auto_grade(r.answer, (q.get("answer_keyphrases_en") if variant == "en" else None)
+                                    or q.get("answer_keyphrases", [])) if q["answerable"] else "",
                 "n_sources": r.retrieved_chunks, "citations": json.dumps(sorted(set(cites))),
                 "bad_citation": int(any(c < 1 or c > r.retrieved_chunks for c in cites)),
                 "answer_lang": detect_language(r.answer), "latency": r.response_time,

@@ -12,6 +12,7 @@ Research Panel omogućava:
 """
 
 import os
+import re
 import uuid
 from pathlib import Path
 
@@ -71,7 +72,12 @@ def respond(
         return "", history, ""
 
     engine = get_engine(model_choice, rag_choice, alpha)
-    result = engine.query(message)
+    # Historija za follow-up pitanja (QUERY_REWRITE): bez izvora i meta-reda dodanih ispod odgovora
+    convo = [
+        {"role": m["role"], "content": re.split(r"\n\n\*\*Izvori:\*\*|\n\n---\n", str(m["content"]))[0]}
+        for m in history[-4:] if isinstance(m, dict) and m.get("role") in ("user", "assistant")
+    ]
+    result = engine.query(message, history=convo)
 
     # Izvori: numerisani kao citati [n] u odgovoru (prompt v2)
     source_list = ""
@@ -85,11 +91,12 @@ def respond(
         f"Score: {result.top_similarity_score:.2f} | "
         f"Trajanje: {result.response_time:.2f}s*"
     )
+    rewrite_note = f"\n\n🔁 *Pitanje u kontekstu: {result.rewritten_query}*" if result.rewritten_query else ""
     correction_note = ""
     if result.query_corrections:
         pairs = ", ".join(f"*{o}* → **{c}**" for o, c in result.query_corrections)
         correction_note = f"\n\n🔤 *Automatska korekcija upita: {pairs}*"
-    display_answer = result.answer + source_list + meta + correction_note
+    display_answer = result.answer + source_list + meta + correction_note + rewrite_note
 
     # Token info za Research Panel
     token_info = (
@@ -262,6 +269,12 @@ with gr.Blocks(title="IBU Chatbot — Master Teza") as demo:
 
 
 if __name__ == "__main__":
+    import threading
+
+    # Učitaj modele u pozadini dok se UI pokreće (default postavke Research Panela)
+    threading.Thread(
+        target=lambda: get_engine(f"Groq · {GROQ_MODEL}", "Naive RAG", 0.5).warmup(), daemon=True
+    ).start()
     demo.launch(
         server_name="127.0.0.1",
         server_port=7860,

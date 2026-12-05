@@ -42,8 +42,10 @@ CHILD_SPLITTER = RecursiveCharacterTextSplitter(chunk_size=CHILD_SIZE, chunk_ove
 
 _ARTICLE_RE = re.compile(r"^[ \t]*(?:Član|Članak|ČLAN|Clan|Article|ARTICLE)[ \t]*(\d+)[a-z]?[ \t]*\.?[ \t]*(.*)$",
                          re.MULTILINE)
-_SECTION_RE = re.compile(r"^[ \t]*([IVXL]{1,5})\.?[ \t]+([A-ZČĆŠŽĐ][A-ZČĆŠŽĐ ,\-–]{3,})[ \t]*$", re.MULTILINE)
-_TOC_LINE_RE = re.compile(r"\S.*\s\d{1,3}\s*$")
+_SECTION_RE = re.compile(r"^[ \t]*([IVXL]{1,5})\.?[ \t]+([A-ZČĆŠŽĐ][A-ZČĆŠŽĐ ,\-–()]{3,})[ \t]*$", re.MULTILINE)
+# Red sadržaja: tekst pa broj stranice ("1.8. Internships 5"); red tabele predmeta završava
+# s više brojeva ("IBU 502 Master's thesis 0 0 30") i ne smije se računati kao sadržaj
+_TOC_LINE_RE = re.compile(r"\S.*[A-Za-zČĆŠŽĐčćšžđ)\.][ \t.]*\s\d{1,3}\s*$")
 _WORD_RE = re.compile(r"[A-Za-zČĆŠŽĐčćšžđ]+")
 PAGE_BREAK = "\x0c"  # granica stranice u spojenom tekstu dokumenta
 
@@ -76,8 +78,10 @@ def doc_info(filename: str) -> dict:
 
 
 def _is_toc_page(text: str) -> bool:
+    """Stranica sadržaja: ≥ 50 % redova (ili ≥ 8 redova) završava brojem stranice."""
     lines = [ln for ln in text.splitlines() if ln.strip()]
-    return len(lines) >= 5 and sum(bool(_TOC_LINE_RE.match(ln)) for ln in lines) / len(lines) >= 0.5
+    hits = sum(bool(_TOC_LINE_RE.match(ln)) for ln in lines)
+    return len(lines) >= 5 and (hits / len(lines) >= 0.5 or hits >= 8)
 
 
 def _line_key(line: str) -> str:
@@ -117,15 +121,27 @@ def clean_pages(pages: list[str], labels: list[str]) -> list[str]:
     return out
 
 
-def fix_text(text: str, freq: Counter) -> str:
-    """Spaja riječi prelomljene crticom i lažne razmake unutar riječi (prema frekvenciji u korpusu)."""
+def fix_text(text: str, freq: Counter, bigrams: Counter | None = None) -> str:
+    """
+    Spaja riječi prelomljene crticom i lažne razmake unutar riječi (prema frekvenciji u korpusu).
+
+    "a b" → "ab" ako je "ab" česta riječ (≥ 3) i:
+      - bar jedan dio nije stvarna riječ (frekvencija ≤ 1), ili
+      - par "a b" se u korpusu javlja bar 3× rjeđe od "ab", a nisu oba dijela česte
+        višeslovne riječi ("na stavu" ≠ "nastavu", "je dan" ≠ "jedan").
+    """
+    bigrams = bigrams or Counter()
     text = re.sub(r"(\w)-[ \t]*\n[ \t]*(\w)", r"\1\2", text)
     text = re.sub(r"\b([A-Za-z]) -(\w)", r"\1-\2", text)  # "e -mail" → "e-mail"
 
     def join(m: re.Match) -> str:
         a, b = m.group(1), m.group(2)
         joined = (a + b).lower()
-        if freq[joined] >= 3 and min(freq[a.lower()], freq[b.lower()]) <= 1:
+        fa, fb = freq[a.lower()], freq[b.lower()]
+        if freq[joined] >= 3 and min(fa, fb) <= 1:
+            return a + b
+        both_common_words = fa >= 20 and fb >= 20 and len(a) > 1 and len(b) > 1
+        if freq[joined] >= 3 and not both_common_words and bigrams[(a.lower(), b.lower())] * 3 <= freq[joined]:
             return a + b
         return m.group(0)
 
@@ -205,7 +221,9 @@ def build_structural(pdf_dir: str, html_dir: str | None = None):
 
     # Frekvencije riječi u cijelom korpusu (za spajanje lažno rastavljenih riječi)
     freq = Counter(w.lower() for _, _, t in docs for w in _WORD_RE.findall(t))
-    docs = [(p, i, fix_text(t, freq)) for p, i, t in docs]
+    bigrams = Counter((a.lower(), b.lower()) for _, _, t in docs
+                      for a, b in re.findall(r"([A-Za-zČĆŠŽĐčćšžđ]+) (?=([A-Za-zČĆŠŽĐčćšžđ]+))", t))
+    docs = [(p, i, fix_text(t, freq, bigrams)) for p, i, t in docs]
 
     if html_dir and Path(html_dir).exists():
         from langchain_community.document_loaders import BSHTMLLoader

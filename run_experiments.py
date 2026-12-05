@@ -214,11 +214,11 @@ class DailyLimitReached(Exception):
     """Dnevni limit API-ja (npr. Groq 'tokens per day') — čekanje od par minuta ne pomaže."""
 
 
-def query_with_retry(engine: RAGEngine, text: str, max_retries: int = 3):
+def query_with_retry(engine: RAGEngine, text: str, max_retries: int = 3, history: list | None = None):
     """LLM upit; kod privremenih grešaka (429/503) čeka i pokušava ponovo.
     Upisuje se samo posljednji pokušaj, pa latencija uvijek odgovara jednom pozivu."""
     for attempt in range(max_retries + 1):
-        result = engine.query(text)
+        result = engine.query(text, history=history) if history else engine.query(text)
         if not result.error:
             return result
         if "per day" in result.error or "TPD" in result.error or "RPD" in result.error:

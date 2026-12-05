@@ -9,6 +9,8 @@ uključuje/isključuje bez izmjene koda:
         --set CHROMA_PATH=kb_full/chroma_bgem3 --set PARENT_STORE_PATH=kb_full/store_bgem3 \
         --compare baseline_minilm --log
 
+Skupovi pitanja: --suite paper (rad, podrazumijevano) | full (vidi eval_sets.py) | --questions fajl.json
+
 Metrike (po rag_type × varijanta pitanja):
   Hit@1/3/5, MRR@5, nDCG@5, Recall@5, stopa odbijanja na pitanjima bez odgovora
   (10 iz eval_questions.json + 20 teških), stopa lažnog odbijanja na pitanjima s
@@ -39,10 +41,6 @@ from pathlib import Path
 
 OUT_DIR = Path("results/optimization")
 LOG_MD = Path("results/optimization_log.md")
-QUESTION_SETS = {
-    "base": "data/eval_questions.json",
-    "hard_unanswerable": "data/eval_questions_hard_unanswerable.json",
-}
 # Varijable koje opisuju konfiguraciju (upisuju se u log)
 CONFIG_KEYS = [
     "CHROMA_PATH", "PARENT_STORE_PATH", "EMBEDDING_MODEL", "BM25_TOKENIZER", "FUSION", "LANG_ROUTING",
@@ -91,6 +89,8 @@ def main():
     ap.add_argument("--alpha", type=float, default=0.5)
     ap.add_argument("--variants", nargs="+", default=["bs", "en", "typo"])
     ap.add_argument("--no-correction", action="store_true", help="isključi fuzzy korekciju upita")
+    ap.add_argument("--suite", default="paper", choices=["paper", "full"],
+                    help="paper = skupovi iz rada; full = + izmjene za punu bazu + kurikulumi + dodatna pitanja")
     ap.add_argument("--questions", nargs="+", default=None, metavar="JSON",
                     help="drugi skup(ovi) pitanja umjesto podrazumijevanih (ime skupa = ime fajla)")
     ap.add_argument("--compare", default=None, help="config s kojim se računa delta (npr. baseline_minilm)")
@@ -107,12 +107,8 @@ def main():
     from run_experiments import doc_key, is_relevant, question_text
     from rag_engine import RAGEngine
 
-    questions = []
-    sets = {Path(p).stem: p for p in args.questions} if args.questions else QUESTION_SETS
-    for set_name, path in sets.items():
-        with open(path, encoding="utf-8") as f:
-            for q in json.load(f)["questions"]:
-                questions.append({**q, "set": set_name})
+    from eval_sets import load_suite
+    questions = load_suite(args.suite, args.questions)
 
     import rag_engine
     from embeddings import read_index_meta
@@ -133,7 +129,10 @@ def main():
                 if variant == "typo" and q["set"] == "hard_unanswerable":
                     continue
                 t0 = time.time()
-                results, corrected, _ = engine.correct_and_retrieve(question_text(q, variant))
+                text = question_text(q, variant)
+                if q.get("history"):  # follow-up: prepisivanje u samostalno pitanje (ako je uključeno)
+                    text = engine.contextualize(text, q["history"])
+                results, corrected, _ = engine.correct_and_retrieve(text)
                 dt = time.time() - t0
                 rels = [int(is_relevant(doc, q)) for doc, _ in results[:5]] if q["answerable"] else []
                 rank = next((i for i, r in enumerate(rels, 1) if r), None)
