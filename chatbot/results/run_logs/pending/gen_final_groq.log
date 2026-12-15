@@ -1,0 +1,27 @@
+[eval_sets] UPOZORENJE: kurikulumi koristi NACRT eval_questions_kurikulumi_DRAFT.json (nije ručno provjeren)
+[eval_sets] UPOZORENJE: v2 koristi NACRT eval_questions_v2_DRAFT.json (nije ručno provjeren)
+  bs P01: correct (14.4s)
+  bs P02: not_correct (5.1s)
+  bs P03: correct (4.4s)
+  bs P04: ODBIJENO (3.3s)
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+  bs P05: correct (3.3s)
+  bs P06: correct (3.3s)
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+  bs P07: correct (3.1s)
+  bs P08: correct (3.1s)
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+  bs P09: correct (3.4s)
+  bs P10: not_correct (3.4s)
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+  bs P11: correct (3.3s)
+  bs P12: correct (3.4s)
+[QueryProcessor] Korekcije: [('Predao', 'predat')]
+    privremena greška API-ja — čekam 30s (pokušaj 1/3)
+[QueryProcessor] Korekcije: [('Predao', 'predat')]
+  bs P13: correct (4.1s)
+  bs P14: correct (3.1s)
+/opt/homebrew/Cellar/python@3.12/3.12.13/Frameworks/Python.framework/Versions/3.12/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

@@ -1,0 +1,43 @@
+variant,rag_type,alpha,MRR,hit_at_5
+original,naive,0.0,0.394,0.575
+original,naive,0.25,0.425,0.625
+original,naive,0.5,0.403,0.525
+original,naive,0.75,0.367,0.475
+original,naive,1.0,0.175,0.275
+original,parent,0.0,0.461,0.650
+original,parent,0.25,0.467,0.625
+original,parent,0.5,0.447,0.650
+original,parent,0.75,0.433,0.600
+original,parent,1.0,0.316,0.450
+matched,naive,0.0,0.386,0.550
+matched,naive,0.25,0.406,0.550
+matched,naive,0.5,0.423,0.575
+matched,naive,0.75,0.438,0.575
+matched,naive,1.0,0.175,0.275
+matched,parent,0.0,0.456,0.625
+matched,parent,0.25,0.457,0.675
+matched,parent,0.5,0.466,0.700
+matched,parent,0.75,0.398,0.625
+matched,parent,1.0,0.316,0.450
+
+[matched/naive] Friedman p = 0.0004
+  alpha=0.0 vs 0.5: p=0.2545, Holm=0.7634
+  alpha=0.25 vs 0.5: p=0.4416, Holm=0.8832
+  alpha=0.75 vs 0.5: p=0.7771, Holm=0.8832
+  alpha=1.0 vs 0.5: p=0.0025, Holm=0.0100
+  matched vs original at alpha=0.0: diff=-0.008, p=0.3173
+  matched vs original at alpha=0.25: diff=-0.018, p=0.6095
+  matched vs original at alpha=0.5: diff=+0.020, p=0.7274
+  matched vs original at alpha=0.75: diff=+0.071, p=0.1379
+  matched vs original at alpha=1.0: diff=+0.000, p=1.0000
+
+[matched/parent] Friedman p = 0.0288
+  alpha=0.0 vs 0.5: p=0.4431, Holm=0.8862
+  alpha=0.25 vs 0.5: p=0.7216, Holm=0.8862
+  alpha=0.75 vs 0.5: p=0.1906, Holm=0.5718
+  alpha=1.0 vs 0.5: p=0.0659, Holm=0.2636
+  matched vs original at alpha=0.0: diff=-0.005, p=0.3173
+  matched vs original at alpha=0.25: diff=-0.010, p=0.6108
+  matched vs original at alpha=0.5: diff=+0.019, p=0.7291
+  matched vs original at alpha=0.75: diff=-0.035, p=0.4206
+  matched vs original at alpha=1.0: diff=+0.000, p=1.0000

@@ -1,0 +1,5 @@
+rag_type,alpha,query_correction,variant,n,MRR,hit_at_5,wilcoxon_p_vs_other
+naive,0.5,True,bs,40,0.403,0.525,0.865
+naive,0.5,False,bs,40,0.420,0.525,0.865
+parent,0.5,True,bs,40,0.447,0.650,0.135
+parent,0.5,False,bs,40,0.415,0.600,0.135

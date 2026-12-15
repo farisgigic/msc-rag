@@ -1,0 +1,3 @@
+rag_type,variant,n_ans,hit1,hit3,hit5,mrr,ndcg5,recall5,n_unans,refusal_unans,false_refusal,p50_ms,p95_ms
+naive,bs,108,0.713,0.778,0.806,0.75,0.716,0.77,41,0.244,0.009,2352.6,2680.66
+naive,en,108,0.611,0.759,0.778,0.683,0.67,0.728,41,0.512,0.074,2374.2,2700.68

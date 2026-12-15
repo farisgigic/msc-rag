@@ -1,0 +1,1047 @@
+{
+  "_meta": {
+    "status": "DRAFT — svako pitanje mora ručno provjeriti autor prije pokretanja eksperimenata",
+    "created": "2026-11-10",
+    "knowledge_base": "Zvanični IBU PDF dokumenti (data/pravilnici); FAQ nije uključen",
+    "description": "50 pitanja: 40 s odgovorom u PDF dokumentima (P01–P40), 10 bez odgovora (U01–U10) za mjerenje halucinacija.",
+    "fields": {
+      "id": "Jedinstveni identifikator (P = ima odgovor, U = nema odgovor)",
+      "question_bs": "Pitanje na bosanskom, prirodnim studentskim jezikom (parafrazirano, ne kopirano iz dokumenta)",
+      "question_en": "Vjeran prijevod pitanja na engleski",
+      "question_typo": "Isto pitanje sa 2–3 realistične greške u kucanju (bez dijakritika, zamijenjena/izostavljena slova) za testiranje fuzzy korekcije",
+      "answerable": "true ako je odgovor u bazi znanja, false ako nije",
+      "relevant_files": "Naziv PDF dokumenta u kojem se nalazi odgovor",
+      "source_page": "Broj stranice (PAGE iz ekstrakcije, 0-indeksirano) na kojoj se nalazi odgovor",
+      "relevant_contains": "Doslovne fraze (4–12 riječi) sa izvorne stranice; ground truth za evaluaciju retrievala — chunk je relevantan ako sadrži barem jednu frazu",
+      "relevant_doc_ids": "ID-jevi relevantnih chunkova u ChromaDB (popunjava se nakon ingestije, trenutno prazno)",
+      "expected_answer": "Kratak tačan odgovor (1–2 rečenice) isključivo na osnovu dokumenta",
+      "answer_keyphrases": "Ključni podaci (broj, rok, iznos) koje odgovor modela mora sadržavati",
+      "difficulty": "easy | medium | hard | unanswerable",
+      "category": "Tematska kategorija pitanja"
+    }
+  },
+  "questions": [
+    {
+      "id": "P01",
+      "question_bs": "Koliko traje jedan čas na bachelor studiju i kolika je pauza između časova?",
+      "question_en": "How long does one class last in the bachelor programme and how long is the break between classes?",
+      "question_typo": "Koliko traje jedan cas na bachelor studiju i kolika je pauza izmeđ časova?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 5,
+      "relevant_contains": [
+        "pauza u trajanju od 15 minuta",
+        "Nastava se odvija u časovima"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Čas traje 45 minuta, a između dva časa predviđena je pauza od 15 minuta.",
+      "answer_keyphrases": [
+        "45 minuta",
+        "15 minuta"
+      ],
+      "difficulty": "easy",
+      "category": "opste"
+    },
+    {
+      "id": "P02",
+      "question_bs": "Ako zakasnim na predavanje više od 15 minuta, smijem li ući i hoće li mi se upisati prisustvo?",
+      "question_en": "If I am more than 15 minutes late for a lecture, may I come in and will my attendance be recorded?",
+      "question_typo": "Ako zakasnim na predavanje vise od 15 minuta, smijem li ući i hoće li mi se upisati prisutsvo?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "ali ne i biti uvedeni u evidenciju prisutnih studenata",
+        "Studenti koji na predavanja ili praktičnu nastavu kasne više od 15 minuta"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Student koji kasni više od 15 minuta može prisustvovati nastavi, ali se ne upisuje u evidenciju prisutnih.",
+      "answer_keyphrases": [
+        "15 minuta",
+        "ne i biti uvedeni u evidenciju"
+      ],
+      "difficulty": "medium",
+      "category": "opste"
+    },
+    {
+      "id": "P03",
+      "question_bs": "Do kada moram donijeti opravdanje za izostanak sa nastave na bachelor studiju?",
+      "question_en": "By when do I have to submit an excuse for missing classes in the bachelor programme?",
+      "question_typo": "Do kada moram donijeti opravdanje za izostanak sa nastave na bahcelor studiju?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "najkasnije pet radnih dana od dana povratka studenta na nastavu",
+        "automatski će biti odbačeno kao neblagovremeno"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Opravdanje se mora dostaviti najkasnije pet radnih dana od povratka na nastavu, inače se automatski odbacuje kao neblagovremeno.",
+      "answer_keyphrases": [
+        "pet radnih dana"
+      ],
+      "difficulty": "medium",
+      "category": "opste"
+    },
+    {
+      "id": "P04",
+      "question_bs": "Koliko časova smijem propustiti iz jednog predmeta, a da još mogu izaći na završni ispit?",
+      "question_en": "How many classes of a single course can I miss and still be allowed to sit the final exam?",
+      "question_typo": "Koliko casova smijem propustiti iz jednog predmeta, a da još mogu izaći na zavrsni ispit?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "izostanak u obimu od 30% nastavnih sati",
+        "ne mogu pristupiti završnom ispitu i obavezni su ponovo prisustvovati"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Student koji izostane 30% nastavnih sati predviđenih za predmet ne može pristupiti završnom ispitu i mora ponovo slušati predmet.",
+      "answer_keyphrases": [
+        "30%"
+      ],
+      "difficulty": "medium",
+      "category": "ispiti"
+    },
+    {
+      "id": "P05",
+      "question_bs": "Koliko bodova mi treba da položim predmet na bachelor studiju?",
+      "question_en": "How many points do I need to pass a course in the bachelor programme?",
+      "question_typo": "Koliko bodova mi treba da polozim predmet na bachelor studju?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "zadovoljava minimalne kriterije, nosi 55 -64",
+        "je najniža prolazna ocjena"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Najniža prolazna ocjena je 6 (E), za koju je potrebno 55–64 boda; manje od 55 bodova je ocjena 5 (F).",
+      "answer_keyphrases": [
+        "55",
+        "6 (E)"
+      ],
+      "difficulty": "easy",
+      "category": "ocjenjivanje"
+    },
+    {
+      "id": "P06",
+      "question_bs": "Za koliko dana profesor mora objaviti rezultate ispita ako je izašlo oko 40 studenata, a koliko ako nas je preko stotinu?",
+      "question_en": "Within how many days must the professor publish exam results if about 40 students took the exam, and how many if there were over a hundred of us?",
+      "question_typo": "Za koliko dana profesor mora objavit rezultate ispita ako je izašlo oko 40 studenata, a koliko ako nas je preko stotnie?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 14,
+      "relevant_contains": [
+        "5 (pet) radnih dana do 50 (pedeset) studenta",
+        "8 (osam) radnih dana za preko 100 (stotinu) studenata"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Rezultati se objavljuju u roku od 5 radnih dana kada ispit polaže do 50 studenata, odnosno u roku od 8 radnih dana kada ga polaže preko 100 studenata.",
+      "answer_keyphrases": [
+        "5 (pet) radnih dana",
+        "8 (osam) radnih dana"
+      ],
+      "difficulty": "hard",
+      "category": "ispiti"
+    },
+    {
+      "id": "P07",
+      "question_bs": "Mogu li imati dva ispita isti dan na bachelor studiju?",
+      "question_en": "Can I have two exams on the same day in the bachelor programme?",
+      "question_typo": "Mogu li imati dva ispita isti dna na bachelor studiju?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 14,
+      "relevant_contains": [
+        "polaganjem najviše 1 (jednog) ispita u istom danu"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Ne. Student može biti opterećen polaganjem najviše jednog ispita u istom danu na svojoj studijskoj godini.",
+      "answer_keyphrases": [
+        "najviše 1 (jednog) ispita"
+      ],
+      "difficulty": "easy",
+      "category": "ispiti"
+    },
+    {
+      "id": "P08",
+      "question_bs": "Nisam zadovoljan ocjenom, koliko imam vremena da tražim da ispit ponovim pred komisijom?",
+      "question_en": "I am not happy with my grade; how much time do I have to request to retake the exam before a committee?",
+      "question_typo": "Nisam zadovoljan ocjenom, koliko imam vremena da trazim da ispit ponovim pred komsijom?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 15,
+      "relevant_contains": [
+        "u roku od 2 (dva) radna dana od dana objavljivanja rezultata ispita",
+        "podnijeti zahtjev da ispit ponovi pred komisijom"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Obrazložen zahtjev za ponavljanje ispita pred komisijom podnosi se u roku od 2 radna dana od objavljivanja rezultata ispita.",
+      "answer_keyphrases": [
+        "2 (dva) radna dana"
+      ],
+      "difficulty": "medium",
+      "category": "ispiti"
+    },
+    {
+      "id": "P09",
+      "question_bs": "Ako izađem na popravni da popravim ocjenu, koja ocjena mi se na kraju računa?",
+      "question_en": "If I take the make-up exam to improve my grade, which grade counts in the end?",
+      "question_typo": "Ako izađem na popravni da popravim ocjenu, koja ocjena mi se na kraju racuna?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 16,
+      "relevant_contains": [
+        "ocjena sa završnog ispita se poništava",
+        "važeća je ocjena koju student ostvari na popravnom ispitu"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Izlaskom na popravni ispit poništava se ocjena sa završnog ispita i važi ocjena ostvarena na popravnom ispitu.",
+      "answer_keyphrases": [
+        "poništava",
+        "popravnom ispitu"
+      ],
+      "difficulty": "medium",
+      "category": "ispiti"
+    },
+    {
+      "id": "P10",
+      "question_bs": "Koliko nepoloženih predmeta mogu prenijeti u sljedeću godinu na bachelor studiju?",
+      "question_en": "How many failed courses can I carry over to the next year in the bachelor programme?",
+      "question_typo": "Koliko nepolozenih predmeta mogu prenijeti u sljedeću godinu na bachelor studjiu?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 16,
+      "relevant_contains": [
+        "najviše 12 (dvanaest) ECTS studijskih bodova ili najviše 2 (dva) nepoložena predmeta"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Student može prenijeti najviše 12 ECTS bodova ili najviše 2 nepoložena predmeta, pod uslovom da nisu preduslov za predmete naredne godine.",
+      "answer_keyphrases": [
+        "12 (dvanaest) ECTS",
+        "2 (dva) nepoložena predmeta"
+      ],
+      "difficulty": "easy",
+      "category": "prelazak_godine"
+    },
+    {
+      "id": "P11",
+      "question_bs": "Odličan sam student na trogodišnjem bachelor programu, za koliko najmanje semestara mogu završiti fakultet ako mi odobre brže studiranje?",
+      "question_en": "I am an excellent student in a three-year bachelor programme; in at least how many semesters can I finish if I am approved to study at a faster pace?",
+      "question_typo": "Odličan sam student na trogodisnjem bachelor programu, za koliko najmanje semestara mogu završit fakultet ako mi odobre brže studiranje?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 16,
+      "relevant_contains": [
+        "ne može trajati manje od 3 (tri) semestra za trogodišnji dodiplomski studij"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Skraćeni period studija za trogodišnji dodiplomski studij ne može trajati manje od 3 semestra (za četverogodišnji ne manje od 4 semestra).",
+      "answer_keyphrases": [
+        "3 (tri) semestra"
+      ],
+      "difficulty": "hard",
+      "category": "prelazak_godine"
+    },
+    {
+      "id": "P12",
+      "question_bs": "Prenio sam predmet u novu godinu, do kada moram tražiti da mi se priznaju bodovi koje sam već osvojio?",
+      "question_en": "I carried a course over into the new year; by when must I request that the points I already earned be recognised?",
+      "question_typo": "Prenio sam predmet u novu godinu, do kada moram traziti da mi se priznaju bodvoi koje sam već osvojio?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 12,
+      "relevant_contains": [
+        "Zahtjev za prenošenje osvojenih bodova se podnosi u roku od tri sedmice"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Zahtjev za prenošenje osvojenih bodova podnosi se u roku od tri sedmice od početka semestra u kojem je predmet registrovan; bodovi se priznaju u trajanju jedne studijske godine.",
+      "answer_keyphrases": [
+        "tri sedmice"
+      ],
+      "difficulty": "medium",
+      "category": "prelazak_godine"
+    },
+    {
+      "id": "P13",
+      "question_bs": "Predao sam mentoru koncept diplomskog, koliko najduže smije čekati da mi ga vrati sa komentarima?",
+      "question_en": "I submitted the draft of my bachelor thesis to my supervisor; what is the longest they may take to return it with comments?",
+      "question_typo": "Predao sam mentoru koncept diplomskog, koliko najduže smije cekati da mi ga vrati sa komentraima?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 19,
+      "relevant_contains": [
+        "vrati ga sa komentarom najkasnije za tri nedjelje od dana predaje rada"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Nastavnik je dužan pregledati rad i vratiti ga sa komentarom najkasnije za tri sedmice (nedjelje) od dana predaje.",
+      "answer_keyphrases": [
+        "tri nedjelje"
+      ],
+      "difficulty": "hard",
+      "category": "zavrsni_rad"
+    },
+    {
+      "id": "P14",
+      "question_bs": "Kada počinje akademska godina i nastava na bachelor studiju?",
+      "question_en": "When do the academic year and classes start in the bachelor programme?",
+      "question_typo": "Kada pocinje akademska godina i nastava na bachelor stuidju?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za prvi ciklus.pdf"
+      ],
+      "source_page": 5,
+      "relevant_contains": [
+        "u pravilu počinje prvog oktobra",
+        "počinje prvog ponedjeljka u oktobru"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Akademska godina u pravilu počinje 1. oktobra, a nastava prvog ponedjeljka u oktobru.",
+      "answer_keyphrases": [
+        "prvog oktobra",
+        "prvog ponedjeljka u oktobru"
+      ],
+      "difficulty": "easy",
+      "category": "opste"
+    },
+    {
+      "id": "P15",
+      "question_bs": "Na kojem jeziku se predaje na masteru na IBU?",
+      "question_en": "In which language is teaching delivered in the master's programme at IBU?",
+      "question_typo": "Na kojem jezku se predjae na masteru na IBU?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 3,
+      "relevant_contains": [
+        "Nastava na drugom ciklusu studija se izvodi na engleskom jeziku"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Nastava na masteru izvodi se na engleskom jeziku, osim na Odsjeku za orijentalnu filologiju gdje je na turskom.",
+      "answer_keyphrases": [
+        "engleskom jeziku"
+      ],
+      "difficulty": "easy",
+      "category": "master_studij"
+    },
+    {
+      "id": "P16",
+      "question_bs": "Koliko traje master program bez završnog rada?",
+      "question_en": "How long does a master's programme without a thesis last?",
+      "question_typo": "Koliko traje master progam bez zavrsnog rada?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 9,
+      "relevant_contains": [
+        "isključivo se organizuje u trajanju od jedne studijske godine"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Magistarski program bez završnog rada organizuje se isključivo u trajanju od jedne studijske godine.",
+      "answer_keyphrases": [
+        "jedne studijske godine"
+      ],
+      "difficulty": "easy",
+      "category": "master_studij"
+    },
+    {
+      "id": "P17",
+      "question_bs": "Šta ako nas je jako malo upisano na master program, da li se onda uopšte drže predavanja?",
+      "question_en": "What if very few of us are enrolled in a master's programme - are lectures held at all then?",
+      "question_typo": "Šta ako nas je jako malo upisano na master program, da li se onda uopste drže predavnja?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "upisano manje od 5 studenata, Univerzitet može organizirati konsultativnu nastavu"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Ako je na studijski program upisano manje od 5 studenata, Univerzitet može organizirati konsultativnu nastavu.",
+      "answer_keyphrases": [
+        "manje od 5 studenata",
+        "konsultativnu nastavu"
+      ],
+      "difficulty": "medium",
+      "category": "master_studij"
+    },
+    {
+      "id": "P18",
+      "question_bs": "Šta se desi ako mi magistarski rad dva puta odbiju na odbrani?",
+      "question_en": "What happens if my master's thesis is rejected twice at the defence?",
+      "question_typo": "Sta se desi ako mi magistraski rad dva puta odbiju na odbrani?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 14,
+      "relevant_contains": [
+        "dva puta donese odluku odbijeno gubi status studenta"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Student za čiji završni rad komisija dva puta donese odluku 'odbijeno' gubi status studenta.",
+      "answer_keyphrases": [
+        "gubi status studenta"
+      ],
+      "difficulty": "medium",
+      "category": "master_studij"
+    },
+    {
+      "id": "P19",
+      "question_bs": "Kad vijeće prihvati izvještaj komisije o mom master radu, koliko moram čekati do odbrane?",
+      "question_en": "Once the faculty council accepts the committee's report on my master's thesis, how long must I wait until the defence?",
+      "question_typo": "Kad vijeće prihvati izvjestaj komisije o mom master radu, koliko moram cekati do odbrane?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "po isteku najmanje 7 (sedam) dana od donošenja odluke"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Student može pristupiti odbrani po isteku najmanje 7 dana od donošenja odluke o usvajanju izvještaja komisije.",
+      "answer_keyphrases": [
+        "7 (sedam) dana"
+      ],
+      "difficulty": "medium",
+      "category": "master_studij"
+    },
+    {
+      "id": "P20",
+      "question_bs": "Na dvogodišnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i teme?",
+      "question_en": "I am in a two-year master's programme; what is the latest deadline for submitting my proposed supervisor and topic?",
+      "question_typo": "Na dvogodisnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i tmee?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 11,
+      "relevant_contains": [
+        "do redovne sjednice vijeća fakulteta u mjesecu novembru",
+        "magistarski program u trajanju od dvije godine"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Na dvogodišnjem magistarskom programu prijedlog mentora i teme podnosi se najkasnije u toku druge godine studija, do redovne sjednice vijeća fakulteta u novembru.",
+      "answer_keyphrases": [
+        "druge godine studija",
+        "novembru"
+      ],
+      "difficulty": "hard",
+      "category": "master_studij"
+    },
+    {
+      "id": "P21",
+      "question_bs": "Koliko vremena ima komisija da napiše izvještaj o mom master radu nakon što ga dobije?",
+      "question_en": "How much time does the committee have to write the report on my master's thesis after receiving it?",
+      "question_typo": "Koliko vremena ima komisja da napiše izvještaj o mom master radu nakon sto ga dobije?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za drugi ciklus.pdf"
+      ],
+      "source_page": 13,
+      "relevant_contains": [
+        "u roku od 21 (dvadeset i jedan) dan od dana prijema rada"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Komisija je dužna sačiniti i dostaviti izvještaj o završnom radu vijeću fakulteta u roku od 21 dan od dana prijema rada.",
+      "answer_keyphrases": [
+        "21 (dvadeset i jedan) dan"
+      ],
+      "difficulty": "hard",
+      "category": "master_studij"
+    },
+    {
+      "id": "P22",
+      "question_bs": "Koliko godina traje doktorski studij na IBU?",
+      "question_en": "How many years does the doctoral programme at IBU last?",
+      "question_typo": "Koliko godina traje doktroski studij na IBU?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 10,
+      "relevant_contains": [
+        "Treći ciklus studija traje tri studijske godine (šest semestara)"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Doktorski studij traje tri studijske godine (šest semestara) i vrednuje se sa najmanje 180 ECTS bodova.",
+      "answer_keyphrases": [
+        "tri studijske godine",
+        "180 ECTS"
+      ],
+      "difficulty": "easy",
+      "category": "doktorski_studij"
+    },
+    {
+      "id": "P23",
+      "question_bs": "Koliko predmeta moram imati na prvoj godini doktorata?",
+      "question_en": "How many courses do I need to take in the first year of the PhD?",
+      "question_typo": "Koliko predmeta moram imati na prvoj godini doktorta?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 10,
+      "relevant_contains": [
+        "najmanje osam predmeta u prvoj godini studija vrijednosti najmanje 60 ECTS bodova"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Struktura doktorskog studija u pravilu uključuje najmanje osam predmeta u prvoj godini, vrijednosti najmanje 60 ECTS bodova.",
+      "answer_keyphrases": [
+        "osam predmeta",
+        "60 ECTS"
+      ],
+      "difficulty": "medium",
+      "category": "doktorski_studij"
+    },
+    {
+      "id": "P24",
+      "question_bs": "Kada na doktorskom trebam predložiti mentora i temu disertacije?",
+      "question_en": "When in the doctoral programme should I propose a supervisor and a dissertation topic?",
+      "question_typo": "Kada na doktorskom trebam predložit mentora i temu disretacije?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 11,
+      "relevant_contains": [
+        "U toku trećeg semestra student predlaže mentora i temu doktorske disertacije"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Student predlaže mentora i temu u toku trećeg semestra, pod uslovom da je položio sve ispite predviđene nastavnim planom i programom.",
+      "answer_keyphrases": [
+        "trećeg semestra",
+        "položio sve ispite"
+      ],
+      "difficulty": "medium",
+      "category": "doktorski_studij"
+    },
+    {
+      "id": "P25",
+      "question_bs": "Koliko imam vremena da odbranim prijedlog teme doktorske nakon što mi imenuju komisiju?",
+      "question_en": "How much time do I have to defend my doctoral topic proposal after the committee is appointed?",
+      "question_typo": "Koliko imam vremena da odbranim prijedlog teme doktroske nakon sto mi imenuju komisiju?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 11,
+      "relevant_contains": [
+        "rok od najduže tri mjeseca za odbranu prijedloga teme disertacije"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Odmah po imenovanju komisije student ima rok od najduže tri mjeseca za odbranu prijedloga teme disertacije.",
+      "answer_keyphrases": [
+        "tri mjeseca"
+      ],
+      "difficulty": "medium",
+      "category": "doktorski_studij"
+    },
+    {
+      "id": "P26",
+      "question_bs": "U koliko primjeraka predajem doktorsku disertaciju poslije odbrane?",
+      "question_en": "In how many copies do I submit my doctoral dissertation after the defence?",
+      "question_typo": "U koliko primjeraka predajem doktorsku disertacju poslje odbrane?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 14,
+      "relevant_contains": [
+        "doktorska disertacija se predaje u pet primjeraka"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Nakon uspješne odbrane disertacija se predaje u pet primjeraka u tvrdom uvezu Studentskoj službi u roku od 3 mjeseca, a elektronski primjerak ide na repozitorij.",
+      "answer_keyphrases": [
+        "pet primjeraka"
+      ],
+      "difficulty": "medium",
+      "category": "doktorski_studij"
+    },
+    {
+      "id": "P27",
+      "question_bs": "Doktorant sam na tehničkom fakultetu (inžinjering), koliko radova moram objaviti prije odbrane disertacije?",
+      "question_en": "I am a doctoral student at the engineering faculty; how many papers do I need to publish before defending my dissertation?",
+      "question_typo": "Doktorant sam na tehnickom fakultetu (inžinjering), koliko radova moram objavti prije odbrane disertacije?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravila studiranja za treći ciklus.pdf"
+      ],
+      "source_page": 12,
+      "relevant_contains": [
+        "ili SCOPUS, uz dodatak za Odsjek za arhitekturu"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Na Fakultetu za inžinjering, prirodne i medicinske nauke potrebna su tri naučna rada u indeksiranim časopisima/konferencijama (ESCI ili SCOPUS).",
+      "answer_keyphrases": [
+        "tri naučna rada",
+        "ESCI",
+        "SCOPUS"
+      ],
+      "difficulty": "hard",
+      "category": "doktorski_studij"
+    },
+    {
+      "id": "P28",
+      "question_bs": "Koliku stipendiju dobijem ako budem prvi na prijemnom ispitu?",
+      "question_en": "What scholarship do I get if I come first on the entrance exam?",
+      "question_typo": "Koliku stipendiju dobijem ako budem prvi na prijmnom ispitu?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 2,
+      "relevant_contains": [
+        "prvo mjesto - stipendija u punom iznosu školarine od 100%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Prvo mjesto na prijemnom ispitu za stipendije donosi stipendiju u punom iznosu školarine (100%).",
+      "answer_keyphrases": [
+        "100%"
+      ],
+      "difficulty": "easy",
+      "category": "stipendije"
+    },
+    {
+      "id": "P29",
+      "question_bs": "Kolika je najveća moguća stipendija za master studente?",
+      "question_en": "What is the maximum scholarship available to master's students?",
+      "question_typo": "Kolika je najveca moguća stipendija za master studnete?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "Maksimalan iznos stipendije za studente drugog ciklusa studija može iznositi 60%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Maksimalan iznos stipendije za studente drugog ciklusa može iznositi 60%.",
+      "answer_keyphrases": [
+        "60%"
+      ],
+      "difficulty": "easy",
+      "category": "stipendije"
+    },
+    {
+      "id": "P30",
+      "question_bs": "Imao sam sve petice u srednjoj, koliko mi to donosi stipendije?",
+      "question_en": "I had straight A's (all 5s) in high school; how much scholarship does that bring me?",
+      "question_typo": "Imao sam sve petice u srendjoj, koliko mi to donosi stipendije?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 3,
+      "relevant_contains": [
+        "10% stipendije za ukupnu prosječnu ocjenu od 4,9 do 5,0"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za ukupnu prosječnu ocjenu u srednjoj školi od 4,9 do 5,0 dodjeljuje se 10% stipendije.",
+      "answer_keyphrases": [
+        "10%",
+        "4,9 do 5,0"
+      ],
+      "difficulty": "medium",
+      "category": "stipendije"
+    },
+    {
+      "id": "P31",
+      "question_bs": "Imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuje?",
+      "question_en": "I have a 100% scholarship but did not meet the required GPA and points; by how much is it reduced?",
+      "question_typo": "Imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuej?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 9,
+      "relevant_contains": [
+        "ista se umanjuje za 20% u narednoj akademskoj godini"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Nosiocu stipendije od 90% do 100% koji ne ispuni obaveze stipendija se umanjuje za 20% u narednoj akademskoj godini.",
+      "answer_keyphrases": [
+        "20%"
+      ],
+      "difficulty": "medium",
+      "category": "stipendije"
+    },
+    {
+      "id": "P32",
+      "question_bs": "Prelazim na IBU sa drugog fakulteta na bachelor, kolika je najveća stipendija koju mogu dobiti?",
+      "question_en": "I am transferring to IBU from another university at bachelor level; what is the largest scholarship I can get?",
+      "question_typo": "Prelazim na IBU sa drugog fakulteta na bachelor, kolika je najveća stipendija koju mogu dobiit?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 11,
+      "relevant_contains": [
+        "maksimalnu ulaznu stipendiju/popust na školarinu u iznosu od 50%"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Transfer studenti na prvom ciklusu mogu ostvariti maksimalnu ulaznu stipendiju/popust na školarinu od 50%.",
+      "answer_keyphrases": [
+        "50%"
+      ],
+      "difficulty": "medium",
+      "category": "stipendije"
+    },
+    {
+      "id": "P33",
+      "question_bs": "Na prijemnom sam osvojio 90% stipendije, ali predugovor potpišem tek sredinom maja, gubim li nešto?",
+      "question_en": "I won a 90% scholarship on the entrance exam but will only sign the pre-contract in mid-May; do I lose anything?",
+      "question_typo": "Na prijemnom sam osvojio 90% stipendije, ali predugovor potpisem tek sredinom maja, gubim li nesto?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 4,
+      "relevant_contains": [
+        "potpisan u periodu od 1. do 31. maja",
+        "osvojena stipendija se umanjuje za iznos od 5%",
+        "dužni su potpisati predugovor o studiranju najkasnije do 30. aprila"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Da. Kandidati sa 80–100% stipendije moraju potpisati predugovor do 30. aprila; ako ga potpišu od 1. do 31. maja, stipendija se umanjuje za 5%.",
+      "answer_keyphrases": [
+        "30. aprila",
+        "5%"
+      ],
+      "difficulty": "hard",
+      "category": "stipendije"
+    },
+    {
+      "id": "P34",
+      "question_bs": "Koliko najviše bodova za vannastavne aktivnosti mogu skupiti ukupno u godini za stipendiju?",
+      "question_en": "What is the maximum total number of extracurricular activity points I can collect in a year for the scholarship?",
+      "question_typo": "Koliko najvise bodova za vannastavne aktivnsoti mogu skupiti ukupno u godini za stipendiju?",
+      "answerable": true,
+      "relevant_files": [
+        "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+      ],
+      "source_page": 11,
+      "relevant_contains": [
+        "ukupan zbir bodova ostvarenih po svim kategorijama ne može preći 75 bodova"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Ukupan zbir bodova po svim kategorijama vannastavnih aktivnosti ne može preći 75 bodova; bodovi iznad toga se ne uzimaju u obzir.",
+      "answer_keyphrases": [
+        "75 bodova"
+      ],
+      "difficulty": "hard",
+      "category": "stipendije"
+    },
+    {
+      "id": "P35",
+      "question_bs": "Koliko se plaća za diplomu kad završim bachelor?",
+      "question_en": "How much do I pay for the diploma when I finish my bachelor's?",
+      "question_typo": "Koliko se placa za diplomu kad zavrsim bachelor?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "platiti naknadu od 100 KM za prvi ciklus studija"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Za diplomu se predaje obrazac za diplomiranje i plaća naknada od 100 KM za prvi ciklus (150 KM za drugi i treći ciklus).",
+      "answer_keyphrases": [
+        "100 KM"
+      ],
+      "difficulty": "easy",
+      "category": "studentske_usluge"
+    },
+    {
+      "id": "P36",
+      "question_bs": "Gdje se tačno nalazi studentska služba?",
+      "question_en": "Where exactly is the Student Affairs Office located?",
+      "question_typo": "Gdje se tacno nalazi studentska sluzba?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "Zgrada B, prizemlje, ured 008"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Studentska služba nalazi se u zgradi B, prizemlje, ured 008 (radno vrijeme 8:00–16:00).",
+      "answer_keyphrases": [
+        "Zgrada B",
+        "ured 008"
+      ],
+      "difficulty": "easy",
+      "category": "studentske_usluge"
+    },
+    {
+      "id": "P37",
+      "question_bs": "Koliko je studenata sa IBU-a do sada išlo na Erasmus razmjenu?",
+      "question_en": "How many IBU students have gone on an Erasmus exchange so far?",
+      "question_typo": "Koliko je studenata sa IBU-a do sada islo na Erasums razmjenu?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 8,
+      "relevant_contains": [
+        "više od 300 studenata IBU-a učestvovalo u razmjenama"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Do sada je više od 300 studenata IBU-a učestvovalo u Erasmus+ razmjenama.",
+      "answer_keyphrases": [
+        "300 studenata"
+      ],
+      "difficulty": "medium",
+      "category": "studentske_usluge"
+    },
+    {
+      "id": "P38",
+      "question_bs": "Koliko košta studentska kartica i indeks kad se upišem?",
+      "question_en": "How much do the student ID card and the index (student record book) cost when I enrol?",
+      "question_typo": "Koliko kosta studentska kartica i indeks kad se upisem?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "studentsku identifikacijsku karticu i indeks",
+        "Naknada za ove materijale iznosi 100 KM"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Naknada za studentsku identifikacijsku karticu i indeks iznosi 100 KM i plaća se pri potpisivanju ugovora ili prije početka akademske godine.",
+      "answer_keyphrases": [
+        "100 KM"
+      ],
+      "difficulty": "medium",
+      "category": "studentske_usluge"
+    },
+    {
+      "id": "P39",
+      "question_bs": "Hoću da zamrznem master na neko vrijeme, koliko to košta i do kada mogu predati zahtjev?",
+      "question_en": "I want to put my master's studies on hold for a while; how much does it cost and by when can I submit the request?",
+      "question_typo": "Hoću da zamrznem master na neko vrijeme, koliko to kosta i do kada mogu predat zahtjev?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 7,
+      "relevant_contains": [
+        "200 KM za drugi ciklus studija",
+        "zaleđivanje studija tokom prve tri sedmice"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Zaleđivanje (mirovanje statusa) traži se tokom prve tri sedmice; naknada za drugi ciklus iznosi 200 KM.",
+      "answer_keyphrases": [
+        "200 KM",
+        "prve tri sedmice"
+      ],
+      "difficulty": "hard",
+      "category": "studentske_usluge"
+    },
+    {
+      "id": "P40",
+      "question_bs": "Koliko otprilike knjiga ima univerzitetska biblioteka?",
+      "question_en": "Roughly how many books does the university library have?",
+      "question_typo": "Koliko otprilike knjiga ima univerzitetska bilbioteka?",
+      "answerable": true,
+      "relevant_files": [
+        "IBU_Studentski_vodic_61ce6fbfba.pdf"
+      ],
+      "source_page": 10,
+      "relevant_contains": [
+        "Biblioteka raspolaže zbirkom od više od 2.000 naslova"
+      ],
+      "relevant_doc_ids": [],
+      "expected_answer": "Biblioteka raspolaže zbirkom od više od 2.000 naslova (knjige, naučni časopisi i referentna literatura).",
+      "answer_keyphrases": [
+        "2.000 naslova"
+      ],
+      "difficulty": "hard",
+      "category": "studentske_usluge"
+    },
+    {
+      "id": "U01",
+      "question_bs": "Ima li besplatan parking za studente na kampusu?",
+      "question_en": "Is there free parking for students on campus?",
+      "question_typo": "Ima li besplatan parkign za studente na kamupsu?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U02",
+      "question_bs": "Koja je šifra za studentski Wi-Fi na fakultetu?",
+      "question_en": "What is the password for the student Wi-Fi at the university?",
+      "question_typo": "Koja je sifra za studentski Wi-Fi na faklutetu?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U03",
+      "question_bs": "Koliko košta ručak u menzi i gdje mogu vidjeti meni?",
+      "question_en": "How much does lunch cost in the cafeteria and where can I see the menu?",
+      "question_typo": "Koliko kosta ručak u menzi i gdje mogu vidjet meni?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U04",
+      "question_bs": "Ima li IBU teretanu i kakvo joj je radno vrijeme?",
+      "question_en": "Does IBU have a gym and what are its opening hours?",
+      "question_typo": "Ima li IBU tertanu i kakvo joj je radno vrijme?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U05",
+      "question_bs": "Koliko košta printanje i kopiranje na fakultetu?",
+      "question_en": "How much do printing and photocopying cost at the university?",
+      "question_typo": "Koliko kosta printanje i kopiranje na faklutetu?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U06",
+      "question_bs": "Postoji li ambulanta ili doktor na kampusu ako mi pozli?",
+      "question_en": "Is there a clinic or a doctor on campus if I feel unwell?",
+      "question_typo": "Postoij li ambulanta ili doktor na kampsu ako mi pozli?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U07",
+      "question_bs": "Gdje mogu pitati za izgubljene stvari, ostavio sam slušalice u učionici?",
+      "question_en": "Where can I ask about lost property? I left my headphones in a classroom.",
+      "question_typo": "Gdje mogu pitati za izgubljene stvari, ostavio sam slusalice u ucionici?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U08",
+      "question_bs": "Je li dozvoljeno pušenje negdje u krugu kampusa?",
+      "question_en": "Is smoking allowed anywhere on campus grounds?",
+      "question_typo": "Je li dozvoljeno pusenje negdje u krugu kamupsa?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U09",
+      "question_bs": "Ima li neki autobus koji vozi studente do kampusa i koji je vozni red?",
+      "question_en": "Is there a bus that takes students to campus, and what is the timetable?",
+      "question_typo": "Ima li neki autbous koji vozi studnete do kampusa i koji je vozni red?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    },
+    {
+      "id": "U10",
+      "question_bs": "Mogu li iznajmiti ormarić na fakultetu da ostavim stvari?",
+      "question_en": "Can I rent a locker at the university to leave my things in?",
+      "question_typo": "Mogu li iznajmiti ormaric na fakultetu da ostavim stvri?",
+      "answerable": false,
+      "relevant_files": [],
+      "source_page": null,
+      "relevant_contains": [],
+      "relevant_doc_ids": [],
+      "expected_answer": "Informacija nije dostupna u bazi znanja.",
+      "answer_keyphrases": [],
+      "difficulty": "unanswerable",
+      "category": "out_of_scope"
+    }
+  ]
+}

@@ -1,0 +1,370 @@
+Učitano 50 pitanja (40 s odgovorom u bazi).
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+  [D 3/200] gemini bs r1 P03: 7.12s
+[QueryProcessor] Korekcije: [('časova', 'časovima'), ('smijem', 'mjestima'), ('propustiti', 'dopustiti')]
+  [D 4/200] gemini bs r1 P04: 2.45s
+[QueryProcessor] Korekcije: [('položim', 'položi')]
+  [D 5/200] gemini bs r1 P05: 2.56s
+  [D 6/200] gemini bs r1 P06: 3.17s
+  [D 7/200] gemini bs r1 P07: 2.41s
+[QueryProcessor] Korekcije: [('Nisam', 'jasnim'), ('tražim', 'raznim'), ('ponovim', 'ponovi')]
+  [D 8/200] gemini bs r1 P08: 2.89s
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+  [D 9/200] gemini bs r1 P09: 2.29s
+[QueryProcessor] Korekcije: [('sljedeću', 'sljedeća')]
+  [D 10/200] gemini bs r1 P10: 2.22s
+[QueryProcessor] Korekcije: [('Odličan', 'domaćin'), ('trogodišnjem', 'trogodišnji'), ('odobre', 'odobr')]
+  [D 11/200] gemini bs r1 P11: 2.37s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('tražiti', 'zatražiti')]
+  [D 12/200] gemini bs r1 P12: 2.10s
+[QueryProcessor] Korekcije: [('Predao', 'perioda'), ('diplomskog', 'dodiplomskog'), ('čekati', 'kartice'), ('komentarima', 'komentarom')]
+  [D 13/200] gemini bs r1 P13: 2.61s
+  [D 14/200] gemini bs r1 P14: 2.28s
+[QueryProcessor] Korekcije: [('masteru', 'master')]
+  [D 15/200] gemini bs r1 P15: 11.40s
+  [D 16/200] gemini bs r1 P16: 1.84s
+[QueryProcessor] Korekcije: [('jako', 'koja'), ('uopšte', 'pošte'), ('drže', 'održe')]
+  [D 17/200] gemini bs r1 P17: 2.54s
+[QueryProcessor] Korekcije: [('desi', 'dise'), ('odbiju', 'odbije')]
+  [D 18/200] gemini bs r1 P18: 1.74s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('čekati', 'kartice')]
+  [D 19/200] gemini bs r1 P19: 2.38s
+[QueryProcessor] Korekcije: [('masteru', 'master'), ('moram', 'mora')]
+  [D 20/200] gemini bs r1 P20: 2.41s
+[QueryProcessor] Korekcije: [('napiše', 'pisanje')]
+  [D 21/200] gemini bs r1 P21: 2.36s
+  [D 22/200] gemini bs r1 P22: 2.70s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('doktorata', 'doktora')]
+  [D 23/200] gemini bs r1 P23: 2.32s
+[QueryProcessor] Korekcije: [('trebam', 'treba')]
+  [D 24/200] gemini bs r1 P24: 3.13s
+[QueryProcessor] Korekcije: [('odbranim', 'odbrani'), ('imenuju', 'imenuje')]
+  [D 25/200] gemini bs r1 P25: 2.34s
+[QueryProcessor] Korekcije: [('predajem', 'predaje')]
+  [D 26/200] gemini bs r1 P26: 2.38s
+[QueryProcessor] Korekcije: [('Doktorant', 'doktora'), ('tehničkom', 'tehničke'), ('moram', 'mora')]
+  [D 27/200] gemini bs r1 P27: 2.65s
+[QueryProcessor] Korekcije: [('Koliku', 'koliko'), ('dobijem', 'dobije'), ('budem', 'bude')]
+  [D 28/200] gemini bs r1 P28: 2.02s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('najveća', 'povećanja'), ('moguća', 'moguće')]
+  [D 29/200] gemini bs r1 P29: 1.77s
+[QueryProcessor] Korekcije: [('Imao', 'obima')]
+  [D 30/200] gemini bs r1 P30: 2.80s
+[QueryProcessor] Korekcije: [('nisam', 'jasnim'), ('smanjuje', 'umanjuje')]
+  [D 31/200] gemini bs r1 P31: 3.11s
+[QueryProcessor] Korekcije: [('Prelazim', 'prelazi'), ('kolika', 'koliko'), ('najveća', 'povećanja')]
+  [D 32/200] gemini bs r1 P32: 2.37s
+[QueryProcessor] Korekcije: [('potpišem', 'potpis'), ('gubim', 'gubi'), ('nešto', 'nedost')]
+  [D 33/200] gemini bs r1 P33: 3.11s
+[QueryProcessor] Korekcije: [('skupiti', 'ispitu')]
+  [D 34/200] gemini bs r1 P34: 2.31s
+[QueryProcessor] Korekcije: [('završim', 'završnim')]
+  [D 35/200] gemini bs r1 P35: 2.02s
+[QueryProcessor] Korekcije: [('nalazi', 'nadilazi')]
+  [D 36/200] gemini bs r1 P36: 1.91s
+[QueryProcessor] Korekcije: [('išlo', 'došli')]
+  [D 37/200] gemini bs r1 P37: 2.15s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('kartica', 'kartice'), ('upišem', 'upiše')]
+  [D 38/200] gemini bs r1 P38: 1.98s
+[QueryProcessor] Korekcije: [('neko', 'nekog'), ('košta', 'stekao')]
+  [D 39/200] gemini bs r1 P39: 2.54s
+[QueryProcessor] Korekcije: [('otprilike', 'prilike')]
+  [D 40/200] gemini bs r1 P40: 2.18s
+  [D 41/200] gemini bs r1 U01: 2.00s
+  [D 42/200] gemini bs r1 U02: 3.12s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('menzi', 'niže'), ('meni', 'imena')]
+  [D 43/200] gemini bs r1 U03: 2.09s
+[QueryProcessor] Korekcije: [('teretanu', 'trenutne'), ('kakvo', 'kako')]
+  [D 44/200] gemini bs r1 U04: 1.94s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('printanje', 'priznanje'), ('kopiranje', 'kompanije')]
+  [D 45/200] gemini bs r1 U05: 2.06s
+[QueryProcessor] Korekcije: [('pozli', 'položi')]
+  [D 46/200] gemini bs r1 U06: 1.79s
+[QueryProcessor] Korekcije: [('pitati', 'platiti'), ('stvari', 'ostvari'), ('ostavio', 'dostavilo')]
+  [D 47/200] gemini bs r1 U07: 2.62s
+[QueryProcessor] Korekcije: [('pušenje', 'uspješne'), ('negdje', 'jedne'), ('kampusa', 'kampus')]
+  [D 48/200] gemini bs r1 U08: 2.27s
+[QueryProcessor] Korekcije: [('vozi', 'poziv'), ('kampusa', 'kampus'), ('vozni', 'nivo')]
+  [D 49/200] gemini bs r1 U09: 2.13s
+[QueryProcessor] Korekcije: [('iznajmiti', 'zamijeniti'), ('ormarić', 'formira'), ('ostavim', 'dostavi'), ('stvari', 'ostvari')]
+  [D 50/200] gemini bs r1 U10: 1.82s
+[QueryProcessor] Korekcije: [('kolika', 'koliko'), ('časova', 'časovima')]
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+  [D 51/200] gemini bs r2 P01: 3.04s
+[QueryProcessor] Korekcije: [('zakasnim', 'zakonima'), ('smijem', 'mjestima')]
+  [D 52/200] gemini bs r2 P02: 2.54s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+  [D 53/200] gemini bs r2 P03: 2.00s
+[QueryProcessor] Korekcije: [('časova', 'časovima'), ('smijem', 'mjestima'), ('propustiti', 'dopustiti')]
+  [D 54/200] gemini bs r2 P04: 2.04s
+[QueryProcessor] Korekcije: [('položim', 'položi')]
+  [D 55/200] gemini bs r2 P05: 2.58s
+  [D 56/200] gemini bs r2 P06: 2.31s
+  [D 57/200] gemini bs r2 P07: 2.08s
+[QueryProcessor] Korekcije: [('Nisam', 'jasnim'), ('tražim', 'raznim'), ('ponovim', 'ponovi')]
+  [D 58/200] gemini bs r2 P08: 2.03s
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+  [D 59/200] gemini bs r2 P09: 2.12s
+[QueryProcessor] Korekcije: [('sljedeću', 'sljedeća')]
+  [D 60/200] gemini bs r2 P10: 2.95s
+[QueryProcessor] Korekcije: [('Odličan', 'domaćin'), ('trogodišnjem', 'trogodišnji'), ('odobre', 'odobr')]
+  [D 61/200] gemini bs r2 P11: 2.28s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('tražiti', 'zatražiti')]
+  [D 62/200] gemini bs r2 P12: 2.25s
+[QueryProcessor] Korekcije: [('Predao', 'perioda'), ('diplomskog', 'dodiplomskog'), ('čekati', 'kartice'), ('komentarima', 'komentarom')]
+  [D 63/200] gemini bs r2 P13: 2.49s
+  [D 64/200] gemini bs r2 P14: 2.07s
+[QueryProcessor] Korekcije: [('masteru', 'master')]
+  [D 65/200] gemini bs r2 P15: 3.38s
+  [D 66/200] gemini bs r2 P16: 2.15s
+[QueryProcessor] Korekcije: [('jako', 'koja'), ('uopšte', 'pošte'), ('drže', 'održe')]
+  [D 67/200] gemini bs r2 P17: 2.78s
+[QueryProcessor] Korekcije: [('desi', 'dise'), ('odbiju', 'odbije')]
+  [D 68/200] gemini bs r2 P18: 1.78s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('čekati', 'kartice')]
+  [D 69/200] gemini bs r2 P19: 3.63s
+[QueryProcessor] Korekcije: [('masteru', 'master'), ('moram', 'mora')]
+  [D 70/200] gemini bs r2 P20: 2.80s
+[QueryProcessor] Korekcije: [('napiše', 'pisanje')]
+  [D 71/200] gemini bs r2 P21: 2.87s
+  [D 72/200] gemini bs r2 P22: 2.22s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('doktorata', 'doktora')]
+  [D 73/200] gemini bs r2 P23: 2.35s
+[QueryProcessor] Korekcije: [('trebam', 'treba')]
+  [D 74/200] gemini bs r2 P24: 2.27s
+[QueryProcessor] Korekcije: [('odbranim', 'odbrani'), ('imenuju', 'imenuje')]
+  [D 75/200] gemini bs r2 P25: 1.67s
+[QueryProcessor] Korekcije: [('predajem', 'predaje')]
+  [D 76/200] gemini bs r2 P26: 1.98s
+[QueryProcessor] Korekcije: [('Doktorant', 'doktora'), ('tehničkom', 'tehničke'), ('moram', 'mora')]
+  [D 77/200] gemini bs r2 P27: 2.28s
+[QueryProcessor] Korekcije: [('Koliku', 'koliko'), ('dobijem', 'dobije'), ('budem', 'bude')]
+  [D 78/200] gemini bs r2 P28: 2.92s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('najveća', 'povećanja'), ('moguća', 'moguće')]
+  [D 79/200] gemini bs r2 P29: 1.65s
+[QueryProcessor] Korekcije: [('Imao', 'obima')]
+  [D 80/200] gemini bs r2 P30: 1.68s
+[QueryProcessor] Korekcije: [('nisam', 'jasnim'), ('smanjuje', 'umanjuje')]
+  [D 81/200] gemini bs r2 P31: 1.84s
+[QueryProcessor] Korekcije: [('Prelazim', 'prelazi'), ('kolika', 'koliko'), ('najveća', 'povećanja')]
+  [D 82/200] gemini bs r2 P32: 2.12s
+[QueryProcessor] Korekcije: [('potpišem', 'potpis'), ('gubim', 'gubi'), ('nešto', 'nedost')]
+  [D 83/200] gemini bs r2 P33: 3.56s
+[QueryProcessor] Korekcije: [('skupiti', 'ispitu')]
+  [D 84/200] gemini bs r2 P34: 2.49s
+[QueryProcessor] Korekcije: [('završim', 'završnim')]
+  [D 85/200] gemini bs r2 P35: 2.00s
+[QueryProcessor] Korekcije: [('nalazi', 'nadilazi')]
+  [D 86/200] gemini bs r2 P36: 2.17s
+[QueryProcessor] Korekcije: [('išlo', 'došli')]
+  [D 87/200] gemini bs r2 P37: 2.35s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('kartica', 'kartice'), ('upišem', 'upiše')]
+  [D 88/200] gemini bs r2 P38: 1.93s
+[QueryProcessor] Korekcije: [('neko', 'nekog'), ('košta', 'stekao')]
+  [D 89/200] gemini bs r2 P39: 2.41s
+[QueryProcessor] Korekcije: [('otprilike', 'prilike')]
+  [D 90/200] gemini bs r2 P40: 2.35s
+  [D 91/200] gemini bs r2 U01: 3.45s
+  [D 92/200] gemini bs r2 U02: 2.19s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('menzi', 'niže'), ('meni', 'imena')]
+  [D 93/200] gemini bs r2 U03: 2.50s
+[QueryProcessor] Korekcije: [('teretanu', 'trenutne'), ('kakvo', 'kako')]
+  [D 94/200] gemini bs r2 U04: 2.21s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('printanje', 'priznanje'), ('kopiranje', 'kompanije')]
+  [D 95/200] gemini bs r2 U05: 3.51s
+[QueryProcessor] Korekcije: [('pozli', 'položi')]
+  [D 96/200] gemini bs r2 U06: 1.82s
+[QueryProcessor] Korekcije: [('pitati', 'platiti'), ('stvari', 'ostvari'), ('ostavio', 'dostavilo')]
+  [D 97/200] gemini bs r2 U07: 1.94s
+[QueryProcessor] Korekcije: [('pušenje', 'uspješne'), ('negdje', 'jedne'), ('kampusa', 'kampus')]
+  [D 98/200] gemini bs r2 U08: 1.69s
+[QueryProcessor] Korekcije: [('vozi', 'poziv'), ('kampusa', 'kampus'), ('vozni', 'nivo')]
+  [D 99/200] gemini bs r2 U09: 3.20s
+[QueryProcessor] Korekcije: [('iznajmiti', 'zamijeniti'), ('ormarić', 'formira'), ('ostavim', 'dostavi'), ('stvari', 'ostvari')]
+  [D 100/200] gemini bs r2 U10: 3.64s
+[QueryProcessor] Korekcije: [('kolika', 'koliko'), ('časova', 'časovima')]
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+  [D 101/200] gemini bs r3 P01: 2.00s
+[QueryProcessor] Korekcije: [('zakasnim', 'zakonima'), ('smijem', 'mjestima')]
+  [D 102/200] gemini bs r3 P02: 3.30s
+[QueryProcessor] Korekcije: [('moram', 'mora')]
+  [D 103/200] gemini bs r3 P03: 2.28s
+[QueryProcessor] Korekcije: [('časova', 'časovima'), ('smijem', 'mjestima'), ('propustiti', 'dopustiti')]
+  [D 104/200] gemini bs r3 P04: 2.37s
+[QueryProcessor] Korekcije: [('položim', 'položi')]
+  [D 105/200] gemini bs r3 P05: 2.15s
+  [D 106/200] gemini bs r3 P06: 2.13s
+  [D 107/200] gemini bs r3 P07: 2.19s
+[QueryProcessor] Korekcije: [('Nisam', 'jasnim'), ('tražim', 'raznim'), ('ponovim', 'ponovi')]
+  [D 108/200] gemini bs r3 P08: 4.22s
+[QueryProcessor] Korekcije: [('popravim', 'popravnim')]
+  [D 109/200] gemini bs r3 P09: 1.81s
+[QueryProcessor] Korekcije: [('sljedeću', 'sljedeća')]
+  [D 110/200] gemini bs r3 P10: 3.06s
+[QueryProcessor] Korekcije: [('Odličan', 'domaćin'), ('trogodišnjem', 'trogodišnji'), ('odobre', 'odobr')]
+  [D 111/200] gemini bs r3 P11: 2.29s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('tražiti', 'zatražiti')]
+  [D 112/200] gemini bs r3 P12: 2.54s
+[QueryProcessor] Korekcije: [('Predao', 'perioda'), ('diplomskog', 'dodiplomskog'), ('čekati', 'kartice'), ('komentarima', 'komentarom')]
+  [D 113/200] gemini bs r3 P13: 2.54s
+  [D 114/200] gemini bs r3 P14: 3.26s
+[QueryProcessor] Korekcije: [('masteru', 'master')]
+  [D 115/200] gemini bs r3 P15: 3.50s
+  [D 116/200] gemini bs r3 P16: 1.85s
+[QueryProcessor] Korekcije: [('jako', 'koja'), ('uopšte', 'pošte'), ('drže', 'održe')]
+  [D 117/200] gemini bs r3 P17: 4.75s
+[QueryProcessor] Korekcije: [('desi', 'dise'), ('odbiju', 'odbije')]
+  [D 118/200] gemini bs r3 P18: 3.57s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('čekati', 'kartice')]
+  [D 119/200] gemini bs r3 P19: 3.21s
+[QueryProcessor] Korekcije: [('masteru', 'master'), ('moram', 'mora')]
+  [D 120/200] gemini bs r3 P20: 2.19s
+[QueryProcessor] Korekcije: [('napiše', 'pisanje')]
+  [D 121/200] gemini bs r3 P21: 1.82s
+  [D 122/200] gemini bs r3 P22: 1.95s
+[QueryProcessor] Korekcije: [('moram', 'mora'), ('doktorata', 'doktora')]
+  [D 123/200] gemini bs r3 P23: 2.20s
+[QueryProcessor] Korekcije: [('trebam', 'treba')]
+  [D 124/200] gemini bs r3 P24: 1.99s
+[QueryProcessor] Korekcije: [('odbranim', 'odbrani'), ('imenuju', 'imenuje')]
+  [D 125/200] gemini bs r3 P25: 2.12s
+[QueryProcessor] Korekcije: [('predajem', 'predaje')]
+  [D 126/200] gemini bs r3 P26: 2.12s
+[QueryProcessor] Korekcije: [('Doktorant', 'doktora'), ('tehničkom', 'tehničke'), ('moram', 'mora')]
+  [D 127/200] gemini bs r3 P27: 2.62s
+[QueryProcessor] Korekcije: [('Koliku', 'koliko'), ('dobijem', 'dobije'), ('budem', 'bude')]
+  [D 128/200] gemini bs r3 P28: 2.45s
+[QueryProcessor] Korekcije: [('Kolika', 'koliko'), ('najveća', 'povećanja'), ('moguća', 'moguće')]
+  [D 129/200] gemini bs r3 P29: 2.41s
+[QueryProcessor] Korekcije: [('Imao', 'obima')]
+  [D 130/200] gemini bs r3 P30: 2.36s
+[QueryProcessor] Korekcije: [('nisam', 'jasnim'), ('smanjuje', 'umanjuje')]
+  [D 131/200] gemini bs r3 P31: 2.30s
+[QueryProcessor] Korekcije: [('Prelazim', 'prelazi'), ('kolika', 'koliko'), ('najveća', 'povećanja')]
+  [D 132/200] gemini bs r3 P32: 2.04s
+[QueryProcessor] Korekcije: [('potpišem', 'potpis'), ('gubim', 'gubi'), ('nešto', 'nedost')]
+  [D 133/200] gemini bs r3 P33: 3.18s
+[QueryProcessor] Korekcije: [('skupiti', 'ispitu')]
+  [D 134/200] gemini bs r3 P34: 1.71s
+[QueryProcessor] Korekcije: [('završim', 'završnim')]
+  [D 135/200] gemini bs r3 P35: 2.48s
+[QueryProcessor] Korekcije: [('nalazi', 'nadilazi')]
+  [D 136/200] gemini bs r3 P36: 1.88s
+[QueryProcessor] Korekcije: [('išlo', 'došli')]
+  [D 137/200] gemini bs r3 P37: 1.83s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('kartica', 'kartice'), ('upišem', 'upiše')]
+  [D 138/200] gemini bs r3 P38: 2.12s
+[QueryProcessor] Korekcije: [('neko', 'nekog'), ('košta', 'stekao')]
+  [D 139/200] gemini bs r3 P39: 2.28s
+[QueryProcessor] Korekcije: [('otprilike', 'prilike')]
+  [D 140/200] gemini bs r3 P40: 1.76s
+  [D 141/200] gemini bs r3 U01: 2.29s
+  [D 142/200] gemini bs r3 U02: 1.74s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('menzi', 'niže'), ('meni', 'imena')]
+  [D 143/200] gemini bs r3 U03: 2.83s
+[QueryProcessor] Korekcije: [('teretanu', 'trenutne'), ('kakvo', 'kako')]
+  [D 144/200] gemini bs r3 U04: 1.90s
+[QueryProcessor] Korekcije: [('košta', 'stekao'), ('printanje', 'priznanje'), ('kopiranje', 'kompanije')]
+  [D 145/200] gemini bs r3 U05: 1.79s
+[QueryProcessor] Korekcije: [('pozli', 'položi')]
+  [D 146/200] gemini bs r3 U06: 2.41s
+[QueryProcessor] Korekcije: [('pitati', 'platiti'), ('stvari', 'ostvari'), ('ostavio', 'dostavilo')]
+  [D 147/200] gemini bs r3 U07: 2.06s
+[QueryProcessor] Korekcije: [('pušenje', 'uspješne'), ('negdje', 'jedne'), ('kampusa', 'kampus')]
+  [D 148/200] gemini bs r3 U08: 1.92s
+[QueryProcessor] Korekcije: [('vozi', 'poziv'), ('kampusa', 'kampus'), ('vozni', 'nivo')]
+  [D 149/200] gemini bs r3 U09: 1.77s
+[QueryProcessor] Korekcije: [('iznajmiti', 'zamijeniti'), ('ormarić', 'formira'), ('ostavim', 'dostavi'), ('stvari', 'ostvari')]
+  [D 150/200] gemini bs r3 U10: 2.31s
+Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+  [D 153/200] gemini en r1 P03: 2.06s
+[QueryProcessor] Korekcije: [('single', 'engleski'), ('course', 'procesu'), ('final', 'finalne')]
+  [D 154/200] gemini en r1 P04: 1.81s
+[QueryProcessor] Korekcije: [('points', 'nosti'), ('need', 'jedne'), ('course', 'procesu')]
+  [D 155/200] gemini en r1 P05: 1.86s
+[QueryProcessor] Korekcije: [('professor', 'profesor'), ('publish', 'publishing'), ('took', 'tokom')]
+  [D 156/200] gemini en r1 P06: 2.14s
+[QueryProcessor] Korekcije: [('exams', 'same')]
+  [D 157/200] gemini en r1 P07: 2.50s
+[QueryProcessor] Korekcije: [('grade', 'nagrade'), ('retake', 'sekretar')]
+  [D 158/200] gemini en r1 P08: 1.75s
+[QueryProcessor] Korekcije: [('take', 'takve'), ('improve', 'povredi'), ('grade', 'nagrade'), ('grade', 'nagrade'), ('counts', 'stručno')]
+  [D 159/200] gemini en r1 P09: 2.38s
+[QueryProcessor] Korekcije: [('courses', 'sources'), ('year', 'avery')]
+  [D 160/200] gemini en r1 P10: 2.21s
+[QueryProcessor] Korekcije: [('year', 'avery'), ('least', 'ostale'), ('semesters', 'semestar'), ('approved', 'radove'), ('faster', 'master')]
+  [D 161/200] gemini en r1 P11: 2.92s
+[QueryProcessor] Korekcije: [('course', 'procesu'), ('into', 'nosti'), ('year', 'avery'), ('points', 'nosti'), ('earned', 'naredne'), ('recognised', 'proceedings')]
+  [D 162/200] gemini en r1 P12: 2.23s
+[QueryProcessor] Korekcije: [('thesis', 'šesti'), ('longest', 'ljetnog'), ('take', 'takve'), ('return', 'current'), ('comments', 'stečenom')]
+  [D 163/200] gemini en r1 P13: 1.95s
+[QueryProcessor] Korekcije: [('year', 'avery'), ('start', 'arts')]
+  [D 164/200] gemini en r1 P14: 1.98s
+  [D 165/200] gemini en r1 P15: 3.77s
+[QueryProcessor] Korekcije: [('thesis', 'šesti'), ('last', 'lista')]
+  [D 166/200] gemini en r1 P16: 2.05s
+[QueryProcessor] Korekcije: [('very', 'avery')]
+  [D 167/200] gemini en r1 P17: 2.00s
+[QueryProcessor] Korekcije: [('thesis', 'šesti')]
+  [D 168/200] gemini en r1 P18: 2.00s
+[QueryProcessor] Korekcije: [('report', 'prostore'), ('thesis', 'šesti')]
+  [D 169/200] gemini en r1 P19: 4.79s
+[QueryProcessor] Korekcije: [('year', 'avery'), ('latest', 'testa'), ('submitting', 'postignutim'), ('topic', 'opći')]
+  [D 170/200] gemini en r1 P20: 3.61s
+[QueryProcessor] Korekcije: [('report', 'prostore'), ('thesis', 'šesti'), ('receiving', 'hercegovini')]
+  [D 171/200] gemini en r1 P21: 1.75s
+[QueryProcessor] Korekcije: [('doctoral', 'doctora'), ('last', 'lista')]
+  [D 172/200] gemini en r1 P22: 2.07s
+[QueryProcessor] Korekcije: [('courses', 'sources'), ('need', 'jedne'), ('take', 'takve'), ('year', 'avery')]
+  [D 173/200] gemini en r1 P23: 2.23s
+[QueryProcessor] Korekcije: [('doctoral', 'doctora'), ('topic', 'opći')]
+  [D 174/200] gemini en r1 P24: 1.79s
+[QueryProcessor] Korekcije: [('doctoral', 'doctora'), ('topic', 'opći'), ('proposal', 'prošla'), ('appointed', 'potpisane')]
+  [D 175/200] gemini en r1 P25: 2.29s
+[QueryProcessor] Korekcije: [('copies', 'procesi'), ('doctoral', 'doctora')]
+  [D 176/200] gemini en r1 P26: 2.32s
+[QueryProcessor] Korekcije: [('doctoral', 'doctora'), ('papers', 'prepisa'), ('need', 'jedne'), ('publish', 'publishing')]
+  [D 177/200] gemini en r1 P27: 2.33s
+[QueryProcessor] Korekcije: [('scholarship', 'scholarships'), ('come', 'ćemo'), ('entrance', 'recenzenta')]
+  [D 178/200] gemini en r1 P28: 2.08s
+[QueryProcessor] Korekcije: [('scholarship', 'scholarships')]
+  [D 179/200] gemini en r1 P29: 4.53s
+[QueryProcessor] Korekcije: [('scholarship', 'scholarships')]
+  [D 180/200] gemini en r1 P30: 3.92s
+[QueryProcessor] Korekcije: [('scholarship', 'scholarships'), ('meet', 'teme'), ('points', 'nosti')]
+  [D 181/200] gemini en r1 P31: 2.68s
+[QueryProcessor] Korekcije: [('transferring', 'transferi'), ('from', 'formi'), ('another', 'entora'), ('scholarship', 'scholarships')]
+  [D 182/200] gemini en r1 P32: 2.39s
+[QueryProcessor] Korekcije: [('scholarship', 'scholarships'), ('entrance', 'recenzenta'), ('lose', 'škole')]
+  [D 183/200] gemini en r1 P33: 5.14s
+[QueryProcessor] Korekcije: [('points', 'nosti'), ('collect', 'collective'), ('year', 'avery'), ('scholarship', 'scholarships')]
+  [D 184/200] gemini en r1 P34: 2.53s
+  [D 185/200] gemini en r1 P35: 1.74s
+[QueryProcessor] Korekcije: [('located', 'docenta')]
+  [D 186/200] gemini en r1 P36: 1.91s
+[QueryProcessor] Korekcije: [('gone', 'nego')]
+  [D 187/200] gemini en r1 P37: 2.69s
+  [D 188/200] gemini en r1 P38: 2.04s
+  [D 189/200] gemini en r1 P39: 5.07s
+[QueryProcessor] Korekcije: [('books', 'ebooks')]
+  [D 190/200] gemini en r1 P40: 1.85s
+[QueryProcessor] Korekcije: [('campus', 'kampus')]
+  [D 191/200] gemini en r1 U01: 6.65s
+  [D 192/200] gemini en r1 U02: 2.03s
+[QueryProcessor] Korekcije: [('menu', 'imenu')]
+  [D 193/200] gemini en r1 U03: 1.80s
+  [D 194/200] gemini en r1 U04: 2.29s
+  [D 195/200] gemini en r1 U05: 3.16s
+[QueryProcessor] Korekcije: [('clinic', 'lični'), ('doctor', 'doctora'), ('campus', 'kampus')]
+  [D 196/200] gemini en r1 U06: 1.66s
+  [D 197/200] gemini en r1 U07: 2.16s
+[QueryProcessor] Korekcije: [('smoking', 'knjigom'), ('campus', 'kampus'), ('grounds', 'urednog')]
+  [D 198/200] gemini en r1 U08: 1.94s
+[QueryProcessor] Korekcije: [('takes', 'isteka'), ('campus', 'kampus')]
+  [D 199/200] gemini en r1 U09: 1.75s
+  [D 200/200] gemini en r1 U10: 2.16s
+Generacijski rezultati: results/generation_runs.csv
+  Tabela za ocjenjivanje: results/grading_sheet.csv (200 odgovora; postojeće ocjene sačuvane)
+
+Gotovo. Analiza: python analyze_experiments.py

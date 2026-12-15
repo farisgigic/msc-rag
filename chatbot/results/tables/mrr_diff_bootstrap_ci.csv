@@ -1,0 +1,16 @@
+comparison,n,mean_diff,ci_low,ci_high
+naive: alpha=0.0 minus alpha=0.5,40,-0.009,-0.121,0.106
+naive: alpha=0.25 minus alpha=0.5,40,0.022,-0.06,0.101
+naive: alpha=0.75 minus alpha=0.5,40,-0.036,-0.115,0.03
+naive: alpha=1.0 minus alpha=0.5,40,-0.228,-0.366,-0.094
+parent: alpha=0.0 minus alpha=0.5,40,0.002,-0.115,0.124
+parent: alpha=0.25 minus alpha=0.5,40,0.02,-0.075,0.114
+parent: alpha=0.75 minus alpha=0.5,40,-0.014,-0.057,0.029
+parent: alpha=1.0 minus alpha=0.5,40,-0.131,-0.279,0.02
+parent minus naive at alpha=0.0,40,0.055,-0.028,0.139
+parent minus naive at alpha=0.25,40,0.042,-0.06,0.144
+parent minus naive at alpha=0.5,40,0.044,-0.047,0.141
+parent minus naive at alpha=0.75,40,0.067,-0.031,0.167
+parent minus naive at alpha=1.0,40,0.141,0.012,0.273
+"typo queries: correction on minus off (naive, alpha=0.5)",40,0.035,-0.031,0.113
+"Bosnian minus English (naive, alpha=0.5)",40,0.403,0.267,0.545

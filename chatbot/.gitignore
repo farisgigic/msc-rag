@@ -1,0 +1,45 @@
+# ── Tajne (API ključevi) ──────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+# Stari backup sadrži .env fajlove s ključevima
+_backup_*/
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ── Indeksi (regenerišu se sa ingest.py / run_multilingual_retrieval.py) ─────
+/chroma_db/
+/parent_docs_store/
+/kb_full/
+/kb6/
+/kb_v2/
+/kb_v3/
+/weaviate_data/
+*.pkl
+*.sqlite3
+# Tačni indeksi iz rada: binarni, čuvaju se lokalno / kao arhiva, ne u gitu.
+# README i kontrolne sume ostaju u repozitoriju.
+kb_backup_paper_*/chroma_db/
+kb_backup_paper_*/parent_docs_store/
+
+# ── Logovi korisničkih interakcija (privatnost) ───────────────────────────────
+/logs/
+/thesis_data.csv
+
+# ── Dokumenti isključeni iz baze znanja (interni, ne objavljivati) ────────────
+data/izuzeti_dokumenti/
+
+# ── Alati / OS ────────────────────────────────────────────────────────────────
+.gradio/
+flagged/
+.idea/
+.vscode/
+.claude/settings.local.json
+.DS_Store

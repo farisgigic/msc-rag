@@ -1,0 +1,9 @@
+model,questions,n,refused,rate,ci_low,ci_high
+gpt-oss-120b,"D: original 10 (bs, MiniLM)",10,10,1.0,0.692,1.0
+gpt-oss-120b,"H: hard 20 (bs, MiniLM)",20,20,1.0,0.832,1.0
+gpt-oss-120b,"H: hard 20 (bs, BGE-M3)",20,19,0.95,0.751,0.999
+Gemini,"D: original 10 (bs, MiniLM)",10,10,1.0,0.692,1.0
+Gemini,"G: original 10 (bs, BGE-M3)",10,10,1.0,0.692,1.0
+Gemini,"G: original 10 (en, BGE-M3)",10,10,1.0,0.692,1.0
+Gemini,"H: hard 20 (bs, MiniLM)",20,19,0.95,0.751,0.999
+Gemini,"H: hard 20 (bs, BGE-M3)",20,20,1.0,0.832,1.0

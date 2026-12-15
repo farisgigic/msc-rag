@@ -1,0 +1,9 @@
+model,variant,answerable,correct,incorrect,partial,refused
+gemini-3.8-flash,bs,False,0.0,0.0,0.0,1.0
+gemini-3.8-flash,bs,True,0.5,0.05,0.025,0.425
+gemini-3.8-flash,en,False,0.0,0.0,0.0,1.0
+gemini-3.8-flash,en,True,0.0,0.0,0.0,1.0
+openai/gpt-oss-120b,bs,False,0.0,0.0,0.0,1.0
+openai/gpt-oss-120b,bs,True,0.525,0.1,0.05,0.325
+openai/gpt-oss-120b,en,False,0.0,0.0,0.0,1.0
+openai/gpt-oss-120b,en,True,0.0,0.0,0.0,1.0

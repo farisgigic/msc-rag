@@ -1,0 +1,8 @@
+model,condition,n,hit_at_5,correct,not_correct,refused,vs_D_n10,vs_D_n01,vs_D_p,correct_on_D_failures,D_failures
+gpt-oss-120b,"D: MiniLM, α=0.5 (bs)",40,0.525,20,7,13,0,0,1.0,2,19
+gpt-oss-120b,F: oracle context (bs),40,1.0,33,7,0,15,2,0.0023,16,19
+gpt-oss-120b,"G: BGE-M3, α=0.5 (bs)",16,0.875,12,2,2,3,0,0.25,5,7
+Gemini,"D: MiniLM, α=0.5 (bs)",40,0.525,19,3,18,0,0,1.0,0,19
+Gemini,F: oracle context (bs),40,1.0,37,3,0,19,1,0.0,18,19
+Gemini,"G: BGE-M3, α=0.5 (bs)",40,0.725,25,5,10,8,2,0.1094,8,19
+Gemini,"G: BGE-M3, α=1, no correction (en)",40,0.8,5,29,6,3,17,0.0026,3,19

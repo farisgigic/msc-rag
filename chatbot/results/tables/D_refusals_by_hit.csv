@@ -1,0 +1,5 @@
+model,hit_at_5,n,refusal_rate
+gemini-3.8-flash,0.0,57,0.9298245614035088
+gemini-3.8-flash,1.0,63,0.0
+openai/gpt-oss-120b,0.0,57,0.7368421052631579
+openai/gpt-oss-120b,1.0,63,0.0

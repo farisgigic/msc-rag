@@ -1,0 +1,48 @@
+{
+  "_meta": {
+    "status": "PRIJEDLOG — odluku donosi autor rada; primjenjuje se samo u eval suite 'full' (eval_sets.py)",
+    "created": "2026-12-05",
+    "reason": "Pitanja su označena za bazu od 6 dokumenata iz rada. Na punoj bazi (kurikulumi, disciplinski pravilnik) neka od njih imaju odgovor. Originalni fajlovi ostaju netaknuti radi reprodukcije rada.",
+    "decisions": {
+      "H01": "odgovorljivo — rezultat zavisi od programa (IT: TOEFL 450 / IELTS 5; Genetics and Bioengineering: TOEFL 180 CBT / 64 iBT / IELTS 5)",
+      "H12": "odgovorljivo — zavisi od programa (npr. Management: stručna praksa 8 ECTS)",
+      "U08": "djelimično odgovorljivo — pušenje je zabranjeno i nepoštivanje zabrane je disciplinska povreda; posebno mjesto za pušenje nije navedeno. Tretira se kao odgovorljivo.",
+      "H11": "ostaje bez odgovora — pravilnik o biblioteci ne navodi iznos kazne (odluka Upravnog odbora)"
+    }
+  },
+  "overrides": {
+    "H01": {
+      "answerable": true,
+      "difficulty": "hard",
+      "relevant_files": ["Kurikulum - Information Technology (drugi ciklus).pdf", "Kurikulum - Genetics and Bioengineering (drugi ciklus).pdf"],
+      "relevant_contains": ["For TOEFL, an overall score of 450", "for TOEFL an overall score of 180"],
+      "expected_answer": "Zavisi od programa: npr. IT master traži IELTS 5 i TOEFL 450; Genetics and Bioengineering IELTS 5 i TOEFL 180 (računarski) ili 64 (internet).",
+      "answer_keyphrases": ["IELTS"],
+      "answer_keyphrases_en": ["IELTS"]
+    },
+    "H12": {
+      "answerable": true,
+      "difficulty": "hard",
+      "relevant_files": ["Kurikulum - Management (prvi ciklus).pdf",
+                         "Kurikulum - Management (prvi ciklus) - semestar 6 - smjer Management.html",
+                         "Kurikulum - Management (prvi ciklus) - semestar 6 - smjer Financial Management.html",
+                         "Kurikulum - Management (prvi ciklus) - semestar 6 - smjer Marketing Management.html",
+                         "Kurikulum - Management (prvi ciklus) - semestar 6 - smjer Project Management.html"],
+      "relevant_contains": ["Students earn a total of 8 ECTS hours of academic credit for their internships",
+                            "Professional Practice IBU 0001 8 ECTS"],
+      "expected_answer": "Zavisi od programa; npr. na Managementu stručna praksa nosi 8 ECTS (šesti semestar).",
+      "answer_keyphrases": ["8 ECTS"],
+      "answer_keyphrases_en": ["8 ECTS"]
+    },
+    "U08": {
+      "answerable": true,
+      "difficulty": "medium",
+      "relevant_files": ["Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf",
+                         "13 Etički kodeks studenata Internacionalnog Burč univerziteta.pdf"],
+      "relevant_contains": ["nepoštivanje zabrane o pušenju", "prodaja i upotreba cigareta"],
+      "expected_answer": "Pušenje je u prostorima Univerziteta zabranjeno; nepoštivanje zabrane (uključujući e-cigarete i IQOS) je disciplinska povreda. Posebno mjesto za pušenje nije navedeno.",
+      "answer_keyphrases": ["zabran"],
+      "answer_keyphrases_en": ["prohibit (ban)"]
+    }
+  }
+}

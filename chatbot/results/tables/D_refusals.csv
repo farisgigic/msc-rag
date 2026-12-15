@@ -1,0 +1,9 @@
+model,variant,answerable,n,refusal_rate
+gemini-3.8-flash,bs,False,30,1.0
+gemini-3.8-flash,bs,True,120,0.44166666666666665
+gemini-3.8-flash,en,False,10,1.0
+gemini-3.8-flash,en,True,40,1.0
+openai/gpt-oss-120b,bs,False,30,1.0
+openai/gpt-oss-120b,bs,True,120,0.35
+openai/gpt-oss-120b,en,False,10,1.0
+openai/gpt-oss-120b,en,True,40,1.0

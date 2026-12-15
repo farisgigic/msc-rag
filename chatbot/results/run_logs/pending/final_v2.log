@@ -1,0 +1,14 @@
+[eval] final_v2: RAG_PROFILE=current, CHROMA_PATH=./kb_v2/chroma, PARENT_STORE_PATH=./kb_v2/store, EMBEDDING_MODEL=BAAI/bge-m3, BM25_TOKENIZER=stemmed, FUSION=rrf, LANG_ROUTING=on, RERANKER=bge-v2-m3, RERANK_CANDIDATES=15, PARENT_SCORE=max, REFUSAL_MODE=reranker_threshold, REFUSAL_THRESHOLD=0.016, QUERY_CORRECTION_MODE=conservative, CHUNKING (indeks)=structural, top_k=5
+  naive bs: gotovo
+  naive en: gotovo
+  naive typo: gotovo
+  parent bs: gotovo
+  parent en: gotovo
+  parent typo: gotovo
+rag_type variant  n_ans  hit1  hit3  hit5   mrr  ndcg5  recall5  n_unans  refusal_unans  false_refusal  p50_ms   p95_ms  d_mrr         d_mrr_ci d_hit1 d_refusal
+   naive      bs     40 0.850 0.900 0.925 0.877  0.797    0.925       30          0.433          0.025 2350.75 2820.635 -0.025 [-0.075, +0.000] -0.025     0.166
+   naive      en     40 0.600 0.725 0.775 0.674  0.631    0.775       30          0.667          0.100 2340.30 2575.625    0.0 [+0.000, +0.000]    0.0       0.1
+   naive    typo     40 0.825 0.875 0.900 0.852  0.782    0.900       10          0.900          0.050 2347.70 2762.565  -0.05 [-0.125, +0.000]  -0.05       0.1
+  parent      bs     40 0.725 0.825 0.850 0.772  0.697    0.850       30          0.467          0.075 1132.15 1258.270 -0.038 [-0.100, +0.000] -0.025       0.1
+  parent      en     40 0.650 0.775 0.775 0.708  0.660    0.775       30          0.700          0.125 1097.10 1240.800 -0.012 [-0.037, +0.000]    0.0       0.1
+  parent    typo     40 0.700 0.800 0.825 0.747  0.672    0.825       10          0.900          0.100 1150.60 1301.785 -0.062 [-0.150, +0.000]  -0.05       0.0

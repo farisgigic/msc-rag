@@ -1,0 +1,247 @@
+[
+  {
+    "id": "Q001",
+    "question": "Kako prijaviti ispit?",
+    "answer": "Ispite prijavljujete putem eStudent portala na adresi estudent.ibu.edu.ba. Ulogujte se, otvorite sekciju 'Ispitni rokovi', odaberite predmet i kliknite 'Prijavi'. Prijava je moguća od 15 do 7 dana prije ispitnog roka. Nakon toga sistem ne dozvoljava prijavu.",
+    "category": "ispiti",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q002",
+    "question": "Kako odjaviti ispit?",
+    "answer": "Ispit možete odjaviti najkasnije 48 sati prije termina ispita putem eStudent portala. Idite na 'Moji ispiti', pronađite prijavljeni ispit i kliknite 'Odjavi'. Odjavljivanje unutar 48 sati od ispita nije moguće bez opravdanog razloga.",
+    "category": "ispiti",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q003",
+    "question": "Kada su ispitni rokovi?",
+    "answer": "Ispitni rokovi na IBU su: Januar/Februar (zimski rok), Jun/Jul (ljetni rok) i August/Septembar (jesenski rok). Tačan raspored ispita za svaki predmet objavljuje se na eStudent portalu i oglasnoj tabli fakulteta.",
+    "category": "ispiti",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q004",
+    "question": "Šta se dešava ako padnem ispit tri puta?",
+    "answer": "Prema pravilniku IBU, student koji nije položio ispit u tri redovna ispitna roka dužan je platiti administrativnu taksu za polaganje pred komisijom. Komisijski ispit organizuje se po posebnom zahtjevu koji se predaje studentskoj službi.",
+    "category": "ispiti",
+    "source": "Pravilnik_IBU"
+  },
+  {
+    "id": "Q005",
+    "question": "Kolika je školarina na IBU?",
+    "answer": "Školarina na IBU za akademsku godinu 2025/2026 varira ovisno o studijskom programu i iznosi između 3.500 i 5.500 KM godišnje. Detaljne informacije o školarini po studijskim programima možete pronaći na zvaničnoj web stranici IBU ili u studentskoj službi.",
+    "category": "skolarina",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q006",
+    "question": "Na koji račun se plaća školarina?",
+    "answer": "Školarina se plaća na žiro račun IBU koji je naveden u ugovoru o studiranju i na fakturi koju primate od finansijske službe. Prilikom uplate obavezno navedite broj indeksa kao poziv na broj. Za detalje kontaktirajte finansijsku službu na finanse@ibu.edu.ba.",
+    "category": "skolarina",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q007",
+    "question": "Može li se školarina platiti na rate?",
+    "answer": "Da, IBU omogućava plaćanje školarine na rate. Standardna opcija je plaćanje u dvije rate: prva rata do početka zimskog semestra, a druga do početka ljetnog semestra. Zahtjev za plaćanje na rate predaje se finansijskoj službi.",
+    "category": "skolarina",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q008",
+    "question": "Koji je rok za plaćanje školarine?",
+    "answer": "Školarina za zimski semestar plaća se do 30. septembra, a za ljetni semestar do 15. februara. Studenti koji ne plate školarinu u roku ne mogu pristupiti ispitima niti dobiti studentsku potvrdu.",
+    "category": "skolarina",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q009",
+    "question": "Kako aplicirati za Erasmus program?",
+    "answer": "Aplikacija za Erasmus+ program podnosi se International Office-u IBU. Potrebni dokumenti: motivacijsko pismo, CV (Europass format), akademski transcript sa prosjekom ocjena, dokaz o znanju stranog jezika (minimalno B2 nivo) i popunjen IBU aplikacijski formular. Rokovi aplikacije su januar (za ljetni semestar) i maj (za zimski semestar sljedeće akademske godine).",
+    "category": "erasmus",
+    "source": "Erasmus_Vodic_IBU"
+  },
+  {
+    "id": "Q010",
+    "question": "Koji su uslovi za Erasmus razmjenu?",
+    "answer": "Uslovi za Erasmus razmjenu na IBU: minimalni prosjek ocjena 7.0/10, upisan najmanje drugi semestar studija, položeni svi ispiti tekuće godine, znanje jezika na B2 nivou. Prioritet imaju studenti koji još nisu koristili Erasmus mobilnost.",
+    "category": "erasmus",
+    "source": "Erasmus_Vodic_IBU"
+  },
+  {
+    "id": "Q011",
+    "question": "Koji dokumenti su potrebni za Erasmus?",
+    "answer": "Za Erasmus mobilnost potrebni su: 1) Popunjen aplikacijski formular, 2) Motivacijsko pismo (max 500 rijeci), 3) CV (Europass), 4) Akademski transcript, 5) Dokaz o znanju jezika (certifikat ili potvrda sa IBU), 6) Kopija pasoša ili lične karte, 7) Learning Agreement (sporazum o učenju) - po odobravanju.",
+    "category": "erasmus",
+    "source": "Erasmus_Vodic_IBU"
+  },
+  {
+    "id": "Q012",
+    "question": "Kako se upisati na IBU?",
+    "answer": "Upis na IBU vrši se u periodu jul-oktobar svake godine. Potrebni dokumenti: originalna diploma (ili potvrda o završenoj školi), svjedočanstvo o položenoj maturi, rodni list, 2 fotografije, lična karta/putovnica i dokaz o uplati administrativne takse. Aplikacija se predaje u studentskoj službi ili online putem portala za prijavu.",
+    "category": "upis",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q013",
+    "question": "Kada počinje akademska godina?",
+    "answer": "Akademska godina na IBU počinje u prvoj sedmici oktobra. Zimski semestar traje od oktobra do februara, a ljetni semestar od marta do jula. Tačni datumi početka nastave objavljuju se na web stranici IBU i eStudent portalu.",
+    "category": "administracija",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q014",
+    "question": "Kako pristupiti eStudent portalu?",
+    "answer": "eStudent portal dostupan je na adresi estudent.ibu.edu.ba. Za pristup koristite korisničko ime i lozinku koje ste dobili pri upisu (obično: ime.prezime ili broj indeksa). Ako imate problema s pristupom, kontaktirajte IT podršku na it.support@ibu.edu.ba ili lično na IT odjelu.",
+    "category": "it_portal",
+    "source": "eStudent_Vodic"
+  },
+  {
+    "id": "Q015",
+    "question": "Zaboravio/la sam lozinku za eStudent, šta da radim?",
+    "answer": "Ako ste zaboravili lozinku za eStudent portal, kliknite 'Zaboravljena lozinka' na stranici za prijavu i unesite vašu studentsku email adresu. Dobićete link za resetovanje lozinke. Ako i dalje imate problema, kontaktirajte IT podršku na it.support@ibu.edu.ba ili dođite lično u IT odjel.",
+    "category": "it_portal",
+    "source": "eStudent_Vodic"
+  },
+  {
+    "id": "Q016",
+    "question": "Kako prijaviti završni rad?",
+    "answer": "Završni rad prijavljuje se u studentskoj službi. Koraci: 1) Dogovorite se s mentorom o temi, 2) Popunite formular za prijavu teme (dostupan na web stranici), 3) Mentor potpiše formular, 4) Predajte formular u studentsku službu uz dokaz o ispunjenosti uslova (položeni svi ispiti). Rok za prijavu je obično kraj četvrtog semestra.",
+    "category": "zavrsni_rad",
+    "source": "Pravilnik_Zavrsni_Rad"
+  },
+  {
+    "id": "Q017",
+    "question": "Kada mogu prijaviti završni rad?",
+    "answer": "Završni rad možete prijaviti nakon što položite sve obavezne ispite predviđene studijskim programom i skupite minimalno 180 ECTS bodova (za Bachelor). Prijava se obično vrši u toku posljednjeg semestra ili nakon što ispunite sve akademske obaveze.",
+    "category": "zavrsni_rad",
+    "source": "Pravilnik_Zavrsni_Rad"
+  },
+  {
+    "id": "Q018",
+    "question": "Koji format treba imati završni rad?",
+    "answer": "Završni rad mora biti napisan prema IBU smjernicama: font Times New Roman 12pt, prored 1.5, margine 2.5cm sa svih strana, minimum 40-60 stranica za bachelor i 60-100 za master. Naslovnica, sadržaj, uvod, razrada, zaključak i literatura su obavezni dijelovi. Preuzmi predložak sa web stranice IBU.",
+    "category": "zavrsni_rad",
+    "source": "Pravilnik_Zavrsni_Rad"
+  },
+  {
+    "id": "Q019",
+    "question": "Kako obnoviti upis na narednu godinu?",
+    "answer": "Obnova upisa vrši se u septembru svake godine. Uslovi: plaćena školarina za prethodnu godinu, položeni ispiti prema studijskom planu (ili dozvola dekanata), popunjen zahtjev za obnovu upisa. Potrebni dokumenti predaju se u studentsku službu u propisanom roku.",
+    "category": "upis",
+    "source": "Pravilnik_IBU"
+  },
+  {
+    "id": "Q020",
+    "question": "Kako dobiti studentsku potvrdu?",
+    "answer": "Studentsku potvrdu možete dobiti u studentskoj službi u roku od 1-2 radna dana. Potrebno je podnijeti zahtjev lično ili putem emaila na studentskasluzba@ibu.edu.ba. Potvrda je besplatna za standardne svrhe, dok se za neke posebne potvrde može naplatiti administrativna taksa.",
+    "category": "administracija",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q021",
+    "question": "Kako prijaviti predmete za naredni semestar?",
+    "answer": "Registracija predmeta za naredni semestar vrši se putem eStudent portala u periodu koji je najavljen u akademskom kalendaru (obično kraj tekućeg semestra). Ulogujte se, idite na 'Registracija predmeta', odaberite predmete iz studijskog plana i potvrdite odabir. Savjetovanje s akademskim savjetnikom preporučuje se prije registracije.",
+    "category": "registracija",
+    "source": "eStudent_Vodic"
+  },
+  {
+    "id": "Q022",
+    "question": "Koja je visina Erasmus stipendije?",
+    "answer": "Visina Erasmus+ stipendije ovisi o zemlji destinacije i kreće se od 400 do 600 EUR mjesečno za studente iz BiH. Stipendija pokriva troškove života u inostranstvu. IBU ne naplaćuje školarinu studentima na Erasmus razmjeni, ali studenti plaćaju Erasmus univerzitetu u slučaju plaćenih programa.",
+    "category": "erasmus",
+    "source": "Erasmus_Vodic_IBU"
+  },
+  {
+    "id": "Q023",
+    "question": "Kako se priznaju predmeti sa Erasmus razmjene?",
+    "answer": "Predmeti položeni na Erasmus razmjeni priznaju se na osnovu Learning Agreement dokumenta koji je potpisan PRIJE odlaska. ECTS bodovi direktno se transferiraju. Nakon povratka predajete transcript sa partnerskog univerziteta u studentsku službu i IBU vrši automatsko priznavanja u roku od 30 dana.",
+    "category": "erasmus",
+    "source": "Erasmus_Vodic_IBU"
+  },
+  {
+    "id": "Q024",
+    "question": "Kako izgleda sistem ocjenjivanja?",
+    "answer": "IBU koristi ECTS sistem ocjenjivanja: A (10) = odličan, B (9) = vrlo dobar, C (8) = dobar, D (7) = dovoljan, E (6) = prolaz. Ocjena ispod 6 je nedovoljan (5). Prolazna ocjena je 6/10. Konačna ocjena se formira od kontinuirane provjere znanja (40%) i završnog ispita (60%).",
+    "category": "ispiti",
+    "source": "Pravilnik_IBU"
+  },
+  {
+    "id": "Q025",
+    "question": "Gdje se nalazi studentska služba?",
+    "answer": "Studentska služba IBU nalazi se u glavnoj zgradi fakulteta, prizemlje, kancelarija broj 102. Radno vrijeme: ponedeljak-petak od 9:00 do 16:00 sati. Kontakt: studentskasluzba@ibu.edu.ba, tel: +387 33 944 400.",
+    "category": "administracija",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q026",
+    "question": "Kako pristupiti biblioteci?",
+    "answer": "Biblioteka IBU dostupna je svim upisanim studentima. Pristup se vrši validnom studentskom legitimacijom. Radno vrijeme biblioteke: pon-pet 8:00-20:00, subota 9:00-14:00. Online katalog dostupan je na biblioteka.ibu.edu.ba gdje možete pretraživati i rezervirati knjige.",
+    "category": "servisi",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q027",
+    "question": "Može li se ISpit polagati u naknadnom roku?",
+    "answer": "Naknadni ispitni rok odobrava se izuzetno, na osnovu opravdanog zahtjeva (bolest, porodične okolnosti). Zahtjev se predaje dekanatu uz odgovarajuću dokumentaciju. Odluku donosi dekan u roku od 7 radnih dana.",
+    "category": "ispiti",
+    "source": "Pravilnik_IBU"
+  },
+  {
+    "id": "Q028",
+    "question": "Kako dobiti transcript ocjena?",
+    "answer": "Transcript ocjena (zvanična lista položenih ispita i ocjena) izdaje se u studentskoj službi na zahtjev studenta. Standardni rok izdavanja je 3-5 radnih dana. Za hitne slučajeve (npr. Erasmus aplikacija) moguće je zatražiti ubrzanu proceduru. Taksa iznosi 5 KM po primjerku.",
+    "category": "administracija",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q029",
+    "question": "Postoje li stipendije ili popusti na školarinu?",
+    "answer": "IBU nudi više vrsta finansijske podrške: 1) Stipendije izvrsnosti za studente s prosjekom 9.0+, 2) Porodični popust za dva ili više člana porodice na IBU, 3) Popust za rano plaćanje školarine (do 5%), 4) Stipendije vlade FBiH i RS. Detalje potražite u studentskoj službi ili na web stranici.",
+    "category": "finansije",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q030",
+    "question": "Šta je Learning Agreement i kako ga popuniti?",
+    "answer": "Learning Agreement (LA) je formalni dokument koji specificira koje ćete predmete pohađati na partnerskom univerzitetu i kako će biti priznati na IBU. Popunjava se PRIJE odlaska na razmjenu u tri koraka: 1) Odaberete predmete na stranici partnerskog uni, 2) Dobijete potpis koordinatora IBU, 3) Dobijete potpis partnerskog uni. Obrazac se preuzima sa Erasmus+ platforme.",
+    "category": "erasmus",
+    "source": "Erasmus_Vodic_IBU"
+  },
+  {
+    "id": "Q031",
+    "question": "Kako prijaviti prigovor na ocjenu?",
+    "answer": "Prigovor na ocjenu podnosi se pisanim putem dekanatu u roku od 8 dana od objave rezultata. Zahtjev mora sadržavati: ime i prezime, broj indeksa, naziv predmeta, ocjenu i obrazloženje prigovora. Dekanat imenuje komisiju koja pregleda rad i donosi odluku u roku od 15 dana.",
+    "category": "ispiti",
+    "source": "Pravilnik_IBU"
+  },
+  {
+    "id": "Q032",
+    "question": "Kako se organizuje odbrana završnog rada?",
+    "answer": "Odbrana završnog rada organizuje se pred komisijom od tri člana (mentor i dva člana koje imenuje dekanat). Procedura: 1) Predajete završni rad mentoru, 2) Mentor daje odobrenje za odbranu, 3) Predajete rad studentskoj službi u 3 primjerka, 4) Studentska služba zakazuje odbranu. Trajanje odbrane: 30-45 minuta.",
+    "category": "zavrsni_rad",
+    "source": "Pravilnik_Zavrsni_Rad"
+  },
+  {
+    "id": "Q033",
+    "question": "Kako pristupiti online predavanjima?",
+    "answer": "Online predavanja na IBU odvijaju se putem platforme Microsoft Teams ili Moodle. Pristup dobijate s institucionalnim emailom (@ibu.edu.ba). Link za predavanja objavljuje nastavnik u eStudent portalu ili direktno na Teams kanalu predmeta. Obratite se nastavniku ili IT podršci ako nemate pristup.",
+    "category": "e_learning",
+    "source": "FAQ_IBU"
+  },
+  {
+    "id": "Q034",
+    "question": "Koji je postupak provjere plagijata?",
+    "answer": "Svi završni radovi na IBU prolaze kroz software za detekciju plagijata (iThenticate ili Turnitin). Dozvoljeni postotak sličnosti je maksimalno 15%. Radovi s višim postotkom se vraćaju autoru na ispravku ili se pokreće disciplinski postupak. Rezultat provjere prilaže se uz rad pri predaji.",
+    "category": "zavrsni_rad",
+    "source": "Pravilnik_Zavrsni_Rad"
+  },
+  {
+    "id": "Q035",
+    "question": "Radno vrijeme studentske službe?",
+    "answer": "Studentska služba IBU radi radnim danima od 9:00 do 16:00 sati, uz pauzu od 12:00 do 12:30. Subotom i nedjeljom studentska služba ne radi. Preporučamo da dođete ranije tokom ispitnih rokova zbog povećanog broja studenata.",
+    "category": "administracija",
+    "source": "FAQ_IBU"
+  }
+]
