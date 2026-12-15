@@ -1,0 +1,40 @@
+{# DRAFT consent / information text (version {{ settings.consent_version }}).
+   Must be approved by the supervisor and, where required, the IBU ethics/data-protection body
+   (roadmap Section 15.2). All [bracket] placeholders were filled in on 24 Nov 2026. #}
+{% if not settings.consent_approved %}
+<p class="draft-flag">NACRT — tekst još nije odobren i ne smije se koristiti za stvarno prikupljanje podataka.</p>
+{% endif %}
+<h1>Informacije o istraživanju i saglasnost</h1>
+<p><strong>Istraživanje:</strong> Evaluacija RAG arhitektura za univerzitetske informacione sisteme (magistarski rad,
+  Odsjek za informacione tehnologije, Internacionalni Burch Univerzitet).</p>
+<p><strong>Istraživač:</strong> Faris Gigić · <strong>Mentor:</strong> Dino Kečo · <strong>Kontakt:</strong> faris.gigic@stu.ibu.edu.ba</p>
+
+<h2>Šta radite kao učesnik</h2>
+<p>Postavljate pitanja AI asistentu{% if settings.scenarios_enabled %}, rješavate kratke zadatke (scenarije){% endif %},
+  ocjenjujete odgovore i na kraju popunjavate upitnik. Učešće traje otprilike 30 minuta i dobrovoljno je.</p>
+
+<h2>Koje podatke prikupljamo</h2>
+<ul>
+  <li>Vašu IBU email adresu i ime iz Google računa — samo za prijavu i evidenciju učešća/bodova.</li>
+  <li>Pitanja koja postavite, odgovore asistenta, pronađene dijelove dokumenata, vrijeme odgovora i tehničke greške.</li>
+  <li>Vaše ocjene odgovora, komentare i odgovore u upitniku.</li>
+</ul>
+<p><strong>Ne upisujte lične podatke</strong> (broj indeksa, telefon, zdravstvene informacije) u pitanja ili komentare.</p>
+
+<h2>Kako se podaci koriste i štite</h2>
+<ul>
+  <li>Istraživački podaci se čuvaju pod nasumičnim pseudonimom (npr. P-7K3QX9), odvojeno od vaše email adrese.</li>
+  <li>Rezultati se objavljuju samo zbirno, bez podataka po kojima bi se mogli prepoznati.</li>
+  <li>Pristup imaju samo istraživač i mentor.</li>
+  <li>Pitanja i dijelovi dokumenata šalju se pružaocu AI modela (Google, Gemini API, SAD) radi generisanja odgovora.</li>
+  <li>Email adrese brišu se najkasnije 6 mjeseci nakon završetka testiranja; pseudonimizirani podaci čuvaju se do odbrane rada.</li>
+</ul>
+
+<h2>Bodovi</h2>
+<p>Za učešće dobijate bodove (prijava, pitanja, ocjene, scenariji, upitnik). Bodovi ne zavise od toga kako ocijenite
+  odgovore.</p>
+
+<h2>Povlačenje</h2>
+<p>Možete se povući u bilo kojem trenutku bez posljedica, putem dugmeta na stranici „Pregled“ ili emailom istraživaču.
+  Nakon povlačenja vaši istraživački podaci se brišu.</p>
+

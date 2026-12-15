@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Razvojna prijava{% endblock %}
+{% block content %}
+<article class="prose narrow">
+  <h1>Razvojna prijava (bez Google-a)</h1>
+  <p class="draft-flag">Dostupno samo kad je DEV_LOGIN_ENABLED=true i APP_ENV nije production.</p>
+  <p>Simulira Google račun. Adresa na @{{ domain }} dobija ulogu studenta; adresa iz ADMIN_EMAILS ulogu administratora;
+     ostale adrese se odbijaju kao u pravoj prijavi.</p>
+  <form method="post" action="/auth/dev-login" class="stack">
+    <label>Email <input name="email" type="email" required placeholder="ime.prezime@{{ domain }}"></label>
+    <label>Ime (neobavezno) <input name="name" type="text"></label>
+    <button class="btn" type="submit">Prijavi se</button>
+  </form>
+</article>
+{% endblock %}

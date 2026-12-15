@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Završni upitnik") }}{% endblock %}
+{% macro checked(name, v) %}{% if values and values.get(name) == v|string %}checked{% endif %}{% endmacro %}
+{% macro choice(field, question, options) %}
+  <fieldset class="likert">
+    <legend>{{ _(question) }}</legend>
+    <div class="chips">
+    {% for v, label in options %}
+      <label><input type="radio" name="{{ field }}" value="{{ v }}" {{ checked(field, v) }} required><b>{{ _(label) }}</b></label>
+    {% endfor %}
+    </div>
+  </fieldset>
+{% endmacro %}
+{% macro scale(field, question) %}
+  <fieldset class="likert">
+    <legend>{{ question }}</legend>
+    {% for v in range(1, 6) %}
+      <label><input type="radio" name="{{ field }}" value="{{ v }}" {{ checked(field, v) }} required> {{ v }}</label>
+    {% endfor %}
+  </fieldset>
+{% endmacro %}
+{% block content %}
+<article class="prose">
+  <h1>{{ _("Završni upitnik") }}</h1>
+  {% if done %}
+    <p class="notice">{{ _("Upitnik ste već popunili. Hvala!") }}</p>
+    <p><a class="btn" href="/dashboard">{{ _("Nazad na početnu") }}</a></p>
+  {% else %}
+    <p>{{ _("Oko 5 minuta. Sva pitanja su obavezna osim komentara.") }}</p>
+    {% if errors %}<div class="error-box">{% for e in errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+    <form method="post" action="/questionnaire" class="questionnaire">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <h2>{{ _("1. O tebi") }}</h2>
+      {% for field, question, options, _ in choices[:4] %}{{ choice(field, question, options) }}{% endfor %}
+
+      <h2>{{ _("2. Korištenje asistenta") }}</h2>
+      <p class="muted small">{{ _("1 = uopšte se ne slažem, 5 = potpuno se slažem.") }}</p>
+      {% for item in items %}{{ scale("sus" ~ loop.index, loop.index ~ ". " ~ _(item)) }}{% endfor %}
+
+      <h2>{{ _("3. Ukupno") }}</h2>
+      {{ scale("trust", _(trust_item) ~ " (1–5)") }}
+      {{ scale("satisfaction", _("Koliko si ukupno zadovoljan/na asistentom? (1–5)")) }}
+      {% for field, question, options, _ in choices[4:] %}{{ choice(field, question, options) }}{% endfor %}
+
+      <label>{{ _("Komentar (neobavezno)") }}<textarea name="comment" rows="3" maxlength="2000">{{ values.get("comment", "") if values else "" }}</textarea></label>
+      <button class="btn" type="submit">{{ _("Pošalji upitnik") }}</button>
+    </form>
+  {% endif %}
+</article>
+{% endblock %}

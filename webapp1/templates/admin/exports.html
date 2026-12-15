@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Izvoz{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<h1>Izvoz podataka</h1>
+<section class="cards">
+  <article class="card">
+    <h3>Istraživački podaci (pseudonimizirani)</h3>
+    <p>ZIP sa CSV fajlovima: interakcije, pronađeni dijelovi, ocjene, upitnik, scenariji, konfiguracije. Bez email adresa i imena;
+      tekst je očišćen od emailova i telefonskih brojeva. Samo studenti koji su dali saglasnost i nisu se povukli.</p>
+    <form method="post" action="/admin/exports/research.zip"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn">Preuzmi research.zip</button></form>
+  </article>
+  <article class="card">
+    <h3>Spisak učesnika (lični podaci)</h3>
+    <p>CSV s email adresama, statusom i bodovima — samo za dodjelu bodova/nagrada. Ne miješati s istraživačkim podacima.</p>
+    <form method="post" action="/admin/exports/participation.csv"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <button class="btn btn-secondary">Preuzmi participation.csv</button></form>
+  </article>
+</section>
+<p class="small muted">Svaki izvoz se bilježi u audit log.</p>
+{% endblock %}

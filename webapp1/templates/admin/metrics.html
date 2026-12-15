@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Metrike{% endblock %}
+{% macro pct(v) %}{{ "%.1f"|format(100 * v) ~ " %" if v is not none else "—" }}{% endmacro %}
+{% macro num(v, f="%.3f") %}{{ f|format(v) if v is not none else "—" }}{% endmacro %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<h1>Istraživačke metrike (samo studenti)</h1>
+<p class="muted">Interakcija: {{ d.n }} · scenariji s odgovorom: {{ d.n_scenario }} · scenariji bez odgovora: {{ d.n_unanswerable }} · slobodna pitanja: {{ d.n_free }}</p>
+<h2>Retrieval na pitanjima iz scenarija</h2>
+<table class="table"><thead><tr><th>Hit@1</th><th>Hit@3</th><th>Hit@5</th><th>MRR</th><th>n</th></tr></thead>
+<tbody><tr><td>{{ num(d.hit1) }}</td><td>{{ num(d.hit3) }}</td><td>{{ num(d.hit5) }}</td><td>{{ num(d.mrr) }}</td><td>{{ d.n_scenario }}</td></tr></tbody></table>
+<p class="small muted">Rad (Naive RAG, α = 0,5, pitanja koja je pripremio LLM): Hit@1 0,325 · Hit@5 0,525 · MRR 0,403.</p>
+<h2>Odbijanja</h2>
+<table class="table"><thead><tr><th>Grupa</th><th>Stopa odbijanja</th></tr></thead><tbody>
+<tr><td>Scenariji s odgovorom, relevantan dio pronađen (Hit@5 = 1)</td><td>{{ pct(d.refusal_answerable_hit) }}</td></tr>
+<tr><td>Scenariji s odgovorom, relevantan dio nije pronađen (Hit@5 = 0)</td><td>{{ pct(d.refusal_answerable_miss) }}</td></tr>
+<tr><td>Scenariji bez odgovora</td><td>{{ pct(d.refusal_unanswerable) }}</td></tr>
+<tr><td>Slobodna pitanja</td><td>{{ pct(d.refusal_free) }}</td></tr></tbody></table>
+<h2>Nesigurni odgovori (procjene)</h2>
+<p class="muted small">Kad strogi prompt odbije, a pretraga je našla dijelove, drugi poziv daje označenu procjenu
+  (PILOT_UNCERTAIN_ANSWERS). Ocjene studenata za te odgovore prikazane su posebno.</p>
+<table class="table"><thead><tr><th>Prvo odbijanje</th><th>Pretvoreno u procjenu</th><th>Hit@5 kod procjena (scenariji)</th>
+  <th>Tačno: da</th><th>djelimično</th><th>ne</th><th>ne znam</th></tr></thead>
+<tbody><tr><td>{{ d.initial_refusals }}</td><td>{{ d.uncertain_n }}</td><td>{{ pct(d.uncertain_scen_hit) }}</td>
+  <td>{{ d.uncertain_fb_correct.yes }}</td><td>{{ d.uncertain_fb_correct.partly }}</td><td>{{ d.uncertain_fb_correct.no }}</td>
+  <td>{{ d.uncertain_fb_correct.dont_know }}</td></tr></tbody></table>
+<h2>Latencija</h2>
+<p>Medijan {{ num(d.lat_median, "%.2f") }} s · p90 {{ num(d.lat_p90, "%.2f") }} s · maksimum {{ num(d.lat_max, "%.2f") }} s</p>
+<h2>Ocjene studenata</h2>
+<p class="muted small">Ocijenjenih odgovora: {{ d.fb_n }} (istraživačka forma v2: {{ d.fb_v2 }}). Detalji po odgovoru: export → feedback_analysis.csv.</p>
+{% set L = {"yes": "Da", "partly": "Djelimično", "no": "Ne", "dont_know": "Ne znam"} %}
+<table class="table"><thead><tr><th>Pitanje</th>{% for k in L %}<th>{{ L[k] }}</th>{% endfor %}</tr></thead><tbody>
+<tr><td>Riješeno pitanje (efikasnost podrške)</td>{% for k in L %}<td>{{ d.fb_resolved.get(k, "—") }}</td>{% endfor %}</tr>
+<tr><td>Tačan odgovor (RQ2)</td>{% for k in L %}<td>{{ d.fb_correct[k] }}</td>{% endfor %}</tr>
+<tr><td>Tačan — pitanja na bosanskom (RQ3)</td>{% for k in L %}<td>{{ d.fb_correct_lang.bs[k] }}</td>{% endfor %}</tr>
+<tr><td>Tačan — pitanja na engleskom (RQ3)</td>{% for k in L %}<td>{{ d.fb_correct_lang.en[k] }}</td>{% endfor %}</tr>
+</tbody></table>
+{% set I = {"wrong_info": "Pogrešna informacija (RQ2)", "incomplete": "Nepotpun odgovor (RQ1/RQ2)", "off_topic": "Druga tema — promašen retrieval (RQ1)",
+            "false_refusal": "Lažno odbijanje (RQ1/RQ2)", "unclear": "Nejasno (RQ2)"} %}
+<table class="table"><thead><tr><th>Šta nije u redu</th><th>Broj</th></tr></thead><tbody>
+{% for k in d.fb_issues %}<tr><td>{{ I[k] }}</td><td>{{ d.fb_issues[k] }}</td></tr>{% endfor %}</tbody></table>
+{% set A = {"student_services": "Studentska služba", "professor": "Profesor", "website_docs": "Web stranica / pravilnik",
+            "colleague": "Kolega", "none": "Ne bi tražio/la"} %}
+<table class="table"><thead><tr><th>Gdje bi inače pitao/la</th><th>Broj</th></tr></thead><tbody>
+{% for k in d.fb_alternative %}<tr><td>{{ A[k] }}</td><td>{{ d.fb_alternative[k] }}</td></tr>{% endfor %}</tbody></table>
+<h2>Završni upitnik</h2>
+<p>SUS: {{ num(d.sus_mean, "%.1f") }} (n = {{ d.sus_n }}; prosjek iz literature 68) · Povjerenje u odgovore: {{ num(d.trust_mean, "%.2f") }} / 5 (n = {{ d.trust_n }})</p>
+{% for question, counts in d.q_choices %}
+<table class="table"><thead><tr><th>{{ question }}</th><th>Broj</th></tr></thead><tbody>
+{% for label, n in counts %}<tr><td>{{ label }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table>
+{% endfor %}
+<h2>Po konfiguraciji</h2>
+<table class="table"><thead><tr><th>Konfiguracija</th><th>Interakcija</th></tr></thead>
+<tbody>{% for c, n in d.by_config %}<tr><td>{{ c }}</td><td>{{ n }}</td></tr>{% endfor %}</tbody></table>
+<h2>Zadnja promašena pitanja iz scenarija (Hit@5 = 0)</h2>
+<ul>{% for i in d.missed %}<li><strong>{{ i.scenario_id }}</strong>: {{ i.question }}</li>{% else %}<li>Nema.</li>{% endfor %}</ul>
+{% endblock %}

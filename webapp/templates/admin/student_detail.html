@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ u.participant_id }}{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<h1>{{ u.participant_id }} <small class="muted">{{ u.email }}</small></h1>
+<p>Status: <strong>{{ u.status }}</strong> · Uloga: {{ u.role }} · Bodovi: <strong>{{ total }}</strong></p>
+{% if u.role != "admin" %}
+<div class="admin-actions">
+  <form method="post" action="/admin/students/{{ u.id }}/status" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% if u.status == "blocked" %}<button class="btn btn-small" name="action" value="unblock">Odblokiraj</button>
+    {% else %}<button class="btn btn-small btn-secondary" name="action" value="block">Blokiraj</button>{% endif %}
+  </form>
+  <form method="post" action="/admin/students/{{ u.id }}/points" class="inline">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <input name="amount" type="number" required placeholder="± bodovi" class="w-small">
+    <input name="note" required placeholder="razlog">
+    <button class="btn btn-small">Korekcija bodova</button>
+  </form>
+  <details><summary>Obriši istraživačke podatke (povlačenje)</summary>
+    <form method="post" action="/admin/students/{{ u.id }}/purge">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <p>Briše pitanja, odgovore, ocjene i upitnik. Za potvrdu upišite <code>{{ u.participant_id }}</code>.</p>
+      <input name="confirm" required> <button class="btn btn-small btn-secondary">Obriši</button>
+    </form></details>
+</div>
+{% endif %}
+<h2>Interakcije (zadnjih 200)</h2>
+{% for i in interactions %}
+  <article class="admin-int">
+    <header><strong>{{ i.created_at.strftime("%Y-%m-%d %H:%M") }}</strong> · {{ i.scenario_id or "slobodno" }} · {{ i.config_id }}
+      · {{ "%.2f"|format(i.latency_s) if i.latency_s is not none else "—" }} s
+      {% if i.hit_at_5 is not none %}· Hit@5 {{ "da" if i.hit_at_5 else "ne" }}{% endif %}
+      {% if i.refused %}· <span class="badge">odbijeno</span>{% endif %}
+      {% if i.uncertain %}· <span class="badge">procjena</span>{% endif %}
+      {% if i.error %}· <span class="badge badge-red">greška</span>{% endif %}</header>
+    <p><strong>P:</strong> {{ i.question }}</p>
+    <div class="answer">{{ i.answer|markdown }}</div>
+    {% if i.retrievals %}<p class="small muted">Izvori: {% for r in i.retrievals %}{{ r.rank }}. {{ r.doc_key }}{% if r.is_relevant %} ✓{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+    {% if i.feedback %}{% set f = i.feedback %}<p class="small">Ocjena: {% if f.form_version %}riješeno={{ f.resolved }}, tačan={{ f.correct }}{% if f.issues %}, problemi={{ f.issues|join(", ") }}{% endif %}, inače={{ f.alternative }}{% else %}koristan={{ f.helpful }}, tačan={{ f.correct }}, odgovara={{ f.addressed_question }}, {{ f.rating or "—" }}/5{% endif %}{% if f.comment %} · „{{ f.comment }}“{% endif %}</p>{% endif %}
+    {% if i.error %}<p class="small error-text">{{ i.error }}</p>{% endif %}
+  </article>
+{% else %}<p>Nema interakcija.</p>{% endfor %}
+<h2>Bodovi</h2>
+<table class="table"><thead><tr><th>Vrijeme</th><th>Pravilo</th><th>Bodovi</th><th>Referenca</th><th>Napomena</th></tr></thead>
+<tbody>{% for e in ledger %}<tr><td>{{ e.created_at.strftime("%Y-%m-%d %H:%M") }}</td><td>{{ e.rule_key }} (v{{ e.rule_version }})</td><td>{{ e.points }}</td><td>{{ e.reference_type }}</td><td>{{ e.note or "" }}</td></tr>{% else %}<tr><td colspan="5">Nema bodova.</td></tr>{% endfor %}</tbody></table>
+{% endblock %}

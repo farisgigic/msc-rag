@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Administracija{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<h1>Pregled</h1>
+<section class="stats">
+  <div class="stat"><span>{{ data.students }}</span><small>studenata</small></div>
+  <div class="stat"><span>{{ data.questions_total }}</span><small>pitanja (studenti)</small></div>
+  <div class="stat"><span>{{ data.questions_today }}</span><small>pitanja danas</small></div>
+  <div class="stat"><span>{{ "%.2f"|format(data.median_latency) if data.median_latency is not none else "—" }} s</span><small>medijan latencije (24 h)</small></div>
+  <div class="stat"><span>{{ "%.1f"|format(100 * data.error_rate) ~ " %" if data.error_rate is not none else "—" }}</span><small>stopa grešaka (24 h)</small></div>
+  <div class="stat stat-gold"><span>{{ "{:,}".format(data.tokens_today) }} / {{ "{:,}".format(data.token_budget) }}</span><small>tokeni danas / dnevni limit</small></div>
+</section>
+<h2>Status učesnika</h2>
+<table class="table">
+  <thead><tr><th>Status</th><th>Broj</th></tr></thead>
+  <tbody>{% for s, n in data.status_counts.items() %}<tr><td>{{ s }}</td><td>{{ n }}</td></tr>{% else %}<tr><td colspan="2">Još nema studenata.</td></tr>{% endfor %}</tbody>
+</table>
+<h2>Aktivna konfiguracija</h2>
+{% if data.config %}
+<table class="table">
+  <tbody>
+    <tr><th>ID</th><td>{{ data.config.id }}</td></tr>
+    <tr><th>Model</th><td>{{ data.config.model_name }} ({{ data.config.model_key }})</td></tr>
+    <tr><th>RAG / α</th><td>{{ data.config.rag_type }} / {{ data.config.alpha }}</td></tr>
+    <tr><th>top_k / prag</th><td>{{ data.config.top_k }} / {{ data.config.similarity_threshold }}</td></tr>
+    <tr><th>Fuzzy korekcija</th><td>{{ "uključena" if data.config.query_correction else "isključena" }}</td></tr>
+    <tr><th>Nesigurni odgovori</th><td>{{ "uključeni (procjena kad nema direktnog odgovora)" if data.config.uncertain_answers else "isključeni (kao u radu)" }}</td></tr>
+    <tr><th>Prompt / KB verzija</th><td><code>{{ data.config.prompt_version }}</code> / <code>{{ data.config.kb_version }}</code></td></tr>
+  </tbody>
+</table>
+{% else %}<p class="error-box">RAG engine nije učitan — chat je isključen. Provjerite logove servera.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,363 @@
+{
+  "page": "https://www.ibu.edu.ba/laws-and-regulations",
+  "include": [
+    {
+      "key": "1lldePzMcCxTVdmUK1q_0CKPwvx1b4PT3e9RAU3Qzjew",
+      "name": "IBU TEACHING PRACTICES",
+      "local_file": "IBU TEACHING  PRACTICES.pdf"
+    },
+    {
+      "key": "1MX0xGXqQ44UtlvjaFf86vaS2mg3WGjr4",
+      "name": "Pravilnik o izdavačkoj djelatnosti IBU",
+      "local_file": "Pravilnik o izdavačkoj djelatnosti_Rulebook.pdf"
+    },
+    {
+      "key": "14aqHPb0f7bIdDFcvdHh_mWdo8fvRRu72",
+      "name": "Etički kodeks studenata Internacionalnog Burč univerziteta",
+      "local_file": "13 Etički kodeks studenata Internacionalnog Burč univerziteta.pdf"
+    },
+    {
+      "key": "1WfEOjR2otYls39wm_2GkAV8IV3sNtj6C",
+      "name": "Pravilnik o demonstraturi i demonstratorima",
+      "local_file": "19 Pravilnik o demonstraturi i demonstratorima.pdf"
+    },
+    {
+      "key": "1k5mwMjALXRPuclq8hXG1NPZezoqcNJi4",
+      "name": "Pravilnik o radu laboratorija za genetiku i bioinžinjering",
+      "local_file": "22 Pravilnik o radu laboratorija za genetiku i bioinžinjering.pdf"
+    },
+    {
+      "key": "1OYoYomSq_zWN8QLLwdkqGKVwSxb-klzv",
+      "name": "Pravilnik o radu studentskih klubova",
+      "local_file": "Pravilnik o radu studentskih klubova.pdf"
+    },
+    {
+      "key": "1gGk3xhwEkqC_wAAH4eWWHiZn7YdngSHV",
+      "name": "Pravila studiranja za treći ciklus studija",
+      "local_file": "Pravila studiranja za treći ciklus.pdf"
+    },
+    {
+      "key": "1iG2Gv903U07hzwoBY4vXttLMeo9ZiG7q",
+      "name": "Pravila studiranja za drugi ciklus studija",
+      "local_file": "Pravila studiranja za drugi ciklus.pdf"
+    },
+    {
+      "key": "1Hp5wa-VBzanPcA_-Q53cUbVNvKX-de0l",
+      "name": "Pravila studiranja za prvi ciklus studija",
+      "local_file": "Pravila studiranja za prvi ciklus.pdf"
+    },
+    {
+      "key": "1ka7oljzqADwYGdUH-bsql8CsYGX8IXTx",
+      "name": "Pravilnik o upravljanju informacijama na web stranici i društvenim mrežama",
+      "local_file": "Pravilnik o upravljanju informacijama na web stranici i društvenim mrežama.pdf"
+    },
+    {
+      "key": "1h_BEN7y0mBB53PyisvOX2bu11vPv-Ebu",
+      "name": "Pravilnik o priznavanju inostranih visokoškolskih kvalifikacija",
+      "local_file": "Pravilnik o priznavanju inostranih visokoškolskih kvalifikacija.pdf"
+    },
+    {
+      "key": "14EiEUTxfYxaC8MwcQ9ysxLPVjfRyfBOo",
+      "name": "Pravilnik o pokretanju, promjenama i evaluaciji studijskih programa",
+      "local_file": "Pravilnik o pokretanju, promjenama i evaluaciji studijskih programa.pdf"
+    },
+    {
+      "key": "1ftFN8rYXVpQqsoLgAc8qiMQOK43-QtRr",
+      "name": "Pravilnik o studentskoj evaluaciji kvaliteta nastave",
+      "local_file": "Pravilnik o studentskoj evaluaciji kvaliteta nastave -IBU.pdf"
+    },
+    {
+      "key": "11FtXX4hXD3zCwxRUFSnlDB-PRXTDwZw3",
+      "name": "Pravilnik o biblioteci i bibliotečkoj djelatnosti",
+      "local_file": "Pravilnik o biblioteci i bibliotečkoj djelatnosti_IBU.pdf"
+    },
+    {
+      "key": "1crOeGRi0x9goQXKQSmRpgiaT45OZPTh6",
+      "name": "Pravilnik o provođenju postupka samoevaluacije",
+      "local_file": "Pravilnik o provođenju postupka samoevaluacije -IBU.pdf"
+    },
+    {
+      "key": "https://fra1.digitaloceanspaces.com/ibu-website/IBU_Studentski_vodic_61ce6fbfba.pdf",
+      "name": "IBU STUDENTSKI VODIČ",
+      "local_file": "IBU_Studentski_vodic_61ce6fbfba.pdf"
+    },
+    {
+      "key": "12qkyFe_XnOAnlQKUnIqDevGiFafnBUmC",
+      "name": "Pravilnik o stipendiranju studenata IBU",
+      "local_file": "Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf"
+    },
+    {
+      "key": "1dLHNCvkU0ob1LYHJFudIahWjRSOJM7Qa",
+      "name": "Pravilnik o izboru u akademska zvanja- IBU",
+      "local_file": "Pravilnik o izboru u akademska zvanja- IBU  update pdf.pdf"
+    },
+    {
+      "key": "10DAqFuC7JDQLPMF2bGu686dv8XBk1tZD",
+      "name": "Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata",
+      "local_file": "Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata.pdf"
+    },
+    {
+      "key": "1yE2N2dU2iUfjeHnnKXzYdbomfJ5tihBp",
+      "name": "Pravilnik o priznavanju rezultata neformalnog obrazovanja i procesa informalnog učenja na IBU",
+      "local_file": "PRAVILNIK O PRIZNAVANJU REZULTATA NEFORMALNOG OBRAZOVANJA I PROCESA INFORMALNOG UČENJA NA VISOKOŠKOLSKOJ USTANOVI INTERNACIONALNI BURČ UNIVERZITET.pdf"
+    },
+    {
+      "key": "1tABHlR5GC-tdwxisx5P15RFEMBSw1BJU",
+      "name": "Pravilnik o upotrebi elektronskog potpisa na visokoškolskoj ustanovi Internacionalni Burč univerzitet",
+      "local_file": "Pravilnik o upotrebi elektronskog potpisa na visokoškolskoj ustanovi Internacionalni Burč univerzitet.pdf"
+    },
+    {
+      "key": "1O9oPA2gY5ATa57vfln07R2W-dVWNIX_a",
+      "name": "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet",
+      "local_file": "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet.pdf"
+    },
+    {
+      "key": "1phu6lDo7qaJPPf3_I4JBq42gkWQsBq5A",
+      "name": "Politika za zaštitu od vršnjačkog nasilja, zlostavljanja i nedoličnog ponašanja",
+      "local_file": "ANTI-BULLYING, ANTI-HARASSMENT, AND ANTI-ABUSIVE BEHAVIOR POLICY_IBU (1).pdf"
+    }
+  ],
+  "exclude": [
+    {
+      "key": "1xRwec7q2zwIQNs0UzzVW9aRMOTlaatJp",
+      "name": "Osnove kvalifikacijskog okvira BiH"
+    },
+    {
+      "key": "1Z1d82DpNfo6sTI0GRvPEkB1y8SdyF-P6",
+      "name": "Okvirni zakon o visokom obrazovanju BiH - 2007"
+    },
+    {
+      "key": "1oesLESHcOk_c8GmpimqaYBVFijDMEubF",
+      "name": "Odluka o usvajanju prioriteta HEI 2016-2026"
+    },
+    {
+      "key": "12gAqDpVxjGuZG_hSWmlNoRNZiJrK-Vw-",
+      "name": "Zakon o visokom obrazovanju Kantona Sarajevo - 2017"
+    },
+    {
+      "key": "1OxYd5wLhpzMnrCWGqWGdNBdMD4jnFmNv",
+      "name": "Zakon o naučno-istraživačkoj djelatnosti KS - 2016"
+    },
+    {
+      "key": "1GxCmjcmUBH9ldOcL_TPN_C_k-TG8iAl5",
+      "name": "Standardi i normativi KS april 2019."
+    },
+    {
+      "key": "11KcjWfDAYU6Xc6Nez_O7_WA1aJ72odVk",
+      "name": "Pravilnik o sticanju i korištenju akademskih titula KS - 2016"
+    },
+    {
+      "key": "1jSU9wPrf8qAIcuVlOe0xv_gA7r1OEiDE",
+      "name": "Pravilnik o sadrzaju javnih isprava KS - 2019"
+    },
+    {
+      "key": "1DACq7W9oXDut9HvLC1Me5_JrxGeDn6qR",
+      "name": "Pravilnik o priznavanju inostranih visokoškolskih kvalifikacija KS - 2017"
+    },
+    {
+      "key": "1_VRg7oSHTb1TLmgy_-tbEpewLkJgkJZF",
+      "name": "Pravilnik o akreditaciji visokoškolskih ustanova i studijskih programa KS - 2019"
+    },
+    {
+      "key": "1295qT0ikdVpYJM6fUPFpIftFSLrSAyCd",
+      "name": "Zakon o visokom obrazovanju Kantona Sarajevo - 2022"
+    },
+    {
+      "key": "1DWsPOdsVGua6-JhMTqviZrUdF9dAinHA",
+      "name": "Pravilnik o radu i dodjeli sredstava Fonda solidarnosti"
+    },
+    {
+      "key": "1JD_gX_OlFrKn0YDrbLPYUyQPrw-FbpD7",
+      "name": "Izvještaj_publikacije akademskog osoblja_2020"
+    },
+    {
+      "key": "12Zzf_oXjXgQHIWG2yvwl5q9j4ygKclEm",
+      "name": "Pravilnik o sadržaju javnih isprava"
+    },
+    {
+      "key": "1HhPWm9BlQSxkmLe-HCfvDD9Loua6ytD7",
+      "name": "Pravilnik o stjecanju i korištenju akademskih titula, stručnih i naučnih/umjetničkih zvanja na visokoškolskim ustanovama na području Kantona Sarajevo"
+    },
+    {
+      "key": "19RYUZtBwcAM-7bXEz24Y48MMvx5AA6Dy",
+      "name": "Pravilnik o postupku osnivanja i utvrđivanja uslova za upis u registar akreditovanih visokoškolskih ustanova na području Kantona Sarajevo i registar akreditovanih studijskih programa visokoškolskih ustanova na području Kantona Sarajevo"
+    },
+    {
+      "key": "1bhh74tbzV-psNY3OynbZmJzncsFTqkDf",
+      "name": "Pravilnik o sadržaju i izgledu, načinu vođenja matičnih knjiga i evidencije o izdatim diplomama"
+    },
+    {
+      "key": "1Jd_57kDSHMMGsx460DcZbCN50EQ7DDhy",
+      "name": "Pravilnik o radu IBU"
+    },
+    {
+      "key": "1MGjnH-fIDNyzT9uu4oJ6iNmY51-pblOE",
+      "name": "Pravilnik o disciplinskoj i materijalnoj odgovornosti zaposlenika IBU",
+      "note": "preuzimanje nije uspjelo: nije PDF (link možda zahtijeva prijavu ili je uklonjen)"
+    },
+    {
+      "key": "17F8qniIOxuwEc6IPmoLl4hRHqzfQmouN",
+      "name": "Pravilnik o sistemu osiguranja kvaliteta"
+    },
+    {
+      "key": "19oufXEqFMT8yaZDo6Vmt1BVwa4DI2066",
+      "name": "Pravilnik o korištenju studijske godine za profesionalni razvoj (sabbatical)"
+    },
+    {
+      "key": "1MVtjMeKFN-9QilYOSHcoTFg8g2-iuUR9",
+      "name": "ACTION PLAN- 2020-2024- IBU"
+    },
+    {
+      "key": "1I4x2Dje2hPEOpHmTZSfI0MSSWlFdNssd",
+      "name": "Samoevaluacijski Izvještaj 2019-2024",
+      "note": "preuzimanje nije uspjelo: nije PDF (link možda zahtijeva prijavu ili je uklonjen)"
+    },
+    {
+      "key": "1P_A2AigUWrK4lSnw094DOoHWPcExKwCK",
+      "name": "Politika kvalitete"
+    },
+    {
+      "key": "1nyvzYRhuRICeb7JfMU4MreB_Oyb1_KxU",
+      "name": "Politika osiguranja kvaliteta studijskih programa"
+    },
+    {
+      "key": "1PGjreka_2XDfNLJrRLN_6JytuaTY6FiC",
+      "name": "Pravilnik o biblioteci i bibliotečkoj djelatnosti"
+    },
+    {
+      "key": "14Ic0nK0F1bX7-p_zGIPKqn4b3i2gf9bp",
+      "name": "Strategija osiguranja kvaliteta IBU 2019-2024"
+    },
+    {
+      "key": "1H_G-jzhbzcW0wbBdEkMPDcBGh8RcWEzu",
+      "name": "AKCIONI PLAN ZA POBOLJŠANJE I UNAPREĐENJE SISTEMA KVALITETA U PERIODU 2020-2024"
+    },
+    {
+      "key": "11jD4lveeC22Dh8SMntJDmtXMRRPRnuHV",
+      "name": "BAC- REPORT ON THE IMPLEMENTATION OF THE ACTION PLAN FOR ADDRESSING THE ACCREDITATION COMMITTEE RECOMMENDATIONS- 2021-2022"
+    },
+    {
+      "key": "14EfY6l5aSbnDnRpKksQN0V84fJyPipQC",
+      "name": "BAC- REPORT ON THE IMPLEMENTATION OF THE ACTION PLAN FOR ADDRESSING THE ACCREDITATION COMMITTEE RECOMMENDATIONS -2022-2023"
+    },
+    {
+      "key": "1YfeREz_wGXtE_Zydd9ArhC5I62_h0j5C",
+      "name": "INTERNATIONALIZATION STRATEGY - IBU- 2023-2028"
+    },
+    {
+      "key": "https://fra1.digitaloceanspaces.com/ibu-website/IBU_Student_Guide_0b206f1945.pdf",
+      "name": "IBU Students Guideline"
+    },
+    {
+      "key": "1eJQ6dyJpeS1A8VZhl9F4nYxgqWuzX54z",
+      "name": "IBU Strategija razvoja 2019-2024"
+    },
+    {
+      "key": "1pep96LkUQVWrHbjOq7D3QKmMqXkJcu-F",
+      "name": "IBU Strategy- 2024-2029"
+    },
+    {
+      "key": "1vvyo5AqNt9HccJzgNat2DmrvmADAN83n",
+      "name": "Izvještaj_publikacije akademskog osoblja_2021"
+    },
+    {
+      "key": "1tEG7du-i85nVMbCzldLGx2F0U0pyyNpY",
+      "name": "Izvještaj_publikacije akademskog osoblja_2022"
+    },
+    {
+      "key": "11F0ffPTurIEKqK0qusNni-cK3ZGOl_d_",
+      "name": "Izvještaj_publikacije akademskog osoblja_2023"
+    },
+    {
+      "key": "1rJ6jw9lr6_trbSGh8CBCs001fZ9fYyQz",
+      "name": "IZVJEŠTAJ O IMPLEMENTACIJI AKCIONOG PLANA- 2020_2021"
+    },
+    {
+      "key": "1WXB1M_2nug_UDM5LuQ33GxGmfT8bTwrG",
+      "name": "IZVJEŠTAJ O IMPLEMENTACIJI AKCIONOG PLANA- 2021_2022"
+    },
+    {
+      "key": "1kWqbnzVSqWoPTAeQBlWOiW5OzWGr-Q5R",
+      "name": "IZVJEŠTAJ O IMPLEMENTACIJI AKCIONOG PLANA- 2022_2023"
+    },
+    {
+      "key": "1d7msRS3oUjgyHU0LjIUxGXuj3DBNY_jJ",
+      "name": "BAC- ACTION PLAN for implementing suggestions of Accreditation Committee"
+    },
+    {
+      "key": "1SV8Q327GKz_ma8IQrXHuHvWDfm6KUwNK",
+      "name": "BAC -REPORT ON THE IMPLEMENTATION OF THE ACTION PLAN FOR ADDRESSING THE ACCREDITATION COMMITTEE RECOMMENDATIONS -2020_2021"
+    },
+    {
+      "key": "1MncUsGGr5C5wLSpKaW_aG2oOMOlKw9rQ",
+      "name": "Odluka o usvajanju izvještaja o samoevaluaciji 2019-2024-IBU"
+    },
+    {
+      "key": "1W7e8-TxZnEqhJExuxG6QNF2_dkKwwepI",
+      "name": "Odluka o imenovanju Tima za izradu samoevaluacijskog izvještaja- 2019-2024- IBU"
+    },
+    {
+      "key": "14E1QfbHqYctAb5SQSsXemfQ8lKOu_VSS",
+      "name": "Pravilnik o unutrašnjoj organizaciji i sistematizaciji radnih mjesta",
+      "note": "preuzimanje nije uspjelo: nije PDF (link možda zahtijeva prijavu ili je uklonjen)"
+    },
+    {
+      "key": "1K41L9hrpXE-dd4zq3Tegri_NT15XbwZd",
+      "name": "IBU Strategija 2024-2029"
+    },
+    {
+      "key": "1R7PHOMW4mKrByP1N0_5kOsT08AE9Mpt_",
+      "name": "Pravilnik o kancelarijskom i arhivskom poslovanju IBU"
+    },
+    {
+      "key": "https://ibu-website.fra1.digitaloceanspaces.com/Pravilnik_o_koristenju_konferencijske_dvorane_Kampusa_Internacionalnog_Burch_Univerziteta_17e64a3956.pdf",
+      "name": "Pravilnik o korištenju konferencijske dvorane Kampusa Internacionalnog Burč univerziteta"
+    },
+    {
+      "key": "15hmyw19RwagEvhOXkEcHhCvshplY4KwJ",
+      "name": "Strategija osiguranja kvaliteta- IBU- 2024-2029"
+    },
+    {
+      "key": "1V3oZxAnbtzi1B5DjKLtsK3idwkWSQ8xL",
+      "name": "Pravilnik o sadržaju i načinu vođenja evidencije o radnicima i drugim osobama angažiranim na radu",
+      "note": "preuzimanje nije uspjelo: nije PDF (link možda zahtijeva prijavu ili je uklonjen)"
+    },
+    {
+      "key": "1EL2DEq5fGZIn1Tpcc3PT9Nc39OojZwzQ",
+      "name": "2024- BAC- ACTION PLAN for implementing recommendations of Accreditation Committee"
+    },
+    {
+      "key": "1lItYK4hKm3aDSd8VdEApNfOxh8z4IyrR",
+      "name": "Statut Internacionalnog Burč univerziteta"
+    },
+    {
+      "key": "1LKfMNo90m1gFXuflwv2HQIx2GxRQuP_1",
+      "name": "Politika zaštite i sigurnosti studenata i drugih članova univerzitetske zajednice na Internacionalnom Burč univerzitetu"
+    },
+    {
+      "key": "1sUo3QQYi_hB7Kyzmh9SjE8sGspWwbDbx",
+      "name": "Vodič za podršku i blagostanje studenata",
+      "note": "preuzimanje nije uspjelo: nije PDF (link možda zahtijeva prijavu ili je uklonjen)"
+    },
+    {
+      "key": "1IRVczglH4ldKNcHoUWZKhg-zEEMCbZXw",
+      "name": "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU",
+      "note": "Drive link nije javan (traži IBU prijavu); koristi se lokalna kopija iz chatbot/data (vidi local)"
+    }
+  ],
+  "local": [
+    "chatbot/data/pravilnici/Kurikulum - *.pdf",
+    "chatbot/data/faq_html/Kurikulum - *.html",
+    {
+      "path": "chatbot/data/pravilnici/Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf",
+      "url": "https://drive.google.com/file/d/1IRVczglH4ldKNcHoUWZKhg-zEEMCbZXw/view",
+      "name": "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU"
+    }
+  ],
+  "_init_note": {
+    "created": "2026-11-30T19:54:04+00:00",
+    "local_pdfs_not_found_online": [
+      "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf"
+    ]
+  }
+}

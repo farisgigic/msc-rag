@@ -1,0 +1,47 @@
+# Production-style stack: web app + PostgreSQL + Caddy (automatic HTTPS).
+# Run from the project root:  docker compose -f webapp/docker-compose.yml --env-file webapp/.env up -d --build
+services:
+  web:
+    build:
+      context: ..
+      dockerfile: webapp/Dockerfile
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://pilot:${POSTGRES_PASSWORD}@db:5432/pilot
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    mem_limit: 4g
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: pilot
+      POSTGRES_USER: pilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pilot -d pilot"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:

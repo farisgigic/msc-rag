@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Studenti{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<div class="page-head">
+  <h1>Studenti</h1>
+  <button type="button" class="btn" data-open="dlg-add">Dodaj studenta</button>
+</div>
+{% if msg %}<p class="notice" role="status">{{ msg }}</p>{% endif %}
+{% if err %}<p class="error-box" role="alert">{{ err }}</p>{% endif %}
+
+<form method="get" class="search"><label class="sr-only" for="q">Pretraga</label>
+  <input id="q" name="q" value="{{ q }}" placeholder="email, ime ili participant ID"><button class="btn btn-small">Traži</button></form>
+<div class="table-wrap"><table class="table">
+  <thead><tr><th>Participant</th><th>Email</th><th>Ime</th><th>Uloga</th><th>Status</th><th>Registracija</th><th>Zadnja aktivnost</th>
+    <th>Sesije</th><th>Pitanja</th>{% if settings.scenarios_enabled %}<th>Scenariji</th>{% endif %}<th>Bodovi</th><th>Akcije</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr><td><a href="/admin/students/{{ r.u.id }}">{{ r.u.participant_id }}</a></td><td>{{ r.u.email }}</td><td>{{ r.u.display_name or "" }}</td>
+      <td>{{ r.u.role }}</td>
+      <td>{{ r.u.status }}{% if r.u.google_sub.startswith("pending:") %} <span class="badge badge-muted" title="Dodan ručno; još se nije prijavio">čeka prijavu</span>{% endif %}</td>
+      <td>{{ r.u.created_at.strftime("%Y-%m-%d") }}</td>
+      <td>{{ r.u.last_seen_at.strftime("%Y-%m-%d %H:%M") if r.u.last_seen_at else "" }}</td>
+      <td>{{ r.sessions }}</td><td>{{ r.questions }}</td>{% if settings.scenarios_enabled %}<td>{{ r.done }}/{{ r.assigned }}</td>{% endif %}
+      <td><strong>{{ r.points }}</strong></td>
+      <td class="row-actions">
+        {% if r.u.role != "admin" %}
+        <button type="button" class="btn btn-small btn-secondary js-edit" data-id="{{ r.u.id }}" data-pid="{{ r.u.participant_id }}"
+          data-email="{{ r.u.email }}" data-name="{{ r.u.display_name or '' }}" data-status="{{ r.u.status }}" data-points="{{ r.points }}">Uredi</button>
+        <button type="button" class="btn btn-small btn-danger js-delete" data-id="{{ r.u.id }}" data-pid="{{ r.u.participant_id }}"
+          data-email="{{ r.u.email }}" data-points="{{ r.points }}" data-questions="{{ r.questions }}">Obriši</button>
+        {% else %}<span class="muted small">administrator</span>{% endif %}
+      </td></tr>
+  {% else %}<tr><td colspan="12">Nema rezultata.</td></tr>{% endfor %}
+  </tbody>
+</table></div>
+
+{# ── Add student ── #}
+<dialog id="dlg-add" class="modal" aria-labelledby="dlg-add-title">
+  <form method="post" action="/admin/students/new" class="stack">
+    <h2 id="dlg-add-title">Dodaj studenta</h2>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Email <input name="email" type="email" required placeholder="ime.prezime@{{ settings.allowed_student_domain }}"></label>
+    <label>Ime (neobavezno) <input name="display_name" type="text" maxlength="200"></label>
+    <p class="small muted">Student se prijavljuje svojim Google računom; nalog se poveže pri prvoj prijavi. Saglasnost daje sam.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" data-close>Odustani</button>
+      <button type="submit" class="btn">Dodaj</button>
+    </div>
+  </form>
+</dialog>
+
+{# ── Edit student (filled by admin.js) ── #}
+<dialog id="dlg-edit" class="modal" aria-labelledby="dlg-edit-title">
+  <form method="post" class="stack" id="form-edit">
+    <h2 id="dlg-edit-title">Uredi studenta <span data-field="pid"></span></h2>
+    <p class="muted small" data-field="email"></p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Ime <input name="display_name" type="text" maxlength="200"></label>
+    <label>Status
+      <select name="status">{% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}</select>
+    </label>
+    <label>Ukupno bodova <input name="points_total" type="number" step="1"></label>
+    <label>Razlog promjene bodova <input name="note" type="text" maxlength="300" placeholder="obavezno ako mijenjate bodove"></label>
+    <p class="small muted">Bodovi se ne prepisuju: razlika se upisuje kao korekcija s razlogom i vidi se u historiji bodova.
+      Status „blocked“ odmah odjavljuje studenta.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" data-close>Odustani</button>
+      <button type="submit" class="btn">Sačuvaj</button>
+    </div>
+  </form>
+</dialog>
+
+{# ── Delete student (filled by admin.js) ── #}
+<dialog id="dlg-delete" class="modal modal-danger" aria-labelledby="dlg-delete-title">
+  <form method="post" class="stack" id="form-delete">
+    <h2 id="dlg-delete-title">Obriši studenta <span data-field="pid"></span>?</h2>
+    <p><strong data-field="email"></strong> će biti trajno obrisan zajedno sa svim bodovima (<span data-field="points"></span>),
+      pitanjima (<span data-field="questions"></span>), ocjenama, sesijama i upitnikom. Ovo se ne može vratiti.</p>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label>Za potvrdu upišite participant ID (<code data-field="pid"></code>)
+      <input name="confirm" type="text" required autocomplete="off"></label>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" data-close>Odustani</button>
+      <button type="submit" class="btn btn-danger">Obriši trajno</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="/static/js/admin.js" defer></script>{% endblock %}

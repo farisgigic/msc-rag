@@ -1,0 +1,17 @@
+napraviti web aplikaciju da studenti testiraju
+ubaciti studentski email
+cim
+
+
+
+
+najbitnije da ocijenimo da li je odgovor tacan ili netacan 
+da dobijem dataset i bazu podataka i napraviti golden standard dataset  
+
+ocjena ne treba (obrisati)
+dovoljno je da li je odgovor tacan i npr nesto u tom smislu
+napraviti da se moze pratiti bodovi na aktivnosti 20pitanja po bod itd
+
+
+deploy amazon pogledati ec2 instanca lambda
+traje godinu dana 

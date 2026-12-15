@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Greške i aktivnost{% endblock %}
+{% block content %}
+{% include "admin/_nav.html" %}
+<h1>Greške i aktivnost</h1>
+<h2>Greške modela (zadnjih 100)</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Vrijeme</th><th>Interakcija</th><th>Greška</th></tr></thead>
+<tbody>{% for i in errs %}<tr><td>{{ i.created_at.strftime("%Y-%m-%d %H:%M") }}</td><td><code>{{ i.id }}</code></td><td>{{ i.error }}</td></tr>{% else %}<tr><td colspan="3">Nema grešaka.</td></tr>{% endfor %}</tbody></table></div>
+<h2>Odbijene prijave</h2>
+<table class="table"><thead><tr><th>Razlog</th><th>Domena</th><th>Broj</th></tr></thead>
+<tbody>{% for r, d, n in fails %}<tr><td>{{ r }}</td><td>{{ d or "—" }}</td><td>{{ n }}</td></tr>{% else %}<tr><td colspan="3">Nema.</td></tr>{% endfor %}</tbody></table>
+<h2>Audit log (zadnjih 100)</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Vrijeme</th><th>Radnja</th><th>Detalji</th></tr></thead>
+<tbody>{% for a in log %}<tr><td>{{ a.created_at.strftime("%Y-%m-%d %H:%M") }}</td><td>{{ a.action }}</td><td><code>{{ a.details or "" }}</code></td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

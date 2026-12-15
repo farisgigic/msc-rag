@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% if csrf_token %}<meta name="csrf-token" content="{{ csrf_token }}">{% endif %}
+  <title>{% block title %}IBU Study Assistant{% endblock %} · istraživački prototip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500&display=swap">
+  <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Preskoči na sadržaj</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>IBU Study Assistant</strong><small>istraživački prototip · prijedlog 2: izvori sa ibu.edu.ba</small></span>
+      </a>
+      <nav class="nav" aria-label="Glavna navigacija">
+        {% if user %}
+          {% if user.role == "admin" %}
+            <a href="/admin">Administracija</a>
+            <a href="/chat">Test chat</a>
+          {% else %}
+            <a href="/dashboard">Početna</a>
+            <a href="/chat">Chat</a>
+          {% endif %}
+          <form method="post" action="/auth/logout" class="inline">
+            <button class="link-btn" type="submit">Odjava</button>
+          </form>
+        {% else %}
+          <a href="/privacy">Privatnost</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  {% if settings.app_env != "production" %}
+  <div class="env-banner">Razvojno okruženje ({{ settings.app_env }}){% if not settings.consent_approved %} · tekst saglasnosti još nije odobren{% endif %}</div>
+  {% endif %}
+  <main id="main" class="wrap {% block main_class %}{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <p>Istraživački prototip (magistarski rad, IBU) — nije zvanični IBU servis. Za službene informacije javi se Studentskoj službi.
+        · <a href="/privacy">Privatnost</a></p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

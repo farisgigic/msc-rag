@@ -1,0 +1,218 @@
+"""
+Adapter between the web app and the existing RAG pipeline (roadmap Section 5.2).
+
+chatbot/rag_engine.py is imported unchanged. One RAGEngine is created per pilot configuration,
+warmed up at startup, and called from FastAPI's thread pool (sync endpoints).
+"""
+
+import os
+import sys
+import time
+import unicodedata
+from dataclasses import dataclass, field
+from typing import Protocol
+
+from sqlalchemy.orm import Session
+
+from webapp.config import CHATBOT_DIR, Settings
+from webapp.models import SystemConfig
+from webapp.research import is_refusal, is_relevant, kb_fingerprint, rank_metrics, short_hash
+
+# Second-pass prompt for uncertain answers (roadmap extension, 24 Nov 2026)
+UNCERTAIN_PROMPT = """Ti si AI asistent Internacionalnog Burch Univerziteta (IBU). U priloženom kontekstu iz zvaničnih
+dokumenata nema direktnog odgovora na pitanje studenta. Tvoj zadatak je da, ako je moguće, daš NAJBOLJU PROCJENU.
+
+PRAVILA:
+1. Koristi ISKLJUČIVO informacije iz priloženog konteksta. Ne koristi opće znanje i ne pretpostavljaj ništa izvan konteksta.
+2. Procjenu daj samo ako kontekst sadrži usko povezane informacije (npr. isto pravilo za drugi ciklus studija, opći princip
+   ili srodnu proceduru). Za svaku tvrdnju navedi iz kojeg dokumenta potiče.
+3. Objasni u jednoj rečenici zašto je to samo procjena (npr. „pravilo je navedeno za drugi ciklus, ne za prvi“).
+4. Nikad ne navodi brojeve, rokove, iznose, kontakte ili procedure koji nisu doslovno u kontekstu.
+5. Ako kontekst ne sadrži ništa što je povezano s pitanjem, odgovori samo: NEMA_POVEZANIH_INFORMACIJA
+6. Odgovaraj kratko, na istom jeziku na kojem je postavljeno pitanje.
+"""
+NO_RELATED_INFO = "NEMA_POVEZANIH_INFORMACIJA"
+UNCERTAIN_NOTE = ("> ⚠️ **Nesiguran odgovor (procjena).** U dokumentima nema direktnog odgovora na ovo pitanje. "
+                  "Ovo je procjena na osnovu srodnih pravila i može biti netačna — za sigurnu informaciju obratite se "
+                  "Studentskoj službi (studentskasluzba@ibu.edu.ba).\n\n")
+
+USER_ERROR_MESSAGE = ("Došlo je do greške pri generisanju odgovora. Pokušajte ponovo za nekoliko "
+                      "trenutaka. Ako se greška ponavlja, kontaktirajte istraživača.")
+
+
+@dataclass
+class ChatOutcome:
+    """Everything the web layer stores about one answered question."""
+    answer: str
+    fields: dict                                   # columns for Interaction
+    retrievals: list[dict] = field(default_factory=list)
+    sources: list[str] = field(default_factory=list)
+
+
+class ChatBackend(Protocol):
+    def config_values(self) -> dict: ...
+    def answer(self, question: str, ground_truth: dict | None) -> ChatOutcome: ...
+
+
+class RagChatBackend:
+    """Wraps RAGEngine for one frozen configuration."""
+
+    def __init__(self, settings: Settings):
+        # rag_engine reads these at import time and imports its siblings as top-level modules.
+        # Absolute paths first, so a relative CHROMA_PATH in chatbot/.env cannot point elsewhere.
+        os.environ["CHROMA_PATH"] = settings.chroma_path
+        os.environ["PARENT_STORE_PATH"] = settings.parent_store_path
+        # API keys live in chatbot/.env. rag_engine's own load_dotenv() finds that file only when the
+        # process was started in a particular way, so load it explicitly (never overriding set variables).
+        from dotenv import load_dotenv
+        load_dotenv(CHATBOT_DIR / ".env", override=False)
+        if str(CHATBOT_DIR) not in sys.path:
+            sys.path.insert(0, str(CHATBOT_DIR))
+        import rag_engine  # noqa: E402  (chatbot/rag_engine.py, unchanged)
+
+        self._rag = rag_engine
+        self.settings = settings
+        self.engine = rag_engine.RAGEngine(
+            model=settings.pilot_model, rag_type=settings.pilot_rag_type, alpha=settings.pilot_alpha,
+            use_query_correction=settings.pilot_query_correction,
+        )
+
+    def warm_up(self) -> None:
+        """Initialise lazily created members before concurrent requests arrive (no LLM call)."""
+        self.engine.correct_and_retrieve("Kako prijaviti ispit?")
+        self.engine._get_llm()  # creates the LangChain client only; no tokens are spent
+
+    def config_values(self) -> dict:
+        e = self.engine
+        return {
+            "model_key": e.model,
+            "model_name": self._rag.MODEL_NAMES[e.model],
+            "rag_type": e.rag_type,
+            "alpha": float(e.alpha),
+            "top_k": int(e.top_k),
+            "similarity_threshold": float(e.similarity_threshold),
+            "query_correction": bool(e.use_query_correction),
+            "uncertain_answers": bool(self.settings.pilot_uncertain_answers),
+            "prompt_version": short_hash(self._rag.SYSTEM_PROMPT + (UNCERTAIN_PROMPT if self.settings.pilot_uncertain_answers else "")),
+            # parent_docs_store holds every chunk's text and metadata and is written only by ingest.py.
+            # chroma_db is not hashed: ChromaDB rewrites its files whenever it opens them.
+            "kb_version": kb_fingerprint(self.settings.parent_store_path),
+        }
+
+    def answer(self, question: str, ground_truth: dict | None) -> ChatOutcome:
+        relevance, docs = None, None
+        if (ground_truth and ground_truth.get("answerable")) or self.settings.pilot_uncertain_answers:
+            # Retrieval is deterministic: this is the same ranked list that query() will use
+            docs, _, _ = self.engine.correct_and_retrieve(question)
+            pre_ids = [self._rag.doc_key(d) for d, _ in docs]
+            if ground_truth and ground_truth.get("answerable"):
+                relevance = [is_relevant(d, ground_truth) for d, _ in docs]
+        result = self.engine.query(question)
+        if docs is not None and pre_ids != result.retrieved_ids:
+            relevance, docs = None, None  # should not happen; never use a different list
+        outcome = outcome_from_result(result, relevance)
+        if (self.settings.pilot_uncertain_answers and outcome.fields["refused"] and not result.error and docs):
+            self._uncertain_pass(question, docs, outcome)
+        return outcome
+
+    def _uncertain_pass(self, question: str, docs: list, outcome: ChatOutcome) -> None:
+        """Second, clearly labelled best-effort answer from the same retrieved context."""
+        from langchain_core.messages import HumanMessage, SystemMessage
+
+        messages = [SystemMessage(content=UNCERTAIN_PROMPT),
+                    HumanMessage(content=f"Kontekst:\n{self.engine.build_context(docs)}\n\nPitanje studenta: {question}")]
+        start = time.time()
+        try:
+            response = self.engine._invoke_with_timeout(messages)  # same hard timeout as the main call
+        except Exception as exc:
+            outcome.fields["extra_error"] = f"{type(exc).__name__}: {exc}"[:300]
+            outcome.fields["extra_time_s"] = round(time.time() - start, 3)
+            return
+        apply_uncertain_response(outcome, response, round(time.time() - start, 3))
+
+
+def _response_text(response) -> str:
+    content = response.content
+    if isinstance(content, list):  # thinking models return parts; keep the text parts only
+        content = "".join(p.get("text", "") if isinstance(p, dict) else str(p) for p in content
+                          if not isinstance(p, dict) or p.get("type", "text") == "text")
+    return str(content).strip()
+
+
+def apply_uncertain_response(outcome: ChatOutcome, response, elapsed: float) -> None:
+    """Record the second pass and, if it found related information, show it as a labelled estimate."""
+    usage = getattr(response, "usage_metadata", None) or {}
+    text = _response_text(response)
+    outcome.fields.update(extra_prompt_tokens=usage.get("input_tokens"), extra_completion_tokens=usage.get("output_tokens"),
+                          extra_time_s=elapsed, latency_s=round((outcome.fields.get("latency_s") or 0) + elapsed, 3))
+    if not text or NO_RELATED_INFO in text or is_refusal(text):
+        return  # nothing related in the context: the refusal stands
+    outcome.fields.update(initial_answer=outcome.fields["answer"], answer=text, uncertain=True, refused=False)
+    outcome.answer = UNCERTAIN_NOTE + text
+    outcome.sources = sorted({_pretty_source(r["doc_key"]) for r in outcome.retrievals})
+
+
+def outcome_from_result(result, relevance: list[bool] | None) -> ChatOutcome:
+    answer = USER_ERROR_MESSAGE if result.error else result.answer
+    fields = {
+        "corrected_query": result.corrected_query,
+        "query_corrections": [list(p) for p in result.query_corrections],
+        "answer": result.answer,               # stored as produced, including engine error text
+        "fallback_used": result.fallback_used,
+        "refused": is_refusal(result.answer) or result.fallback_used,
+        "initial_refused": is_refusal(result.answer) or result.fallback_used,
+        "uncertain": False,
+        "retrieved_chunks": result.retrieved_chunks,
+        "top_score": result.top_similarity_score,
+        "latency_s": result.response_time,
+        "retrieval_time_s": result.retrieval_time,
+        "generation_time_s": result.generation_time,
+        "prompt_tokens": result.prompt_tokens,
+        "completion_tokens": result.completion_tokens,
+        "token_source": result.token_source,
+        "tokens_per_second": result.tokens_per_second,
+        "error": result.error or None,
+    }
+    if relevance is not None:
+        fields.update(rank_metrics(relevance))
+    retrievals = []
+    for rank, (doc_id, src) in enumerate(zip(result.retrieved_ids, result.source_documents), 1):
+        retrievals.append({
+            "rank": rank, "doc_key": doc_id, "source": src.get("source"), "score": src.get("score"),
+            "is_relevant": relevance[rank - 1] if relevance is not None and rank <= len(relevance) else None,
+        })
+    # A refusal must not look like it was based on the listed documents
+    sources = [] if fields["refused"] or result.error else sorted({_pretty_source(r["doc_key"]) for r in retrievals})
+    return ChatOutcome(answer=answer, fields=fields, retrievals=retrievals, sources=sources)
+
+
+def _pretty_source(doc_key: str) -> str:
+    """'Pravila studiranja za prvi ciklus.pdf#p5' → 'Pravila studiranja za prvi ciklus, str. 6'."""
+    name, _, page = unicodedata.normalize("NFC", doc_key).partition("#p")
+    name = name.removesuffix(".pdf")
+    return f"{name}, str. {int(page) + 1}" if page.isdigit() else name
+
+
+def resolve_config_id(requested: str, values: dict) -> str:
+    """'auto' → e.g. 'naive-a050-groq-fc-kb544029' (changes whenever the knowledge base changes)."""
+    if requested and requested != "auto":
+        return requested
+    fc = "fc" if values["query_correction"] else "nofc"
+    unc = "-unc" if values.get("uncertain_answers") else ""
+    return f'{values["rag_type"]}-a{round(values["alpha"] * 100):03d}-{values["model_key"]}-{fc}{unc}-kb{values["kb_version"][:6]}'
+
+
+def sync_system_config(db: Session, config_id: str, values: dict) -> SystemConfig:
+    """Insert the pilot configuration, or verify it is unchanged. A silent change would mix data."""
+    row = db.get(SystemConfig, config_id)
+    if row is None:
+        row = SystemConfig(id=config_id, **values)
+        db.add(row)
+        db.commit()
+        return row
+    changed = {k: (getattr(row, k), v) for k, v in values.items() if getattr(row, k) != v}
+    if changed:
+        raise RuntimeError(
+            f"Configuration '{config_id}' already exists with different values {changed}. "
+            "Use a new PILOT_CONFIG_ID so data from the two configurations stay separate.")
+    return row

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Saglasnost") }}{% endblock %}
+{% block content %}
+<article class="prose">
+  {% include "_consent_text_en.html" if lang == "en" else "_consent_text.html" %}
+  <form method="post" action="/consent" class="consent-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <p>{{ _("Prijavljeni ste kao") }} <strong>{{ user.email }}</strong>.</p>
+    <div class="actions">
+      <button class="btn" name="decision" value="accept" type="submit">{{ _("Pročitao/la sam i pristajem da učestvujem") }}</button>
+      <button class="btn btn-secondary" name="decision" value="decline" type="submit">{{ _("Ne pristajem") }}</button>
+    </div>
+  </form>
+</article>
+{% endblock %}

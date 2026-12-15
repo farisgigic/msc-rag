@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}{{ "Scenarij" if scenario else "Chat" }}{% endblock %}
+{% block main_class %}chat-main{% endblock %}
+{% block content %}
+<div class="chat-layout">
+  <aside class="chat-side">
+    {% if scenario %}
+      <p class="eyebrow">Scenarij</p>
+      <div class="task-card">
+        <p>{{ scenario.task_text }}</p>
+      </div>
+      <p class="muted small">Napišite pitanje svojim riječima. Scenarij je završen kad ocijenite odgovor.</p>
+      {% if assignment.completed_at %}<p class="badge">Završen</p>{% endif %}
+    {% else %}
+      <p class="eyebrow">Kako pitati</p>
+      <ul class="tips">
+        <li><strong>Pravila, ispiti, stipendije</strong> → na bosanskom</li>
+        <li><strong>Predmeti i semestri</strong> → na engleskom, puni naziv programa</li>
+        <li>Jedno pitanje, punom rečenicom</li>
+      </ul>
+      <p class="eyebrow">Probaj</p>
+      <div class="examples">
+        <button type="button" class="example">Koliko puta mogu izaći na isti ispit?</button>
+        <button type="button" class="example">Kako dobiti stipendiju?</button>
+        <button type="button" class="example">What courses are in the first semester of Information Technology?</button>
+      </div>
+      <p class="muted small">Ne upisuj lične podatke.</p>
+    {% endif %}
+    <a class="link" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">← Početna</a>
+  </aside>
+
+  <section class="chat" aria-label="Razgovor">
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="msg msg-bot"><p>Zdravo! Pitaj me nešto o studiranju na IBU ili klikni na jedan od primjera. Nakon odgovora ga ocijeni. 🙂</p></div>
+    </div>
+    <form id="chat-form" class="composer" autocomplete="off"
+          data-scenario="{{ scenario.id if scenario else '' }}" data-max="{{ settings.max_question_chars }}">
+      <label for="question" class="sr-only">Vaše pitanje</label>
+      <textarea id="question" name="question" rows="2" maxlength="{{ settings.max_question_chars }}"
+                placeholder="Napiši pitanje…" required></textarea>
+      <button class="btn" type="submit" id="send">Pošalji</button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+  </section>
+</div>
+
+<template id="feedback-template">
+  <form class="feedback">
+    <fieldset>
+      <legend>Ocijeni odgovor</legend>
+      <p class="fb-q">Da li si dobio/la odgovor na svoje pitanje?</p>
+      <div class="chips">
+        <label><input type="radio" name="resolved" value="yes" required><b>Da</b></label>
+        <label><input type="radio" name="resolved" value="partly" required><b>Djelimično</b></label>
+        <label><input type="radio" name="resolved" value="no" required><b>Ne</b></label>
+      </div>
+      <p class="fb-q">Da li je odgovor tačan?</p>
+      <div class="chips">
+        <label><input type="radio" name="correct" value="yes" required><b>Da</b></label>
+        <label><input type="radio" name="correct" value="partly" required><b>Djelimično</b></label>
+        <label><input type="radio" name="correct" value="no" required><b>Ne</b></label>
+        <label><input type="radio" name="correct" value="dont_know" required><b>Ne znam</b></label>
+      </div>
+      <div class="fb-issues" hidden>
+        <p class="fb-q">Šta nije u redu? <span class="muted">(može više)</span></p>
+        <div class="chips">
+        <label><input type="checkbox" name="issues" value="wrong_info"><b>Pogrešna informacija</b></label>
+        <label><input type="checkbox" name="issues" value="incomplete"><b>Nepotpun odgovor</b></label>
+        <label><input type="checkbox" name="issues" value="off_topic"><b>Odgovor na drugu temu</b></label>
+        <label><input type="checkbox" name="issues" value="false_refusal"><b>Kaže da ne zna, a informacija postoji</b></label>
+        <label><input type="checkbox" name="issues" value="unclear"><b>Nejasno napisano</b></label>
+        </div>
+      </div>
+      <p class="fb-q">Da nema asistenta, gdje bi potražio/la ovaj odgovor?</p>
+      <div class="chips">
+        <label><input type="radio" name="alternative" value="student_services" required><b>Studentska služba</b></label>
+        <label><input type="radio" name="alternative" value="professor" required><b>Profesor</b></label>
+        <label><input type="radio" name="alternative" value="website_docs" required><b>Web stranica / pravilnik</b></label>
+        <label><input type="radio" name="alternative" value="colleague" required><b>Kolega</b></label>
+        <label><input type="radio" name="alternative" value="none" required><b>Ne bih tražio/la</b></label>
+      </div>
+      <details class="fb-comment"><summary>Dodaj komentar</summary>
+        <textarea name="comment" rows="2" maxlength="2000" aria-label="Komentar"></textarea></details>
+      <button class="btn btn-small" type="submit">Pošalji ocjenu</button>
+    </fieldset>
+  </form>
+</template>
+{% endblock %}
+{% block scripts %}<script src="/static/js/chat.js" defer></script>{% endblock %}

@@ -1,0 +1,23 @@
+PYTHONHASHSEED=0 chatbot/venv/bin/uvicorn webapp.main:app --port 8000 --reload --reload-dir webapp 
+
+PYTHONHASHSEED=0 chatbot/venv/bin/uvicorn webapp1.main:app --port 8001 --reload --reload-dir webapp1
+
+
+Šta ostaje
+
+Tvoje, po prioritetu:
+1. Probati aplikaciju s nekoliko svojih pitanja, uključujući follow-up ("A za master?") i jedno na engleskom.
+2. Commit kad pregledaš izmjene (git status, git diff). Necommitano je sve od sinoć.
+3. Ručna provjera nacrta pitanja: 26 u eval_questions_kurikulumi_DRAFT.json i 53 u eval_questions_v2_DRAFT.json. Dok to ne uradiš, brojke na proširenom skupu i prag 0,016 počivaju na neprovjerenim pitanjima. Sumnjiva mjesta su popisana u NEXT_STEPS.md.
+4. Odluke:
+   - H01/H12/U08 (data/eval_overrides_fullkb.json);
+   - koji Google ključ koristiti (sada se koristi GOOGLE_API_KEY);
+   - smiju li PDF-ovi biti javni.
+5. Ljudska ocjena ~60 odgovora, kad generisanje bude gotovo.
+6. Push na GitHub.
+
+Moje, kad kažeš (komande su u NEXT_STEPS.md):
+1. Generisanje na Groq-u ispočetka (~1,5 h, treba internet). Daje brojke o tačnosti, citatima i odbijanju za rad.
+2. Slijepi sheet za tvoju ocjenu, nakon generisanja.
+3. Nakon tvoje provjere nacrta: ponoviti eval na proširenom skupu i kalibraciju praga.
+4. Zamrznuti finalni indeks kb_v2 s kontrolnim sumama i obrisati odbijeni kb_v3 (~550 MB).

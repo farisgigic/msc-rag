@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">{{ _("Za IBU studente") }}</p>
+    <h1>{{ _("Pitaj sve o studiranju na IBU") }}</h1>
+    <p class="lead">{{ _("Ispiti, stipendije, biblioteka, predmeti po semestrima — asistent odgovara iz zvaničnih IBU dokumenata.") }}</p>
+    {% if request.query_params.get("declined") %}
+      <p class="notice">{{ _("Niste dali saglasnost, pa niste uključeni u istraživanje. Hvala na interesu.") }}</p>
+    {% endif %}
+    {% if user %}
+      <a class="btn" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">{{ _("Nastavi") }}</a>
+    {% else %}
+      <a class="btn" href="/auth/login">{{ _("Prijava studentskim Google računom") }}</a>
+      <p class="hint">{{ _("Samo @{domain} računi.").format(domain=settings.allowed_student_domain) }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="steps">
+  <h2>{{ _("Tri koraka") }}</h2>
+  <ol class="step-list">
+    <li><strong>{{ _("Prijavi se") }}</strong><span>{{ _("Studentskim Google računom.") }}</span></li>
+    <li><strong>{{ _("Pitaj") }}</strong><span>{{ _("Svojim riječima, kao da pitaš kolegu.") }}</span></li>
+    <li><strong>{{ _("Ocijeni") }}</strong><span>{{ _("Reci nam da li je odgovor pomogao.") }}</span></li>
+  </ol>
+</section>
+
+<section class="cards">
+  <article class="card">
+    <h3>🇧🇦 {{ _("Pravila studiranja") }}</h3>
+    <p>{{ _("Pitaj") }} <strong>{{ _("na bosanskom") }}</strong>.</p>
+  </article>
+  <article class="card">
+    <h3>🇬🇧 {{ _("Predmeti i semestri") }}</h3>
+    <p>{{ _("Pitaj") }} <strong>{{ _("na engleskom") }}</strong>.</p>
+  </article>
+  <article class="card">
+    <h3>🔒 {{ _("Privatnost") }}</h3>
+    <p>{{ _("Podaci se čuvaju pod pseudonimom.") }} <a href="/privacy">{{ _("Detalji") }}</a></p>
+  </article>
+</section>
+{% endblock %}
