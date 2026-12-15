@@ -1,0 +1,174 @@
+Ignoring wrong pointing object 21 0 (offset 0)
+=======================================================
+  IBU Chatbot — ChromaDB + BM25 Ingestion
+=======================================================
+  Chunking: structural | BM25: stemmed | Embedding: BAAI/bge-m3
+
+[1/3] FAQ JSON preskočen (nije provjeren; uključi sa --include-faq)
+
+[2/3] PDF + HTML (strukturni chunking): data
+  Učitano 5 stranica iz 13 Etički kodeks studenata Internacionalnog Burč univerziteta.pdf
+  Učitano 4 stranica iz 19 Pravilnik o demonstraturi i demonstratorima.pdf
+  Učitano 10 stranica iz 22 Pravilnik o radu laboratorija za genetiku i bioinžinjering.pdf
+  Učitano 12 stranica iz ANTI-BULLYING, ANTI-HARASSMENT, AND ANTI-ABUSIVE BEHAVIOR POLICY_IBU (1).pdf
+  Učitano 98 stranica iz IBU TEACHING  PRACTICES.pdf
+  Učitano 13 stranica iz IBU_Studentski_vodic_61ce6fbfba.pdf
+  Učitano 201 stranica iz Kurikulum - Architecture (drugi ciklus).pdf
+  Učitano 176 stranica iz Kurikulum - Architecture (prvi ciklus).pdf
+  Učitano 133 stranica iz Kurikulum - Civil Engineering (drugi ciklus).pdf
+  Učitano 177 stranica iz Kurikulum - Civil Engineering (prvi ciklus).pdf
+  Učitano 237 stranica iz Kurikulum - Dentistry (integrisani studij).pdf
+  Učitano 153 stranica iz Kurikulum - Digital Communications and Public Relations (prvi ciklus).pdf
+  Učitano 106 stranica iz Kurikulum - Economics and Finance (prvi ciklus).pdf
+  Učitano 100 stranica iz Kurikulum - Electrical and Electronics Engineering (drugi ciklus).pdf
+  Učitano 128 stranica iz Kurikulum - Electrical and Electronics Engineering (prvi ciklus).pdf
+  Učitano 141 stranica iz Kurikulum - Film and Video Production (prvi ciklus).pdf
+  Učitano 105 stranica iz Kurikulum - Genetics and Bioengineering (drugi ciklus).pdf
+  Učitano 125 stranica iz Kurikulum - Genetics and Bioengineering (prvi ciklus).pdf
+  Učitano 69 stranica iz Kurikulum - Graphic Design and Multimedia (drugi ciklus).pdf
+  Učitano 97 stranica iz Kurikulum - Graphic Design and Multimedia (prvi ciklus).pdf
+  Učitano 107 stranica iz Kurikulum - Information Technology (drugi ciklus).pdf
+  Učitano 123 stranica iz Kurikulum - Information Technology (prvi ciklus).pdf
+  Učitano 78 stranica iz Kurikulum - International Relations and European Studies (drugi ciklus).pdf
+  Učitano 85 stranica iz Kurikulum - International Relations and European Studies (prvi ciklus).pdf
+  Učitano 103 stranica iz Kurikulum - Management (drugi ciklus).pdf
+  Učitano 113 stranica iz Kurikulum - Management (prvi ciklus).pdf
+  Učitano 9 stranica iz PRAVILNIK O PRIZNAVANJU REZULTATA NEFORMALNOG OBRAZOVANJA I PROCESA INFORMALNOG UČENJA NA VISOKOŠKOLSKOJ USTANOVI INTERNACIONALNI BURČ UNIVERZITET.pdf
+  Učitano 16 stranica iz Pravila studiranja za drugi ciklus.pdf
+  Učitano 22 stranica iz Pravila studiranja za prvi ciklus.pdf
+  Učitano 17 stranica iz Pravila studiranja za treći ciklus.pdf
+  Učitano 21 stranica iz Pravilnik o biblioteci i bibliotečkoj djelatnosti_IBU.pdf
+  Učitano 19 stranica iz Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU - 29.09.2025. - Google Docs.pdf
+  Učitano 19 stranica iz Pravilnik o izboru u akademska zvanja- IBU  update pdf.pdf
+  Učitano 12 stranica iz Pravilnik o izdavačkoj djelatnosti_Rulebook.pdf
+  Učitano 7 stranica iz Pravilnik o pokretanju, promjenama i evaluaciji studijskih programa.pdf
+  Učitano 10 stranica iz Pravilnik o priznavanju inostranih visokoškolskih kvalifikacija.pdf
+  Učitano 16 stranica iz Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet.pdf
+  Učitano 6 stranica iz Pravilnik o provođenju postupka samoevaluacije -IBU.pdf
+  Učitano 8 stranica iz Pravilnik o radu studentskih klubova.pdf
+  Učitano 14 stranica iz Pravilnik o stipendiranju studenata IBU - 29.09.2025..pdf
+  Učitano 6 stranica iz Pravilnik o studentskoj evaluaciji kvaliteta nastave -IBU.pdf
+  Učitano 6 stranica iz Pravilnik o upotrebi elektronskog potpisa na visokoškolskoj ustanovi Internacionalni Burč univerzitet.pdf
+  Učitano 6 stranica iz Pravilnik o upravljanju informacijama na web stranici i društvenim mrežama.pdf
+  Učitano 13 stranica iz Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata.pdf
+
+Kreiram embeddings: BAAI/bge-m3
+
+[ibu_naive] 6344 chunkova — embedding...
+  keš embeddinga: 3898/6344 chunkova ima identičan tekst u ./kb_v2/chroma
+  256/6344 (6s)
+  512/6344 (19s)
+  768/6344 (37s)
+  1024/6344 (52s)
+  1280/6344 (76s)
+  1536/6344 (95s)
+  1792/6344 (120s)
+  2048/6344 (130s)
+  2304/6344 (137s)
+  2560/6344 (158s)
+  2816/6344 (168s)
+  3072/6344 (177s)
+  3328/6344 (200s)
+  3584/6344 (208s)
+  3840/6344 (220s)
+  4096/6344 (231s)
+  4352/6344 (253s)
+  4608/6344 (271s)
+  4864/6344 (285s)
+  5120/6344 (299s)
+  5376/6344 (315s)
+  5632/6344 (326s)
+  5888/6344 (344s)
+  6144/6344 (352s)
+  6344/6344 (356s)
+  ChromaDB kolekcija 'ibu_naive' kreirana (356s).
+
+[ibu_child] 20380 chunkova — embedding...
+  keš embeddinga: 13340/20380 chunkova ima identičan tekst u ./kb_v2/chroma
+  256/20380 (359s)
+  512/20380 (359s)
+  768/20380 (359s)
+  1024/20380 (360s)
+  1280/20380 (360s)
+  1536/20380 (370s)
+  1792/20380 (380s)
+  2048/20380 (389s)
+  2304/20380 (397s)
+  2560/20380 (405s)
+  2816/20380 (408s)
+  3072/20380 (414s)
+  3328/20380 (419s)
+  3584/20380 (428s)
+  3840/20380 (435s)
+  4096/20380 (445s)
+  4352/20380 (453s)
+  4608/20380 (459s)
+  4864/20380 (462s)
+  5120/20380 (467s)
+  5376/20380 (476s)
+  5632/20380 (487s)
+  5888/20380 (493s)
+  6144/20380 (503s)
+  6400/20380 (505s)
+  6656/20380 (508s)
+  6912/20380 (508s)
+  7168/20380 (513s)
+  7424/20380 (522s)
+  7680/20380 (525s)
+  7936/20380 (531s)
+  8192/20380 (540s)
+  8448/20380 (543s)
+  8704/20380 (547s)
+  8960/20380 (550s)
+  9216/20380 (552s)
+  9472/20380 (554s)
+  9728/20380 (557s)
+  9984/20380 (558s)
+  10240/20380 (561s)
+  10496/20380 (570s)
+  10752/20380 (579s)
+  11008/20380 (584s)
+  11264/20380 (586s)
+  11520/20380 (587s)
+  11776/20380 (589s)
+  12032/20380 (591s)
+  12288/20380 (594s)
+  12544/20380 (596s)
+  12800/20380 (602s)
+  13056/20380 (605s)
+  13312/20380 (610s)
+  13568/20380 (612s)
+  13824/20380 (616s)
+  14080/20380 (623s)
+  14336/20380 (630s)
+  14592/20380 (633s)
+  14848/20380 (636s)
+  15104/20380 (640s)
+  15360/20380 (651s)
+  15616/20380 (657s)
+  15872/20380 (662s)
+  16128/20380 (665s)
+  16384/20380 (668s)
+  16640/20380 (671s)
+  16896/20380 (675s)
+  17152/20380 (683s)
+  17408/20380 (689s)
+  17664/20380 (690s)
+  17920/20380 (693s)
+  18176/20380 (694s)
+  18432/20380 (697s)
+  18688/20380 (701s)
+  18944/20380 (707s)
+  19200/20380 (716s)
+  19456/20380 (718s)
+  19712/20380 (719s)
+  19968/20380 (723s)
+  20224/20380 (726s)
+  20380/20380 (726s)
+  ChromaDB kolekcija 'ibu_child' kreirana (726s).
+  BM25 indeksi i 3957 parent dokumenata sačuvani.
+
+  Ukupno vrijeme indeksiranja: 731.7s
+
+ Ingestion završen! Pokreni chatbot s: python app.py
+=======================================================

@@ -10,12 +10,13 @@ Pokretanje:
 """
 
 import argparse
+import re
 import uuid
 
 from dotenv import load_dotenv
 
 from logger import InteractionLogger
-from rag_engine import RAGEngine
+from rag_engine import REFUSAL_RE, RAGEngine
 
 load_dotenv()
 
@@ -66,7 +67,7 @@ def run_cli(user_group: str = "test_group_b"):
         result = engine.query(question)
 
         print(f"Chatbot: {result.answer}")
-        if result.source_documents and not result.fallback_used:
+        if result.source_documents and not result.fallback_used and not re.search(REFUSAL_RE, result.answer, re.I):
             print("\n  Izvori:")
             for i, d in enumerate(result.source_documents, 1):
                 print(f"   [{i}] {d.get('label') or d['source']}")

@@ -19,6 +19,7 @@ import json
 import os
 import threading
 import pickle
+import re
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -37,7 +38,7 @@ from embeddings import check_index_meta, embedding_kwargs, embedding_model
 from tokenizer import count_tokens, estimate_tokens_per_second
 from query_processor import QueryProcessor
 from settings import setting
-from text_utils import detect_language, detect_scope, tokenize
+from text_utils import detect_language, detect_scope, is_followup, tokenize
 
 load_dotenv()
 
@@ -90,7 +91,7 @@ PARENT_SCORE = setting("PARENT_SCORE", "max", paper="top")
 # Odbijanje: retrieval_threshold = RAG_SIMILARITY_THRESHOLD na weighted skoru (rad)
 #            reranker_threshold  = odbij ako je najbolji reranker skor < REFUSAL_THRESHOLD
 REFUSAL_MODE = setting("REFUSAL_MODE", "reranker_threshold", paper="retrieval_threshold")
-REFUSAL_THRESHOLD = float(setting("REFUSAL_THRESHOLD", "0.009", paper="0.0"))  # scripts/calibrate_refusal.py
+REFUSAL_THRESHOLD = float(setting("REFUSAL_THRESHOLD", "0.016", paper="0.0"))  # scripts/calibrate_refusal.py
 # Program/ciklus iz upita (text_utils.detect_scope):
 #   off    — bez toga (rad)
 #   boost  — u skup kandidata dodaju se najbolji chunkovi tog programa/ciklusa (Chroma filter + BM25)
@@ -99,7 +100,7 @@ PROGRAM_FILTER = setting("PROGRAM_FILTER", "off", paper="off")
 # Bosanski upit se LLM-om prevodi na engleski i oba upita idu kroz pretragu (kurikulumi su na engleskom)
 QUERY_TRANSLATE = setting("QUERY_TRANSLATE", "off", paper="off")
 # Follow-up pitanje + historija razgovora → samostalno pitanje (LLM), samo kad historija postoji
-QUERY_REWRITE = setting("QUERY_REWRITE", "off", paper="off")
+QUERY_REWRITE = setting("QUERY_REWRITE", "on", paper="off")
 
 NAIVE_COLLECTION = "ibu_naive"
 CHILD_COLLECTION = "ibu_child"
@@ -121,6 +122,7 @@ PROMPT_VERSION = setting("PROMPT_VERSION", "v2", paper="v1")
 
 REFUSAL_BS = ("Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: "
               "studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.")
+REFUSAL_RE = r"nemam (tu|relevantnu) informacij|do not have (that|this) information"
 REFUSAL_EN = ("Unfortunately, I do not have that information in my knowledge base. Please contact the "
               "Student Affairs Office: studentskasluzba@ibu.edu.ba or tel: +387 33 944 400.")
 
@@ -626,14 +628,18 @@ class RAGEngine:
 
     def contextualize(self, question: str, history: list[dict] | None) -> str:
         """Follow-up pitanje → samostalno pitanje na osnovu zadnjih poruka (QUERY_REWRITE=on)."""
-        if QUERY_REWRITE != "on" or not history:
+        # Samo pitanja koja zavise od razgovora ("A za master?", "taj predmet") — samostalna pitanja bi
+        # LLM inače "dopunio" izmišljenim kontekstom (uočeno u provjeri aplikacije 2026-12-06)
+        if QUERY_REWRITE != "on" or not history or not is_followup(question):
             return question
         convo = "\n".join(f"{'Student' if m['role'] == 'user' else 'Asistent'}: {m['content'][:600]}"
                            for m in history[-4:])
         rewritten = self._aux_llm(
             "Prepiši POSLJEDNJE pitanje studenta tako da bude razumljivo samo za sebe: dopuni ga programom, "
-            "ciklusom studija, predmetom ili temom iz razgovora. Ne odgovaraj na pitanje. Zadrži jezik "
-            "posljednjeg pitanja. Vrati samo prepisano pitanje.",
+            "ciklusom studija, predmetom ili temom iz razgovora. Dodaj SAMO ono što je zaista rečeno u "
+            "razgovoru — ništa ne izmišljaj. Ako je pitanje već razumljivo samo za sebe, vrati ga "
+            "nepromijenjeno. Ne odgovaraj na pitanje. Zadrži jezik posljednjeg pitanja. "
+            "Vrati samo prepisano pitanje.",
             f"Razgovor:\n{convo}\n\nPosljednje pitanje: {question}")
         return rewritten or question
 
@@ -728,6 +734,10 @@ class RAGEngine:
             user_message = f"{label}:\n{context}\n\nPitanje studenta: {question}"
             if rewritten:
                 user_message += f"\n(Pitanje u kontekstu razgovora: {rewritten})"
+            if PROMPT_VERSION == "v2":
+                # Eksplicitno, jer modeli (npr. gpt-oss) uz bosanske izvore znaju odgovoriti na bosanskom
+                lang = "engleskom (English)" if detect_language(question) == "en" else "bosanskom"
+                user_message += f"\n\nOdgovori na {lang} jeziku."
             prompt_tokens = count_tokens(system_prompt + user_message, self.model)
 
             messages = [
@@ -747,6 +757,8 @@ class RAGEngine:
                         for p in answer
                         if not isinstance(p, dict) or p.get("type", "text") == "text"
                     )
+                # gpt-oss ponekad citira svojim formatom "【1†L1-L5】" — svodi se na [1] (prompt v2)
+                answer = re.sub(r"【(\d+)†[^】]*】", r"[\1]", answer)
                 # Mjerodavni brojevi tokena dolaze od samog API-ja
                 usage = getattr(response, "usage_metadata", None) or {}
                 if usage.get("input_tokens") and usage.get("output_tokens") is not None:

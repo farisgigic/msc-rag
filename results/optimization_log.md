@@ -266,3 +266,151 @@ u kurikulumima pune baze, pa je stopa odbijanja na punoj bazi pristrasno niska; 
 EN odgovore. Detalji po koraku: `results/optimization_log.md`.
 
 Napomena: `kb_full/` (indeksi koraka 1–3) obrisan nakon izgradnje kb_v2 (odobreno u fazi 1); koraci 1–3 i `results/baseline_before_optimization/run_baseline.py --kb bgem3` mogu se ponoviti nakon `python scripts/thesis/run_multilingual_retrieval.py --model bgem3 --build --kb kb_full --html` (i `kb_full/data` symlinkova na data/).
+
+## final_full (suite full) — 2026-12-05 23:22
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (v1)`, `top_k=5`, α=0.5, korekcija=on
+
+Referenca na proširenom skupu (`--suite full`, 149 pitanja: rad + izmjene oznaka za punu bazu + NACRTI kurikulumi i v2 — nisu ručno provjereni). Trenutna konfiguracija (kb_v2). Po skupu (bs/en MRR): pitanja iz rada 0,904/0,682; kurikulumi 0,706/0,932; v2 0,638/0,627. Odbijanje: kurikulumska pitanja bez odgovora 0 %, teška 0 % (bs) — prag je kalibrisan samo na pravilnicima.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.704 | 0.778 | 0.833 | 0.751 | 0.713 | 0.784 | 0.244 (41) | 0.009 | 2318 |   |  |  |
+| naive | en | 0.639 | 0.769 | 0.806 | 0.710 | 0.685 | 0.752 | 0.488 (41) | 0.046 | 2316 |   |  |  |
+
+## step9_kbv3 — 2026-12-05 23:22
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v3/chroma`, `PARENT_STORE_PATH=./kb_v3/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (PDF_CLEANUP=v2)`, `top_k=5`, α=0.5, korekcija=on, poređenje: `final`
+
+Korak 9 (B4): re-ingest `PDF_CLEANUP=v2` (sekcije sa zagradama u naslovu, TOC bez tabela predmeta, spajanje rastavljenih riječi preko bigrama; ingest s `EMBED_CACHE_FROM=./kb_v2/chroma` — 65 % vektora preuzeto, 14 min). Skup iz rada, naive.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.875 | 0.925 | 0.925 | 0.896 | 0.812 | 0.925 | 0.267 (30) | 0.000 | 2365 | -0.006 [-0.019, +0.000] | 0.0 | 0.0 |
+| naive | en | 0.575 | 0.700 | 0.725 | 0.640 | 0.603 | 0.725 | 0.600 (30) | 0.150 | 2366 | -0.034 [-0.097, +0.011] | -0.025 | 0.033 |
+| naive | typo | 0.850 | 0.900 | 0.900 | 0.871 | 0.787 | 0.900 | 0.800 (10) | 0.000 | 2341 | -0.031 [-0.087, +0.000] | -0.025 | 0.0 |
+
+## step9_kbv3_full (suite full) — 2026-12-05 23:22
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v3/chroma`, `PARENT_STORE_PATH=./kb_v3/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (PDF_CLEANUP=v2)`, `top_k=5`, α=0.5, korekcija=on, poređenje: `final_full`
+
+Korak 9 (B4), prošireni skup. bs isto (0,750 vs 0,751), en značajno lošije (−0,027, CI [−0,060, −0,001]). **NIJE usvojeno** — indeks ostaje kb_v2; novo čišćenje je iza prekidača `PDF_CLEANUP=v2` (default v1 reprodukuje kb_v2 chunk-po-chunk, provjereno). Vjerovatni uzrok: promijenjena zaglavlja/sekcije mijenjaju tekst koji se embeduje za EN upite (samo vektorska grana).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.713 | 0.778 | 0.806 | 0.750 | 0.716 | 0.770 | 0.244 (41) | 0.009 | 2353 | -0.0 [-0.013, +0.016] | 0.009 | 0.0 |
+| naive | en | 0.611 | 0.759 | 0.778 | 0.683 | 0.670 | 0.728 | 0.512 (41) | 0.074 | 2374 | -0.027 [-0.060, -0.001] | -0.028 | 0.024 |
+
+## step10_boost_full (suite full) — 2026-12-05 23:50
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (v1)`, `top_k=5`, `PROGRAM_FILTER=boost`, α=0.5, korekcija=on, poređenje: `final_full`
+
+Korak 10a (B1): `PROGRAM_FILTER=boost` — program/ciklus iz upita (`text_utils.detect_scope`), u kandidate se dodaju chunkovi tog programa/ciklusa (Chroma filter po metapodacima + BM25). bs značajno lošije (−0,025, CI [−0,056, −0,002]): dodatni kandidati istiskuju relevantne (P35, M02, K03). **NIJE usvojeno.**
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.676 | 0.759 | 0.806 | 0.726 | 0.694 | 0.765 | 0.244 (41) | 0.009 | 2442 | -0.025 [-0.056, -0.002] | -0.028 | 0.0 |
+| naive | en | 0.648 | 0.759 | 0.806 | 0.710 | 0.691 | 0.761 | 0.488 (41) | 0.046 | 2457 | -0.001 [-0.031, +0.029] | 0.009 | 0.0 |
+
+## step10_filter_full (suite full) — 2026-12-05 23:50
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (v1)`, `top_k=5`, `PROGRAM_FILTER=filter`, α=0.5, korekcija=on, poređenje: `final_full`
+
+Korak 10b (B1): `PROGRAM_FILTER=filter` — boost + izbacivanje kurikuluma drugih programa i dokumenata drugog ciklusa. Neutralno (bs −0,005, en +0,010; oba n.s.); popravlja K13, P23, K28, ali kvari P35, P29, E10, E11 (pogrešno izbačen ciklus). **NIJE usvojeno** (nema dobitka, dodaje složenost); ostaje dostupno kao prekidač.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.704 | 0.759 | 0.824 | 0.745 | 0.711 | 0.779 | 0.244 (41) | 0.009 | 2527 | -0.005 [-0.033, +0.018] | 0.0 | 0.0 |
+| naive | en | 0.676 | 0.750 | 0.796 | 0.721 | 0.699 | 0.752 | 0.488 (41) | 0.056 | 2476 | 0.01 [-0.024, +0.045] | 0.037 | 0.0 |
+
+## step11_translate_full (suite full) — 2026-12-06 00:12
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (v1)`, `top_k=5`, `QUERY_TRANSLATE=on`, α=0.5, korekcija=on, poređenje: `final_full`
+
+Korak 11a (B2): `QUERY_TRANSLATE=on` — bs upit se LLM-om (Groq) prevodi na engleski, oba upita kroz pretragu, spajanje RRF-om. bs +0,004 (CI [−0,010, +0,026], n.s.); kurikulumi bs 0,706 → 0,739; cijena +0,75 s p50 i 1 LLM poziv po bs upitu. **NIJE usvojeno** (dobitak ne opravdava latenciju i zavisnost od API-ja).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.713 | 0.778 | 0.824 | 0.755 | 0.721 | 0.784 | 0.244 (41) | 0.009 | 3076 | 0.004 [-0.010, +0.026] | 0.009 | 0.0 |
+| naive | en | 0.639 | 0.769 | 0.806 | 0.710 | 0.685 | 0.752 | 0.488 (41) | 0.046 | 2426 | 0.0 [+0.000, +0.000] | 0.0 | 0.0 |
+
+## step11_rewrite_full (suite full) — 2026-12-06 00:12
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.009`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural (v1)`, `top_k=5`, `QUERY_REWRITE=on`, α=0.5, korekcija=on, poređenje: `final_full`
+
+Korak 11b (B6): `QUERY_REWRITE=on` — follow-up pitanje + zadnje 4 poruke → samostalno pitanje (LLM), samo kad postoji historija. Follow-up pitanja (F01–F10, nacrt): bs Hit@1 0,2 → 0,8, en 0,1 → 0,4; ostala pitanja identična (bez historije nema LLM poziva). **Usvojeno** (default on; `app.py` šalje historiju razgovora).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.759 | 0.833 | 0.889 | 0.806 | 0.771 | 0.844 | 0.244 (41) | 0.000 | 2364 | 0.056 [+0.019, +0.102] | 0.056 | 0.0 |
+| naive | en | 0.667 | 0.806 | 0.843 | 0.743 | 0.723 | 0.789 | 0.488 (41) | 0.056 | 2347 | 0.032 [+0.000, +0.074] | 0.028 | 0.0 |
+
+## step13_refusal_full (B3) — 2026-12-06 00:25
+
+Rekalibracija praga odbijanja na proširenom skupu (`cal_full`: `--suite full`, naive, bs+en, `REFUSAL_MODE=none`,
+s usvojenim `QUERY_REWRITE=on`): `scripts/calibrate_refusal.py --config cal_full --max-false-refusal 0.05`.
+Medijan izabranih pragova **0,016** (IQR [0,013, 0,020]); 2-fold CV (200 podjela po pitanju), test polovine:
+bs odbijanje 0,367 / lažno 0,021 / preciznost odbijanja 0,893; en 0,539 / 0,092 / 0,701.
+Za poređenje, stari prag 0,009 na istom skupu: bs odbijanje ~0,24. **Usvojeno** (`REFUSAL_THRESHOLD=0.016`).
+Ograda: skup sadrži NACRTE pitanja (kurikulumi, v2) koji nisu ručno provjereni — ponoviti kalibraciju nakon provjere.
+Kurikulumska i teška pitanja bez odgovora se i dalje slabo odbijaju na pretrazi (0,22–0,25 uz prag 0,02) —
+dio posla preuzima pravilo odbijanja u promptu v2 (mjeri se u generacijskom evalu).
+
+## step12_rerank256 — 2026-12-06 00:30
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `EMBEDDING_MODEL=BAAI/bge-m3`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `RERANK_MAX_LENGTH=256`, `REFUSAL_THRESHOLD=0.016`, `QUERY_REWRITE=on`, α=0.5, korekcija=on, poređenje: `final`
+
+Korak 12 (B5): `RERANK_MAX_LENGTH=256` umjesto 512 (skup iz rada, naive). Latencija p50 2,4 s → 1,8 s, ali kvalitet pada (typo MRR −0,05, CI [−0,110, −0,004]; bs −0,04, en −0,043). **NIJE usvojeno.** (Poređenje s `final` uključuje i novi prag 0,016 — lažnih odbijanja na bs nema, pa je pad od rerankera.) Drugi dio B5 — zagrijavanje modela pri startu `app.py` — usvojen (ne utiče na kvalitet; prvi upit ne čeka ~10 s učitavanja).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.825 | 0.875 | 0.925 | 0.862 | 0.775 | 0.925 | 0.333 (30) | 0.000 | 1769 | -0.04 [-0.090, +0.000] | -0.05 | 0.066 |
+| naive | en | 0.550 | 0.725 | 0.750 | 0.631 | 0.578 | 0.750 | 0.600 (30) | 0.050 | 1761 | -0.043 [-0.140, +0.053] | -0.05 | 0.033 |
+| naive | typo | 0.825 | 0.850 | 0.925 | 0.852 | 0.767 | 0.925 | 0.900 (10) | 0.000 | 1765 | -0.05 [-0.110, -0.004] | -0.05 | 0.1 |
+
+## final_v2 — 2026-12-06 00:42
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.016`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural`, `top_k=5`, α=0.5, korekcija=on, poređenje: `final`
+
+FINALNA konfiguracija v2 (svi usvojeni defaulti: kb_v2, QUERY_REWRITE=on, REFUSAL_THRESHOLD=0.016). Skup iz rada.
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.850 | 0.900 | 0.925 | 0.877 | 0.797 | 0.925 | 0.433 (30) | 0.025 | 2351 | -0.025 [-0.075, +0.000] | -0.025 | 0.166 |
+| naive | en | 0.600 | 0.725 | 0.775 | 0.674 | 0.631 | 0.775 | 0.667 (30) | 0.100 | 2340 | 0.0 [+0.000, +0.000] | 0.0 | 0.1 |
+| naive | typo | 0.825 | 0.875 | 0.900 | 0.852 | 0.782 | 0.900 | 0.900 (10) | 0.050 | 2348 | -0.05 [-0.125, +0.000] | -0.05 | 0.1 |
+| parent | bs | 0.725 | 0.825 | 0.850 | 0.772 | 0.697 | 0.850 | 0.467 (30) | 0.075 | 1132 | -0.038 [-0.100, +0.000] | -0.025 | 0.1 |
+| parent | en | 0.650 | 0.775 | 0.775 | 0.708 | 0.660 | 0.775 | 0.700 (30) | 0.125 | 1097 | -0.012 [-0.037, +0.000] | 0.0 | 0.1 |
+| parent | typo | 0.700 | 0.800 | 0.825 | 0.747 | 0.672 | 0.825 | 0.900 (10) | 0.100 | 1151 | -0.062 [-0.150, +0.000] | -0.05 | 0.0 |
+
+## final_v2_full — 2026-12-06 00:53
+
+Postavke: `RAG_PROFILE=current`, `CHROMA_PATH=./kb_v2/chroma`, `PARENT_STORE_PATH=./kb_v2/store`, `EMBEDDING_MODEL=BAAI/bge-m3`, `BM25_TOKENIZER=stemmed`, `FUSION=rrf`, `LANG_ROUTING=on`, `RERANKER=bge-v2-m3`, `RERANK_CANDIDATES=15`, `PARENT_SCORE=max`, `REFUSAL_MODE=reranker_threshold`, `REFUSAL_THRESHOLD=0.016`, `QUERY_CORRECTION_MODE=conservative`, `CHUNKING (indeks)=structural`, `top_k=5`, α=0.5, korekcija=on, poređenje: `final_full`
+
+FINALNA konfiguracija v2, prošireni skup (sadrži NACRTE pitanja).
+
+| rag | var | Hit@1 | Hit@3 | Hit@5 | MRR | nDCG@5 | R@5 | odbij. (bez odg.) | lažno odbij. | p50 ms | ΔMRR [95 % CI] | ΔHit@1 | Δodbij. |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| naive | bs | 0.741 | 0.815 | 0.870 | 0.788 | 0.752 | 0.826 | 0.390 (41) | 0.019 | 2330 | 0.037 [-0.009, +0.093] | 0.037 | 0.146 |
+| naive | en | 0.648 | 0.778 | 0.815 | 0.720 | 0.695 | 0.761 | 0.537 (41) | 0.074 | 2333 | 0.009 [-0.028, +0.051] | 0.009 | 0.049 |
+
+## Provjera aplikacije kraj-do-kraja — 2026-12-06 01:30
+
+`app.respond()` (isti poziv kao iz Gradio UI-ja, Groq, Naive RAG) na razgovoru od 4 pitanja + UI na portu 7861.
+Nađene i ispravljene greške koje retrieval eval nije mogao uhvatiti:
+1. **QUERY_REWRITE je prepisivao i samostalna pitanja** kad postoji historija, uz izmišljen kontekst
+   ("How many points…" → "…of Civil Engineering, specifically the Structural Analysis course" → pogrešno odbijanje).
+   U evalu su historiju imala samo follow-up pitanja, pa se to nije vidjelo. Ispravka: prepisuje se samo ako
+   `text_utils.is_followup()` (početni marker "A…/And…/What about…" ili pokazna zamjenica "taj predmet/that course");
+   na eval setu: 10/10 follow-up pitanja uhvaćeno (bs i en), 0/278 samostalnih lažno označeno. Prompt dopunjen:
+   "dodaj samo ono što je rečeno, ništa ne izmišljaj; samostalno pitanje vrati nepromijenjeno".
+   Brojke iz `step11_rewrite_full` / `final_v2_full` ostaju važeće (follow-up pitanja prolaze provjeru, ostala nisu ni ranije imala historiju).
+2. **Groq (gpt-oss) odgovara na bosanskom na engleska pitanja** uz bosanske izvore → u poruku se eksplicitno dodaje
+   jezik odgovora (iz `detect_language`). Nakon ispravke EN pitanje dobija EN odgovor.
+3. **gpt-oss citira formatom `【1†L1-L5】`** umjesto `[1]` → normalizacija u `[n]` nakon generisanja.
+4. **Uz LLM odbijanje UI je prikazivao listu izvora** → sakriva se kad odgovor odgovara `REFUSAL_RE` (app.py, cli.py).
+Uočeno, nije ispravljeno: model povremeno pogriješi detalj u inače tačnom odgovoru (npr. "najniža prolazna ocjena 5 (F)"
+uz tačnih 55 bodova) — potrebna ljudska ocjena (C2). `RAG_PROFILE=paper` ponovo provjeren: identičan `baseline_minilm`.
+
+Generisanje na Groq-u (`gen_final_groq`, suite full) prekinuto na zahtjev nakon 14/298 odgovora (Groq 429 limit po minuti
+usporava na ~3–4 pitanja/min); nastavak istom komandom preskače urađeno — vidi NEXT_STEPS.md.

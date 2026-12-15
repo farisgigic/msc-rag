@@ -19,6 +19,7 @@ Za razliku od CHUNKING=fixed (rad: 800/2000/400 znakova po PDF stranici):
 """
 
 import hashlib
+import os
 import re
 import unicodedata
 from collections import Counter
@@ -42,10 +43,18 @@ CHILD_SPLITTER = RecursiveCharacterTextSplitter(chunk_size=CHILD_SIZE, chunk_ove
 
 _ARTICLE_RE = re.compile(r"^[ \t]*(?:Član|Članak|ČLAN|Clan|Article|ARTICLE)[ \t]*(\d+)[a-z]?[ \t]*\.?[ \t]*(.*)$",
                          re.MULTILINE)
-_SECTION_RE = re.compile(r"^[ \t]*([IVXL]{1,5})\.?[ \t]+([A-ZČĆŠŽĐ][A-ZČĆŠŽĐ ,\-–()]{3,})[ \t]*$", re.MULTILINE)
-# Red sadržaja: tekst pa broj stranice ("1.8. Internships 5"); red tabele predmeta završava
-# s više brojeva ("IBU 502 Master's thesis 0 0 30") i ne smije se računati kao sadržaj
-_TOC_LINE_RE = re.compile(r"\S.*[A-Za-zČĆŠŽĐčćšžđ)\.][ \t.]*\s\d{1,3}\s*$")
+# PDF_CLEANUP=v1 (default, indeks kb_v2) | v2 (indeks kb_v3: sekcije sa zagradama, TOC bez tabela
+# predmeta, spajanje rastavljenih riječi preko bigrama). v2 je izmjeren kao lošiji na EN pitanjima
+# (step9_kbv3_full: en MRR −0,027, CI [−0,060, −0,001]) pa NIJE podrazumijevan — vidi optimization_log.md.
+PDF_CLEANUP = os.getenv("PDF_CLEANUP", "v1")
+if PDF_CLEANUP == "v2":
+    _SECTION_RE = re.compile(r"^[ \t]*([IVXL]{1,5})\.?[ \t]+([A-ZČĆŠŽĐ][A-ZČĆŠŽĐ ,\-–()]{3,})[ \t]*$", re.MULTILINE)
+    # Red sadržaja: tekst pa broj stranice ("1.8. Internships 5"); red tabele predmeta završava
+    # s više brojeva ("IBU 502 Master's thesis 0 0 30") i ne smije se računati kao sadržaj
+    _TOC_LINE_RE = re.compile(r"\S.*[A-Za-zČĆŠŽĐčćšžđ)\.][ \t.]*\s\d{1,3}\s*$")
+else:
+    _SECTION_RE = re.compile(r"^[ \t]*([IVXL]{1,5})\.?[ \t]+([A-ZČĆŠŽĐ][A-ZČĆŠŽĐ ,\-–]{3,})[ \t]*$", re.MULTILINE)
+    _TOC_LINE_RE = re.compile(r"\S.*\s\d{1,3}\s*$")
 _WORD_RE = re.compile(r"[A-Za-zČĆŠŽĐčćšžđ]+")
 PAGE_BREAK = "\x0c"  # granica stranice u spojenom tekstu dokumenta
 
@@ -81,6 +90,8 @@ def _is_toc_page(text: str) -> bool:
     """Stranica sadržaja: ≥ 50 % redova (ili ≥ 8 redova) završava brojem stranice."""
     lines = [ln for ln in text.splitlines() if ln.strip()]
     hits = sum(bool(_TOC_LINE_RE.match(ln)) for ln in lines)
+    if PDF_CLEANUP != "v2":
+        return len(lines) >= 5 and hits / len(lines) >= 0.5
     return len(lines) >= 5 and (hits / len(lines) >= 0.5 or hits >= 8)
 
 
@@ -140,6 +151,8 @@ def fix_text(text: str, freq: Counter, bigrams: Counter | None = None) -> str:
         fa, fb = freq[a.lower()], freq[b.lower()]
         if freq[joined] >= 3 and min(fa, fb) <= 1:
             return a + b
+        if PDF_CLEANUP != "v2":
+            return m.group(0)
         both_common_words = fa >= 20 and fb >= 20 and len(a) > 1 and len(b) > 1
         if freq[joined] >= 3 and not both_common_words and bigrams[(a.lower(), b.lower())] * 3 <= freq[joined]:
             return a + b

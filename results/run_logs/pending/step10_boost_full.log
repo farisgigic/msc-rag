@@ -1,0 +1,8 @@
+[eval_sets] UPOZORENJE: kurikulumi koristi NACRT eval_questions_kurikulumi_DRAFT.json (nije ručno provjeren)
+[eval_sets] UPOZORENJE: v2 koristi NACRT eval_questions_v2_DRAFT.json (nije ručno provjeren)
+[eval] step10_boost_full: RAG_PROFILE=current, CHROMA_PATH=./kb_v2/chroma, PARENT_STORE_PATH=./kb_v2/store, EMBEDDING_MODEL=BAAI/bge-m3, BM25_TOKENIZER=stemmed, FUSION=rrf, LANG_ROUTING=on, RERANKER=bge-v2-m3, RERANK_CANDIDATES=15, PARENT_SCORE=max, REFUSAL_MODE=reranker_threshold, REFUSAL_THRESHOLD=0.009, QUERY_CORRECTION_MODE=conservative, CHUNKING (indeks)=structural, top_k=5
+  naive bs: gotovo
+  naive en: gotovo
+rag_type variant  n_ans  hit1  hit3  hit5   mrr  ndcg5  recall5  n_unans  refusal_unans  false_refusal  p50_ms  p95_ms  d_mrr         d_mrr_ci d_hit1 d_refusal
+   naive      bs    108 0.676 0.759 0.806 0.726  0.694    0.765       41          0.244          0.009  2442.5 2972.12 -0.025 [-0.056, -0.002] -0.028       0.0
+   naive      en    108 0.648 0.759 0.806 0.710  0.691    0.761       41          0.488          0.046  2456.9 2995.78 -0.001 [-0.031, +0.029]  0.009       0.0

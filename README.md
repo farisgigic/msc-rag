@@ -27,6 +27,7 @@ ingest.py   PDF/HTML → čišćenje teksta → chunk po članu ("Član N") + za
             → BGE-M3 embedding (Chroma) + BM25 (stemmed) → kb_v2/
 
 rag_engine  pitanje → detekcija jezika → (bs: fuzzy korekcija)
+            (follow-up pitanje + historija → samostalno pitanje, LLM)
             → BM25 + vektor → RRF fuzija (EN upit: samo vektor) → 15 kandidata
             → cross-encoder reranker → top 5 → prag odbijanja
             → LLM (Groq gpt-oss-120b | Gemini) s numerisanim izvorima [1]..[5]
@@ -78,9 +79,12 @@ najbolja izmjerena konfiguracija; `RAG_PROFILE=paper` vraća **sve** prekidače 
 | `LANG_ROUTING` | `on` | `off` |
 | `RERANKER` | `bge-v2-m3` (15 kandidata) | `none` |
 | `PARENT_SCORE` | `max` | `top` |
-| `REFUSAL_MODE` | `reranker_threshold` (0,009) | `retrieval_threshold` (0,3) |
+| `REFUSAL_MODE` | `reranker_threshold` (0,016) | `retrieval_threshold` (0,3) |
 | `PROMPT_VERSION` | `v2` (citati [n], razlike po ciklusu) | `v1` |
 | `QUERY_CORRECTION_MODE` | `conservative` | `legacy` |
+| `QUERY_REWRITE` | `on` (follow-up + historija → samostalno pitanje) | `off` |
+| `QUERY_TRANSLATE` / `PROGRAM_FILTER` | `off` (izmjereno bez dobitka) | `off` |
+| `PDF_CLEANUP` (ingest) | `v1` (`v2` izmjeren kao lošiji na EN) | — |
 
 `run_experiments.py` i `scripts/thesis/*` same postavljaju `RAG_PROFILE=paper`. Za tačne brojke iz
 rada koristite indekse iz `kb_backup_paper_2026-11-10/` (upute u njegovom README-u), npr.:
@@ -131,3 +135,21 @@ Ograničenja: 40 pitanja s odgovorom (1 pitanje = 2,5 p.p.); sva iz pravilnika �
 nisu pokriveni evaluacijom; dio pitanja iz `eval_questions_hard_unanswerable.json` (H01, H12) ima odgovor
 u kurikulumima pune baze, pa je stopa odbijanja na punoj bazi pristrasno niska; auto_grade potcjenjuje
 EN odgovore. Detalji po koraku: `results/optimization_log.md`.
+
+### Ažuriranje 2026-12-06: finalna konfiguracija v2
+
+Usvojeno nakon dodatnih mjerenja: prepisivanje follow-up pitanja (`QUERY_REWRITE=on`) i prag odbijanja 0,016
+(rekalibrisan na proširenom skupu). Odbijeno kao bez dobitka ili lošije: novo čišćenje PDF-a (`PDF_CLEANUP=v2`),
+filtriranje po programu (`PROGRAM_FILTER`), prevod upita (`QUERY_TRANSLATE`), kraći ulaz u reranker.
+
+Naive RAG, skup iz rada (`final_v2`; testovi u `results/tables/OPT_baseline_vs_final_v2.csv`):
+
+| | Hit@1 baseline → v2 | MRR baseline → v2 | Odbijanje bez odgovora | Lažno odbijanje |
+|---|---|---|---|---|
+| bs | 0,225 → 0,850 | 0,308 → 0,877 | 0 → 0,43 | 0 → 0,025 |
+| en | 0,000 → 0,600 | 0,000 → 0,674 | 0 → 0,67 | 0 → 0,10 |
+| typo | 0,225 → 0,825 | 0,320 → 0,852 | 0 → 0,90 | 0 → 0,05 |
+
+U odnosu na prvu finalnu verziju, v2 odbija više pitanja bez odgovora po cijenu 1–2 lažna odbijanja na 40 pitanja.
+Na proširenom skupu (149 pitanja, sadrži NEPROVJERENE nacrte) MRR bs 0,751 → 0,788, en 0,710 → 0,720; follow-up
+pitanja bs Hit@1 0,2 → 0,8. Detalji i preostali koraci: `results/optimization_log.md`, `NEXT_STEPS.md`.

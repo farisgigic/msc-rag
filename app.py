@@ -20,7 +20,7 @@ import gradio as gr
 from dotenv import load_dotenv
 
 from logger import InteractionLogger
-from rag_engine import GEMINI_MODEL, GROQ_MODEL, RAGEngine
+from rag_engine import GEMINI_MODEL, GROQ_MODEL, REFUSAL_RE, RAGEngine
 
 load_dotenv()
 
@@ -81,7 +81,8 @@ def respond(
 
     # Izvori: numerisani kao citati [n] u odgovoru (prompt v2)
     source_list = ""
-    if result.source_documents and not result.fallback_used:
+    refused = result.fallback_used or re.search(REFUSAL_RE, result.answer, re.I)
+    if result.source_documents and not refused:
         source_list = "\n\n**Izvori:**\n" + "\n".join(
             f"[{i}] {d.get('label') or d['source']}" for i, d in enumerate(result.source_documents, 1)
         )

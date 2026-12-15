@@ -125,3 +125,19 @@ def detect_scope(text: str) -> tuple[str, str]:
         programs.append("Information Technology")
     cycles = [c for c, pats in CYCLE_ALIASES.items() if any(re.search(x, t) for x in pats)]
     return (programs[0] if len(programs) == 1 else "", cycles[0] if len(cycles) == 1 else "")
+
+
+# ── Da li pitanje zavisi od prethodnog razgovora (follow-up) ───────────────────
+
+_FOLLOWUP_START = re.compile(
+    r"^\s*(a|pa|isto tako|sta je sa|kako je sa|and|what about|how about|also|same for)\b", re.IGNORECASE)
+# Bez "i" (englesko "I am…"), "it"/"them" i "isti" — česti u samostalnim pitanjima
+_FOLLOWUP_REF = re.compile(
+    r"\b(taj|tog|toga|tom|tome|ovaj|ovog|ovoga|ovom|ovome|that one|this one|"
+    r"that course|this course|that programme|that program|that subject)\b", re.IGNORECASE)
+
+
+def is_followup(text: str) -> bool:
+    """Pitanje počinje kao nastavak ("A za master?", "And for…") ili upućuje na nešto iz razgovora ("taj predmet")."""
+    t = fold_diacritics(text.strip())
+    return bool(_FOLLOWUP_START.search(t) or _FOLLOWUP_REF.search(t))

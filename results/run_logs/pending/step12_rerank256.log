@@ -1,0 +1,8 @@
+[eval] step12_rerank256: RAG_PROFILE=current, CHROMA_PATH=./kb_v2/chroma, PARENT_STORE_PATH=./kb_v2/store, EMBEDDING_MODEL=BAAI/bge-m3, BM25_TOKENIZER=stemmed, FUSION=rrf, LANG_ROUTING=on, RERANKER=bge-v2-m3, RERANK_CANDIDATES=15, PARENT_SCORE=max, REFUSAL_MODE=reranker_threshold, REFUSAL_THRESHOLD=0.009, QUERY_CORRECTION_MODE=conservative, CHUNKING (indeks)=structural, top_k=5
+  naive bs: gotovo
+  naive en: gotovo
+  naive typo: gotovo
+rag_type variant  n_ans  hit1  hit3  hit5   mrr  ndcg5  recall5  n_unans  refusal_unans  false_refusal  p50_ms   p95_ms  d_mrr         d_mrr_ci d_hit1 d_refusal
+   naive      bs     40 0.825 0.875 0.925 0.862  0.775    0.925       30          0.333           0.00 1769.25 1827.095  -0.04 [-0.090, +0.000]  -0.05     0.066
+   naive      en     40 0.550 0.725 0.750 0.631  0.578    0.750       30          0.600           0.05 1761.35 1785.780 -0.043 [-0.140, +0.053]  -0.05     0.033
+   naive    typo     40 0.825 0.850 0.925 0.852  0.767    0.925       10          0.900           0.00 1764.60 1826.710  -0.05 [-0.110, -0.004]  -0.05       0.1

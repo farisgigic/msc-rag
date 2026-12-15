@@ -1,4 +1,4 @@
-# Preostali koraci (stanje 2026-12-05, prekinuto na zahtjev)
+# Preostali koraci (stanje 2026-12-06)
 
 Ovaj fajl je kontrolna lista da se nijedan korak ne izgubi. Širi kontekst i obrazloženja su u
 `ROADMAP.md` (faze A–E) i `results/optimization_log.md` (izmjereni koraci 0–8 + final).
@@ -19,38 +19,32 @@ Kad je korak gotov: označi `[x]`, upiši rezultat u `results/optimization_log.m
 - [x] E1 provjera tajni (radno stablo i cijela git historija čisti), E2 `requirements.lock`
 - [x] C2 alat `scripts/make_grading_sheet.py` (sheet još nije napravljen — treba finalni gen run)
 
-## 1. Automatski dio (Claude ili ti, ~2 h, stabilna konekcija za korake s Groq-om)
+## 1. Automatski dio
 
-- [ ] **Pokreni lanac** (ingest kb_v3 + 7 eval runova; nastavlja gdje je stao, preskače urađeno):
+Urađeno 2026-12-05/06 (necommitano — korisnik je tražio bez commita; pregledaj `git status` / `git diff`):
+- [x] Re-ingest kb_v3 (`PDF_CLEANUP=v2`) — **odbijen** (en značajno lošije); ostaje kb_v2, v2 čišćenje iza prekidača
+- [x] B1 `PROGRAM_FILTER` boost/filter — **odbijeno** (boost lošije, filter neutralno)
+- [x] B2 `QUERY_TRANSLATE` — **odbijeno** (+0,004 n.s., +0,75 s latencije)
+- [x] B6 `QUERY_REWRITE` — **usvojeno** (follow-up bs Hit@1 0,2 → 0,8) + ispravka iz provjere aplikacije (samo follow-up pitanja)
+- [x] B3 prag odbijanja rekalibrisan na full suiteu → **0,016** (bilo 0,009)
+- [x] B5 `RERANK_MAX_LENGTH=256` — **odbijeno** (typo MRR −0,05); zagrijavanje modela u app.py usvojeno
+- [x] Finalni eval `final_v2` (skup iz rada) i `final_v2_full` (prošireni skup) — u `optimization_log.md`
+- [x] Provjera aplikacije kraj-do-kraja + 4 ispravke (vidi log); `RAG_PROFILE=paper` ponovo identičan baselineu
+
+Preostalo:
+- [ ] **Commit** svih necommitanih izmjena (ti odlučuješ kada; prijedlog poruke: "B1–B6 mjerenja, prag 0,016, QUERY_REWRITE, ispravke iz provjere aplikacije")
+- [x] Ugasiti stari `app.py` proces koji drži port 7860 od 2026-12-03 (ugašen 2026-12-06 na zahtjev):
+  `lsof -t -iTCP:7860 -sTCP:LISTEN | xargs kill`
+- [ ] **C1 generisanje na Groq-u** — nastavak (14/298 urađeno; preskače urađeno; Groq limit po minuti → ~1,5 h):
   ```bash
-  caffeinate -i scripts/run_pending_evals.sh 2>&1 | tee results/run_logs/pending_evals.log
+  caffeinate -i env RERANKER_DEVICE=cpu venv/bin/python eval_generation.py --config gen_final_groq --model groq --suite full --delay 3 --log
   ```
-  Runovi: `step9_kbv3` (B4, skup iz rada), `final_full` + `step9_kbv3_full` (referenca na full suite),
-  `step10_boost_full` / `step10_filter_full` (B1), `step11_translate_full` (B2), `step11_rewrite_full` (B6).
-- [ ] **Odluke na osnovu rezultata** (pravilo: usvoji samo ako ne pogoršava, CI u logu):
-  - B4: usvojiti kb_v3 ako `step9_kbv3` ≥ `final` → prebaciti `.env` na `./kb_v3/chroma`, `./kb_v3/store`
-  - B1: `PROGRAM_FILTER=boost` ili `filter` (očekivano pomaže kurikulumima, K09/K11) → default u `rag_engine.py`
-  - B2: `QUERY_TRANSLATE=on` samo ako bs na kurikulumima raste, a pravilnici ne padaju; cijena +1 LLM poziv (~0,5–1 s)
-  - B6: `QUERY_REWRITE=on` ako follow-up pitanja (`F01–F10`) rastu; utiče samo kad postoji historija
-  - zabilježiti sve u `results/optimization_log.md` (koristi `eval.py ... --log` ili ručno kao za korake 2–8), commit po koraku
-- [ ] **B3 rekalibracija praga odbijanja** na full suiteu (nakon B1/B2 odluka):
-  ```bash
-  venv/bin/python eval.py --config cal_full --suite full --rag-types naive --variants bs en --set REFUSAL_MODE=none <usvojene --set opcije>
-  venv/bin/python scripts/calibrate_refusal.py --config cal_full --max-false-refusal 0.05
-  ```
-  Novi prag → `REFUSAL_THRESHOLD` default u `rag_engine.py` + `.env.example`.
-- [ ] **B5 latencija**: izmjeriti `--set RERANK_MAX_LENGTH=256` (naive, paper suite) vs. 512 — usvojiti ako kvalitet ne pada.
-- [ ] **Finalni retrieval eval** nove konfiguracije: `eval.py --config final_v2 --compare final --log` i `--suite full`;
-      `scripts/compare_configs.py baseline_minilm final_v2 --out results/tables/OPT_baseline_vs_final_v2.csv`
-- [ ] **C1 generisanje na Groq-u** (default model aplikacije; Groq ima dnevni limit — skripta nastavlja sutra):
-  ```bash
-  RERANKER_DEVICE=cpu venv/bin/python eval_generation.py --config gen_final_groq --model groq --suite full --log
-  ```
-- [ ] **C2 slijepi sheet** za ljudsku ocjenu: `venv/bin/python scripts/make_grading_sheet.py gen_final_groq --n 60`
-- [ ] **D1 zamrzni finalni indeks**: kopija usvojenog `kb_v*/` u `kb_backup_final_<datum>/` + `SHA256SUMS.txt` + README
-      (binarni dio van gita, kao `kb_backup_paper_2026-11-10/`)
-- [ ] Ažurirati `README.md` (tabela rezultata, prekidači) i `.env.example` sa usvojenim defaultima
-- [ ] Obrisati `kb_v2/` tek kad je novi indeks usvojen i zamrznut
+  Napomena: prvih 14 odgovora je generisano prije ispravki jezika/citata — za čist rezultat obrisati
+  `results/optimization/gen_final_groq.csv` i pokrenuti od početka.
+- [ ] **C2 slijepi sheet**: `venv/bin/python scripts/make_grading_sheet.py gen_final_groq --n 60`
+- [ ] Nakon tvoje provjere nacrta pitanja (A1/A3): ponoviti `final_v2_full` i kalibraciju praga (B3)
+- [ ] **D1** zamrznuti kb_v2: kopija u `kb_backup_final_<datum>/` + `SHA256SUMS.txt` + README (binarni dio van gita)
+- [ ] Obrisati `kb_v3/` (odbijen, ~550 MB) kad više ne treba za poređenje
 
 ## 2. Tvoj dio (ne može se automatizovati)
 
