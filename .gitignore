@@ -1,0 +1,35 @@
+# ── Tajne ─────────────────────────────────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Baze i dumpovi (podaci korisnika) ─────────────────────────────────────────
+*.db
+*.db-shm
+*.db-wal
+*.sqlite3
+webapp/backups/
+webapp1/backups/
+
+# ── Indeksi (regenerišu se ingest skriptama) ──────────────────────────────────
+webapp1/kb_backup_*/
+**/chroma_db/
+**/parent_docs_store/
+
+# ── Okruženja / build ─────────────────────────────────────────────────────────
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# ── Lični dokumenti ───────────────────────────────────────────────────────────
+dokumentacija/*PayPal*
+dokumentacija/*.tmp
+dokumentacija/Copyright_Form_*
+
+# ── Alati / OS ────────────────────────────────────────────────────────────────
+.DS_Store
+.claude/settings.local.json
+~$*
