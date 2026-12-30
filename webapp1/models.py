@@ -119,6 +119,7 @@ class Interaction(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     question: Mapped[str] = mapped_column(Text, nullable=False)
     corrected_query: Mapped[str | None] = mapped_column(Text)
+    rewritten_query: Mapped[str | None] = mapped_column(Text)            # follow-up rewritten from chat history
     query_corrections: Mapped[list | None] = mapped_column(JSON)
     answer: Mapped[str | None] = mapped_column(Text)
     fallback_used: Mapped[bool | None] = mapped_column(Boolean)
@@ -130,6 +131,9 @@ class Interaction(Base):
     extra_completion_tokens: Mapped[int | None] = mapped_column(Integer)
     extra_time_s: Mapped[float | None] = mapped_column(Float)
     extra_error: Mapped[str | None] = mapped_column(Text)
+    extra_retrievals: Mapped[list | None] = mapped_column(JSON)          # wider list read by the second pass
+    related_docs: Mapped[list | None] = mapped_column(JSON)              # "might help" documents shown with a refusal
+    sources: Mapped[list | None] = mapped_column(JSON)                   # source labels shown under the answer
     retrieved_chunks: Mapped[int | None] = mapped_column(Integer)
     top_score: Mapped[float | None] = mapped_column(Float)
     latency_s: Mapped[float | None] = mapped_column(Float)

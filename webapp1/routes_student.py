@@ -11,7 +11,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from webapp1 import points, scenarios
-from webapp1.chat_service import USER_ERROR_MESSAGE, ChatBackend, source_links
+from webapp1.chat_service import USER_ERROR_MESSAGE, ChatBackend, displayed_answer, source_links, stored_sources
 from webapp1.config import Settings, get_settings
 from webapp1.db import get_db
 from webapp1.deps import Auth, optional_auth, require_login, require_participant, verify_csrf
@@ -127,21 +127,53 @@ def dashboard(request: Request, auth: Auth = Depends(require_participant), db: S
 
 
 # ── Chat pages ──
+HISTORY_LIMIT = 50  # questions of the last chat shown when the chat page is opened again
+
+
+def _restore_chat(db: Session, user_id, scenario_id: str | None, settings: Settings) -> tuple[ChatSession | None, list]:
+    """The participant's latest chat (free chat or this scenario) and its last questions, ready to render:
+    the same answer text, sources and related documents the student saw, and whether it was rated."""
+    chat = db.scalar(select(ChatSession).where(ChatSession.user_id == user_id, ChatSession.scenario_id == scenario_id)
+                     .order_by(ChatSession.started_at.desc()).limit(1))
+    if chat is None:
+        return None, []
+    rows = list(reversed(db.scalars(select(Interaction).where(Interaction.chat_session_id == chat.id)
+                                    .order_by(Interaction.created_at.desc()).limit(HISTORY_LIMIT)).all()))
+    messages = []
+    for i in rows:
+        retrievals = [{"doc_key": r.doc_key} for r in i.retrievals] + list(i.extra_retrievals or [])
+        messages.append({
+            "id": str(i.id), "question": i.question,
+            "answer_html": render_markdown(displayed_answer(i.answer, i.error, i.uncertain)),
+            "sources": source_links(stored_sources(i), retrievals, settings.kb_manifest_path),
+            "related": source_links(list(i.related_docs or []), retrievals, settings.kb_manifest_path),
+            "failed": bool(i.error), "uncertain": bool(i.uncertain), "rated": i.feedback is not None,
+        })
+    return chat, messages
+
+
+def _chat_context(db: Session, auth: Auth, settings: Settings, new: bool, scenario=None, assignment=None) -> dict:
+    chat, history = (None, []) if new else _restore_chat(db, auth.user.id, scenario.id if scenario else None, settings)
+    return _ctx(auth, scenario=scenario, assignment=assignment, history=history,
+                chat_session_id=str(chat.id) if chat and history else "")
+
+
 @router.get("/chat")
-def chat_page(request: Request, auth: Auth = Depends(require_participant)):
-    return templates.TemplateResponse(request, "chat.html", _ctx(auth, scenario=None, assignment=None))
+def chat_page(request: Request, new: bool = False, auth: Auth = Depends(require_participant),
+              db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
+    return templates.TemplateResponse(request, "chat.html", _chat_context(db, auth, settings, new))
 
 
 @router.get("/scenarios/{scenario_id}")
-def scenario_page(scenario_id: str, request: Request, auth: Auth = Depends(require_participant),
+def scenario_page(scenario_id: str, request: Request, new: bool = False, auth: Auth = Depends(require_participant),
                   db: Session = Depends(get_db), settings: Settings = Depends(get_settings)):
     if not settings.scenarios_enabled:
         raise HTTPException(404)
     assignment = db.get(ScenarioAssignment, {"user_id": auth.user.id, "scenario_id": scenario_id})
     if assignment is None:
         raise HTTPException(404)
-    return templates.TemplateResponse(request, "chat.html", _ctx(
-        auth, scenario=assignment.scenario, assignment=assignment))
+    return templates.TemplateResponse(request, "chat.html", _chat_context(
+        db, auth, settings, new, scenario=assignment.scenario, assignment=assignment))
 
 
 # ── Chat API ──
@@ -167,6 +199,18 @@ def _check_limits(db: Session, user_id, settings: Settings) -> None:
                      .where(Interaction.created_at >= today))
     if used >= settings.daily_token_budget:
         raise HTTPException(503, "Testiranje je za danas pauzirano (dostignut dnevni limit). Pokušajte sutra.")
+
+
+def _chat_history(db: Session, chat_id, turns: int) -> list[dict]:
+    """The last `turns` answered questions of this chat, oldest first, as role/content messages."""
+    if turns <= 0:
+        return []
+    rows = db.scalars(select(Interaction).where(Interaction.chat_session_id == chat_id, Interaction.error.is_(None))
+                      .order_by(Interaction.created_at.desc()).limit(turns)).all()
+    history = []
+    for i in reversed(rows):
+        history += [{"role": "user", "content": i.question}, {"role": "assistant", "content": i.answer or ""}]
+    return history
 
 
 @router.post("/api/chat")
@@ -198,16 +242,21 @@ def api_chat(body: ChatRequest, request: Request, auth: Auth = Depends(require_p
 
     earns_points = points.question_earns_points(db, user.id, question)
     try:
-        outcome = backend.answer(question, scenario.ground_truth if scenario else None)
+        outcome = backend.answer(question, scenario.ground_truth if scenario else None,
+                                 _chat_history(db, chat.id, settings.pilot_history_turns))
         answer, fields, retrievals, sources = outcome.answer, outcome.fields, outcome.retrievals, outcome.sources
+        related = outcome.related
     except Exception as exc:  # the engine normally returns errors in RAGResult; this is a last resort
-        answer, retrievals, sources = USER_ERROR_MESSAGE, [], []
+        db.rollback()  # a failed query (e.g. the history) aborts the transaction; the error row must still be saved
+        answer, retrievals, sources, related = USER_ERROR_MESSAGE, [], [], []
         fields = {"error": f"{type(exc).__name__}: {exc}"[:300]}
 
     interaction = Interaction(chat_session_id=chat.id, user_id=user.id, config_id=request.app.state.config_id,
                               scenario_id=scenario.id if scenario else None, question=question,
                               valid_for_points=earns_points, **fields)
     interaction.retrievals = [Retrieval(**r) for r in retrievals]
+    if not fields.get("error"):
+        interaction.sources = sources  # shown again when the chat is reopened
     db.add(interaction)
     if user.role == "student" and user.status == "consented":
         db.merge(user).status = "active"
@@ -223,7 +272,9 @@ def api_chat(body: ChatRequest, request: Request, auth: Auth = Depends(require_p
         "interaction_id": str(interaction.id),
         "chat_session_id": str(chat.id),
         "answer_html": str(render_markdown(answer)),
-        "sources": source_links(sources, retrievals, settings.kb_manifest_path),
+        # links can point into the wider second-pass list as well as the stored top_k
+        "sources": source_links(sources, retrievals + (fields.get("extra_retrievals") or []), settings.kb_manifest_path),
+        "related": source_links(related, retrievals + (fields.get("extra_retrievals") or []), settings.kb_manifest_path),
         "failed": bool(fields.get("error")),
         "uncertain": bool(fields.get("uncertain")),
         "points_awarded": awarded,

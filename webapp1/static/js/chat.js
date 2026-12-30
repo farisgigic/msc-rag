@@ -9,10 +9,34 @@
   const status = document.getElementById("status");
   const csrf = document.querySelector('meta[name="csrf-token"]').content;
   const scenarioId = form.dataset.scenario || null;
-  const client = window.matchMedia("(max-width: 760px)").matches ? "mobile" : "desktop";
-  let chatSessionId = null;
+  const mobile = window.matchMedia("(max-width: 760px)");
+  const client = mobile.matches ? "mobile" : "desktop";
+  const help = document.getElementById("chat-help");
+  if (help && mobile.matches) help.open = false;  // tips stay one tap away on small screens
+  let chatSessionId = form.dataset.session || null;  // the restored chat continues (server-rendered history)
   let busy = false;
 
+  function appendDocLinks(parent, docs, className, prefix) {
+    if (!docs || !docs.length) return;
+    const box = document.createElement("div");
+    box.className = className;
+    box.append(prefix);
+    docs.forEach((s, i) => {
+      if (i) box.append("; ");
+      if (s.url) {  // official document on ibu.edu.ba (opens the original, not our copy)
+        const a = document.createElement("a");
+        a.href = s.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = s.label;
+        a.title = "Otvori zvanični dokument";
+        box.append(a);
+      } else {
+        box.append(s.label);
+      }
+    });
+    parent.appendChild(box);
+  }
   async function post(url, body) {
     const res = await fetch(url, {
       method: "POST",
@@ -35,8 +59,17 @@
     el.className = "msg " + cls;
     el.appendChild(contentNode);
     box.appendChild(el);
-    el.scrollIntoView({ block: "end", behavior: "smooth" });
+    scrollToEnd();
     return el;
+  }
+
+  function scrollToEnd() {  // only the message list scrolls, never the page (mobile keyboards)
+    box.scrollTo({ top: box.scrollHeight, behavior: "smooth" });
+  }
+
+  function autoGrow() {
+    input.style.height = "auto";
+    input.style.height = Math.min(input.scrollHeight, 160) + "px";
   }
 
   function textNode(text) {
@@ -86,6 +119,7 @@
       }
     });
     container.appendChild(fbForm);
+    scrollToEnd();
   }
 
   form.addEventListener("submit", async (e) => {
@@ -97,35 +131,21 @@
     sendBtn.disabled = true;
     addMessage("msg-user", textNode(question));
     input.value = "";
+    autoGrow();
     const pending = addMessage("msg-bot", textNode("Tražim odgovor u dokumentima"));
     pending.firstChild.classList.add("typing");
     const slowTimer = setTimeout(() => { status.textContent = "Još radim — ponekad odgovor potraje do 20 sekundi."; }, 8000);
     try {
       const res = await post("/api/chat", { question, chat_session_id: chatSessionId, scenario_id: scenarioId, client });
       chatSessionId = res.chat_session_id;
+      // "Novi razgovor" opened /chat?new=1; once it has a question, a reload must show this chat, not an empty one
+      if (new URLSearchParams(location.search).has("new")) history.replaceState(null, "", location.pathname);
       pending.innerHTML = res.answer_html; // sanitized on the server (Markdown with raw HTML disabled)
       if (res.failed) pending.classList.add("msg-error");
       if (res.uncertain) pending.classList.add("msg-uncertain");
-      if (res.sources && res.sources.length) {
-        const src = document.createElement("div");
-        src.className = "msg-sources";
-        src.append("Izvori: ");
-        res.sources.forEach((s, i) => {
-          if (i) src.append("; ");
-          if (s.url) {  // official document on ibu.edu.ba (opens the original, not our copy)
-            const a = document.createElement("a");
-            a.href = s.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            a.textContent = s.label;
-            a.title = "Otvori zvanični dokument";
-            src.append(a);
-          } else {
-            src.append(s.label);
-          }
-        });
-        pending.appendChild(src);
-      }
+      appendDocLinks(pending, res.sources, "msg-sources", "Izvori: ");
+      // with a refusal: the closest documents, clearly not presented as the basis of an answer
+      appendDocLinks(pending, res.related, "msg-related", "Možda vam pomognu ovi dokumenti (ne sadrže nužno odgovor): ");
       if (!res.failed) addFeedback(pending, res.interaction_id);
       status.textContent = res.points_awarded ? "+" + res.points_awarded + " bodova" : "";
     } catch (err) {
@@ -137,18 +157,29 @@
       clearTimeout(slowTimer);
       busy = false;
       sendBtn.disabled = false;
-      input.focus();
+      if (!mobile.matches) input.focus();  // on phones, focusing reopens the keyboard over the answer
     }
   });
+
+  // Restored history: rating forms for answers that were not rated yet, and start at the latest message
+  document.querySelectorAll(".fb-slot").forEach((slot) => {
+    const parent = slot.parentElement;
+    slot.remove();
+    addFeedback(parent, slot.dataset.interaction);
+  });
+  box.scrollTop = box.scrollHeight;
 
   // Example questions: one click asks them
   document.querySelectorAll(".example").forEach((b) => b.addEventListener("click", () => {
     if (busy) return;
     input.value = b.textContent;
+    if (help && mobile.matches) help.open = false;
     form.requestSubmit();
   }));
 
+  input.addEventListener("input", autoGrow);
   input.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    // Enter sends on desktop; on phones Enter is a new line and the button sends
+    if (e.key === "Enter" && !e.shiftKey && !mobile.matches) { e.preventDefault(); form.requestSubmit(); }
   });
 })();

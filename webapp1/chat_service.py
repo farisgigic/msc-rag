@@ -5,8 +5,10 @@ chatbot/rag_engine.py is imported unchanged. One RAGEngine is created per pilot 
 warmed up at startup, and called from FastAPI's thread pool (sync endpoints).
 """
 
+import copy
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -19,6 +21,7 @@ from sqlalchemy.orm import Session
 
 from webapp1.config import CHATBOT_DIR, Settings
 from webapp1.models import SystemConfig
+from webapp1.query_glossary import GLOSSARY, expand_query
 from webapp1.research import is_refusal, is_relevant, kb_fingerprint, rank_metrics, short_hash
 
 # Second-pass prompt for uncertain answers (roadmap extension, 24 Nov 2026)
@@ -33,8 +36,10 @@ PRAVILA:
 4. Nikad ne navodi brojeve, rokove, iznose, kontakte ili procedure koji nisu doslovno u kontekstu.
 5. Ako kontekst ne sadrži ništa što je povezano s pitanjem, odgovori samo: NEMA_POVEZANIH_INFORMACIJA
 6. Odgovaraj kratko, na istom jeziku na kojem je postavljeno pitanje.
+7. U posljednjem redu napiši samo IZVORI: i redne brojeve dijelova konteksta koje si koristio (npr. IZVORI: 2, 7).
 """
 NO_RELATED_INFO = "NEMA_POVEZANIH_INFORMACIJA"
+SOURCES_LINE_RE = re.compile(r"\n?[ \t*_]*IZVORI:[ \t*_]*([\d,; \t]*)[ \t*_.]*$", re.IGNORECASE)
 UNCERTAIN_NOTE = ("> ⚠️ **Nesiguran odgovor (procjena).** U dokumentima nema direktnog odgovora na ovo pitanje. "
                   "Ovo je procjena na osnovu srodnih pravila i može biti netačna — za sigurnu informaciju obratite se "
                   "Studentskoj službi (studentskasluzba@ibu.edu.ba).\n\n")
@@ -50,11 +55,13 @@ class ChatOutcome:
     fields: dict                                   # columns for Interaction
     retrievals: list[dict] = field(default_factory=list)
     sources: list[str] = field(default_factory=list)
+    related: list[str] = field(default_factory=list)  # "might help" documents shown with a refusal
 
 
 class ChatBackend(Protocol):
     def config_values(self) -> dict: ...
-    def answer(self, question: str, ground_truth: dict | None) -> ChatOutcome: ...
+    def answer(self, question: str, ground_truth: dict | None,
+               history: list[dict] | None = None) -> ChatOutcome: ...
 
 
 class RagChatBackend:
@@ -74,11 +81,18 @@ class RagChatBackend:
         load_dotenv(CHATBOT_DIR / ".env", override=False)
         if str(CHATBOT_DIR) not in sys.path:
             sys.path.insert(0, str(CHATBOT_DIR))
+        import query_processor  # noqa: E402
         import rag_engine  # noqa: E402  (chatbot/rag_engine.py, unchanged)
+
+        # Module switches read at call time; RAG_PROFILE=paper would otherwise pin the paper's values
+        query_processor.CORRECTION_MODE = settings.pilot_correction_mode
+        rag_engine.BM25_TOKENIZER = settings.pilot_bm25_tokenizer   # before the BM25 index is loaded
+        rag_engine.QUERY_TRANSLATE = "on" if settings.pilot_query_translate else "off"
 
         self._rag = rag_engine
         self.settings = settings
-        self.engine = rag_engine.RAGEngine(
+        engine_cls = _glossary_engine(rag_engine.RAGEngine) if settings.pilot_query_glossary else rag_engine.RAGEngine
+        self.engine = engine_cls(
             model=settings.pilot_model, rag_type=settings.pilot_rag_type, alpha=settings.pilot_alpha,
             use_query_correction=settings.pilot_query_correction,
         )
@@ -87,6 +101,30 @@ class RagChatBackend:
         """Initialise lazily created members before concurrent requests arrive (no LLM call)."""
         self.engine.correct_and_retrieve("Kako prijaviti ispit?")
         self.engine._get_llm()  # creates the LangChain client only; no tokens are spent
+        self._wide_engine()
+
+    def _wide_engine(self):
+        """The same engine with a larger top_k for the second pass. A shallow copy shares the loaded
+        indexes, embeddings and LLM client, so it costs no extra memory once warm_up has run."""
+        if getattr(self, "_wide", None) is None:
+            wide = copy.copy(self.engine)
+            wide.top_k = max(self.engine.top_k, self.settings.pilot_uncertain_top_k)
+            self._wide = wide
+        return self._wide
+
+    def _system_prompt(self) -> str:
+        """The prompt query() actually sends (v2 with citations in the current profile, v1 in the paper's)."""
+        return self._rag.SYSTEM_PROMPT_V2 if self._rag.PROMPT_VERSION == "v2" else self._rag.SYSTEM_PROMPT
+
+    def pipeline_values(self) -> dict:
+        """Retrieval switches that are not columns of SystemConfig; hashed into prompt_version and named in
+        the configuration id, so a pipeline change never mixes data with an earlier configuration."""
+        r = self._rag
+        return {"profile": self.settings.rag_profile, "embedding": r.EMBEDDING_MODEL, "fusion": r.FUSION,
+                "reranker": r.RERANKER, "rerank_candidates": r.RERANK_CANDIDATES,
+                "refusal": f"{r.REFUSAL_MODE}:{r.REFUSAL_THRESHOLD}", "lang_routing": r.LANG_ROUTING,
+                "program_filter": r.PROGRAM_FILTER, "history_turns": self.settings.pilot_history_turns,
+                "glossary": short_hash(json.dumps(GLOSSARY)) if self.settings.pilot_query_glossary else None}
 
     def config_values(self) -> dict:
         e = self.engine
@@ -99,32 +137,61 @@ class RagChatBackend:
             "similarity_threshold": float(e.similarity_threshold),
             "query_correction": bool(e.use_query_correction),
             "uncertain_answers": bool(self.settings.pilot_uncertain_answers),
-            "prompt_version": short_hash(self._rag.SYSTEM_PROMPT + (UNCERTAIN_PROMPT if self.settings.pilot_uncertain_answers else "")),
+            "prompt_version": short_hash(self._system_prompt() + (
+                UNCERTAIN_PROMPT + f"top_k={self.settings.pilot_uncertain_top_k}"
+                if self.settings.pilot_uncertain_answers else "") + (
+                json.dumps(self.pipeline_values(), sort_keys=True) if self.settings.rag_profile != "paper" else "")),
             # parent_docs_store holds every chunk's text and metadata and is written only by ingest.py.
             # chroma_db is not hashed: ChromaDB rewrites its files whenever it opens them.
             "kb_version": kb_fingerprint(self.settings.parent_store_path),
         }
 
-    def answer(self, question: str, ground_truth: dict | None) -> ChatOutcome:
+    def answer(self, question: str, ground_truth: dict | None,
+               history: list[dict] | None = None) -> ChatOutcome:
+        # A follow-up ("A za master?") becomes a standalone question once, here: retrieval, the strict answer
+        # and the second pass then all use the same text (query() would otherwise rewrite it a second time).
+        standalone = question
+        if history and self.settings.pilot_history_turns > 0:
+            standalone = self.engine.contextualize(question, history[-2 * self.settings.pilot_history_turns:])
         relevance, docs = None, None
-        if (ground_truth and ground_truth.get("answerable")) or self.settings.pilot_uncertain_answers:
+        if ground_truth and ground_truth.get("answerable"):
             # Retrieval is deterministic: this is the same ranked list that query() will use
-            docs, _, _ = self.engine.correct_and_retrieve(question)
+            docs, _, _ = self.engine.correct_and_retrieve(standalone)
             pre_ids = [self._rag.doc_key(d) for d, _ in docs]
-            if ground_truth and ground_truth.get("answerable"):
-                relevance = [is_relevant(d, ground_truth) for d, _ in docs]
-        result = self.engine.query(question)
+            relevance = [is_relevant(d, ground_truth) for d, _ in docs]
+        result = self.engine.query(standalone)
         if docs is not None and pre_ids != result.retrieved_ids:
-            relevance, docs = None, None  # should not happen; never use a different list
+            relevance = None  # should not happen; never use a different list
         outcome = outcome_from_result(result, relevance)
-        if (self.settings.pilot_uncertain_answers and outcome.fields["refused"] and not result.error and docs):
-            self._uncertain_pass(question, docs, outcome)
+        outcome.fields["rewritten_query"] = standalone if standalone != question else None
+        if self.settings.pilot_uncertain_answers and outcome.fields["refused"] and not result.error:
+            self._uncertain_pass(standalone, outcome)
+        if outcome.fields["refused"] and not result.error:
+            add_related_docs(outcome, self.settings.pilot_related_docs)
         return outcome
 
-    def _uncertain_pass(self, question: str, docs: list, outcome: ChatOutcome) -> None:
-        """Second, clearly labelled best-effort answer from the same retrieved context."""
+    def _wide_retrieve(self, corrected_query: str) -> list:
+        """Wider retrieval for the second pass, without the retrieval refusal threshold: a refusal by the
+        reranker threshold returns no chunks at all, but the closest ones may still hold a related rule."""
+        wide = self._wide_engine()
+        _, alpha = wide._routed(corrected_query)
+        if wide.rag_type == "parent":
+            return wide._retrieve_parent(corrected_query, alpha)
+        return wide._retrieve_naive(corrected_query, alpha)
+
+    def _uncertain_pass(self, question: str, outcome: ChatOutcome) -> None:
+        """Second, clearly labelled best-effort answer from a wider retrieved context."""
         from langchain_core.messages import HumanMessage, SystemMessage
 
+        try:  # same corrected query and hybrid search, only more chunks; no LLM call
+            docs = self._wide_retrieve(outcome.fields.get("corrected_query") or question)
+        except Exception as exc:
+            docs = []
+            outcome.fields["extra_error"] = f"wide retrieval: {type(exc).__name__}: {exc}"[:300]
+        if not docs:
+            return
+        outcome.fields["extra_retrievals"] = [
+            {"rank": r, "doc_key": self._rag.doc_key(d), "score": s} for r, (d, s) in enumerate(docs, 1)]
         messages = [SystemMessage(content=UNCERTAIN_PROMPT),
                     HumanMessage(content=f"Kontekst:\n{self.engine.build_context(docs)}\n\nPitanje studenta: {question}")]
         start = time.time()
@@ -137,6 +204,16 @@ class RagChatBackend:
         apply_uncertain_response(outcome, response, round(time.time() - start, 3))
 
 
+def _glossary_engine(base):
+    """RAGEngine whose retrieval also searches the rulebook terms for student wording (query_glossary).
+    query() passes the original question to the LLM; only correct_and_retrieve() sees the expansion.
+    A subclass, so the wide second-pass copy (copy.copy) keeps the behaviour."""
+    class GlossaryRAGEngine(base):
+        def correct_and_retrieve(self, question: str):
+            return super().correct_and_retrieve(expand_query(question))
+    return GlossaryRAGEngine
+
+
 def _response_text(response) -> str:
     content = response.content
     if isinstance(content, list):  # thinking models return parts; keep the text parts only
@@ -145,17 +222,60 @@ def _response_text(response) -> str:
     return str(content).strip()
 
 
+def split_sources_line(text: str) -> tuple[str, list[int]]:
+    """'…answer…\nIZVORI: 2, 7' → ('…answer…', [2, 7]). Without the line: (text, [])."""
+    m = SOURCES_LINE_RE.search(text)
+    if not m:
+        return text, []
+    return text[:m.start()].rstrip(), [int(n) for n in re.findall(r"\d+", m.group(1))]
+
+
 def apply_uncertain_response(outcome: ChatOutcome, response, elapsed: float) -> None:
     """Record the second pass and, if it found related information, show it as a labelled estimate."""
     usage = getattr(response, "usage_metadata", None) or {}
-    text = _response_text(response)
+    text, cited = split_sources_line(_response_text(response))
     outcome.fields.update(extra_prompt_tokens=usage.get("input_tokens"), extra_completion_tokens=usage.get("output_tokens"),
                           extra_time_s=elapsed, latency_s=round((outcome.fields.get("latency_s") or 0) + elapsed, 3))
     if not text or NO_RELATED_INFO in text or is_refusal(text):
         return  # nothing related in the context: the refusal stands
     outcome.fields.update(initial_answer=outcome.fields["answer"], answer=text, uncertain=True, refused=False)
     outcome.answer = UNCERTAIN_NOTE + text
-    outcome.sources = sorted({_pretty_source(r["doc_key"]) for r in outcome.retrievals})
+    read = outcome.fields.get("extra_retrievals") or outcome.retrievals  # the list the second pass was given
+    used = [r for r in read if r["rank"] in cited] or read  # no or invalid citation: everything it read
+    outcome.sources = sorted({_pretty_source(r["doc_key"]) for r in used})
+
+
+def add_related_docs(outcome: ChatOutcome, limit: int) -> None:
+    """With a refusal, offer the closest documents (one page per document) as "might help" links."""
+    if limit <= 0:
+        return
+    seen, related = set(), []
+    for r in outcome.fields.get("extra_retrievals") or outcome.retrievals:
+        name = unicodedata.normalize("NFC", r["doc_key"]).partition("#p")[0]
+        if name not in seen:
+            seen.add(name)
+            related.append(_pretty_source(r["doc_key"]))
+        if len(related) == limit:
+            break
+    outcome.related = related
+    outcome.fields["related_docs"] = related or None
+
+
+def displayed_answer(answer: str | None, error: str | None, uncertain: bool) -> str:
+    """The text the student saw for a stored interaction (the same rules as RagChatBackend.answer)."""
+    if error:
+        return USER_ERROR_MESSAGE
+    return (UNCERTAIN_NOTE if uncertain else "") + (answer or "")
+
+
+def stored_sources(i) -> list[str]:
+    """Source labels of a stored interaction; rows saved before the column existed are rebuilt from the
+    retrievals (an estimate's cited subset was not stored then, so it shows none)."""
+    if i.sources is not None:
+        return list(i.sources)
+    if i.refused or i.error or i.uncertain:
+        return []
+    return sorted({_pretty_source(r.doc_key) for r in i.retrievals})
 
 
 def outcome_from_result(result, relevance: list[bool] | None) -> ChatOutcome:
@@ -222,13 +342,30 @@ def source_links(sources: list[str], retrievals: list[dict], manifest_path: str)
     return [{"label": label, "url": by_label.get(label)} for label in sources]
 
 
-def resolve_config_id(requested: str, values: dict) -> str:
-    """'auto' → e.g. 'naive-a050-groq-fc-kb544029' (changes whenever the knowledge base changes)."""
+def resolve_config_id(requested: str, values: dict, uncertain_top_k: int | None = None,
+                      correction_mode: str = "legacy", bm25_tokenizer: str = "whitespace",
+                      query_translate: bool = False, pipeline: dict | None = None) -> str:
+    """'auto' → e.g. 'naive-a050-groq-fc-kb544029' (changes whenever the knowledge base changes).
+    'fc' = the paper's fuzzy correction, 'fcc' = conservative correction, 'nofc' = none.
+    '-stem' = stemmed BM25, '-tr' = also searched with an English translation.
+    '-unc' = second pass over the main top_k chunks; '-unc12' = second pass over a wider top 12.
+    pipeline (profile other than the paper's) adds e.g. '-bgem3-rr-gl' (embedding model, reranker on,
+    query glossary on);
+    the remaining switches are hashed into prompt_version."""
     if requested and requested != "auto":
         return requested
-    fc = "fc" if values["query_correction"] else "nofc"
-    unc = "-unc" if values.get("uncertain_answers") else ""
-    return f'{values["rag_type"]}-a{round(values["alpha"] * 100):03d}-{values["model_key"]}-{fc}{unc}-kb{values["kb_version"][:6]}'
+    fc = ("fcc" if correction_mode == "conservative" else "fc") if values["query_correction"] else "nofc"
+    unc = ""
+    if values.get("uncertain_answers"):
+        wide = uncertain_top_k and uncertain_top_k > values["top_k"]
+        unc = f"-unc{uncertain_top_k}" if wide else "-unc"
+    extra = ("-stem" if bm25_tokenizer == "stemmed" else "") + ("-tr" if query_translate else "")
+    if pipeline and pipeline.get("profile") != "paper":
+        emb = re.sub(r"[^a-z0-9]", "", pipeline["embedding"].rsplit("/", 1)[-1].lower())[:8]
+        extra += f"-{emb}" + ("-rr" if pipeline.get("reranker") not in (None, "none") else "")
+        extra += "-gl" if pipeline.get("glossary") else ""
+    return (f'{values["rag_type"]}-a{round(values["alpha"] * 100):03d}-{values["model_key"]}-{fc}{unc}{extra}'
+            f'-kb{values["kb_version"][:6]}')
 
 
 def sync_system_config(db: Session, config_id: str, values: dict) -> SystemConfig:

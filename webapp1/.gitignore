@@ -9,3 +9,6 @@ kb/cache/
 kb/data/
 kb/chroma_db/
 kb/parent_docs_store/
+# bge-m3 index (rebuilt by tools/sync_ibu_docs.py --force-ingest; too large for git)
+kb/chroma_*/
+kb/store_*/

@@ -67,6 +67,9 @@ def test_retrieval_matches_paper(rag_type, alpha, questions, paper_kb):
     from webapp1.research import is_relevant, rank_metrics
 
     backend = RagChatBackend(Settings(pilot_rag_type=rag_type, pilot_alpha=alpha, pilot_query_correction=True,
+                                      pilot_correction_mode="legacy",  # the paper's correction
+                                      pilot_bm25_tokenizer="whitespace", rag_profile="paper", pilot_query_glossary=False,
+                                      embedding_model="sentence-transformers/all-MiniLM-L6-v2",
                                       chroma_path=str(paper_kb / "chroma_db"),
                                       parent_store_path=str(paper_kb / "parent_docs_store")))
     expected = _paper_rows(rag_type, alpha)

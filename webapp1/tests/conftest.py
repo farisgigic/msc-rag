@@ -53,8 +53,9 @@ class FakeBackend:
     def config_values(self) -> dict:
         return dict(FAKE_CONFIG)
 
-    def answer(self, question: str, ground_truth: dict | None) -> ChatOutcome:
+    def answer(self, question: str, ground_truth: dict | None, history: list[dict] | None = None) -> ChatOutcome:
         self.calls.append((question, ground_truth))
+        self.histories = getattr(self, "histories", []) + [history]
         refused = "parking" in question.lower()
         answer = ("Nažalost, nemam tu informaciju u bazi." if refused
                   else "Čas traje **45 minuta**. <script>alert(1)</script>")

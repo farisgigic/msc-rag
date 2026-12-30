@@ -7,10 +7,15 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONHASHSEED=0 \
     HF_HOME=/app/.cache/huggingface \
     APP_ENV=production \
-    # the web app was built and tested on the paper's pipeline (MiniLM index, no reranker);
-    # chatbot/.env is not in the image, and the chatbot's own defaults are now bge-m3 + reranker
-    RAG_PROFILE=paper \
-    EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+    # chatbot/'s optimised pipeline over webapp1/kb/chroma_bgem3 (bge-m3, ~3 GB RAM). The bge-reranker-v2-m3
+    # cross-encoder is off: on App Service B-series CPUs it took ~2 min per question (2026-12-30).
+    # RAG_PROFILE=paper + the MiniLM index is the paper's pipeline.
+    RAG_PROFILE=current \
+    EMBEDDING_MODEL=BAAI/bge-m3 \
+    RERANKER=none \
+    OMP_NUM_THREADS=4 \
+    MKL_NUM_THREADS=4 \
+    TOKENIZERS_PARALLELISM=false
 
 WORKDIR /app
 
@@ -27,12 +32,13 @@ COPY chatbot/data/eval_questions.json chatbot/data/eval_questions.json
 COPY webapp1 webapp1
 
 # Download the embedding model at build time so the container never fetches it at runtime
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('sentence-transformers/all-MiniLM-L6-v2')"
+# (to use the reranker on a faster CPU, also download CrossEncoder('BAAI/bge-reranker-v2-m3') and unset RERANKER)
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('BAAI/bge-m3')"
 
 RUN useradd --create-home --uid 10001 app && chown -R app /app
 USER app
 
 EXPOSE 8000
-# PORT is set by platforms such as Railway; 8000 otherwise. One worker ≈ 0.9 GB RAM.
+# PORT is set by platforms such as Railway; 8000 otherwise. One worker ≈ 3 GB RAM (bge-m3).
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s CMD python -c "import os,urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('PORT', '8000')).status == 200 else 1)"
 CMD ["sh", "-c", "alembic -c webapp1/alembic.ini upgrade head && uvicorn webapp1.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers ${WEB_WORKERS:-1} --proxy-headers --forwarded-allow-ips='*'"]

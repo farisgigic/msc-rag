@@ -1,46 +1,76 @@
 {% extends "base.html" %}
 {% block title %}{{ "Scenarij" if scenario else "Chat" }}{% endblock %}
 {% block main_class %}chat-main{% endblock %}
+{% block body_class %}page-chat{% endblock %}
 {% block content %}
 <div class="chat-layout">
-  <aside class="chat-side">
+  <aside class="chat-side" aria-label="Pomoć">
     {% if scenario %}
-      <p class="eyebrow">Scenarij</p>
-      <div class="task-card">
-        <p>{{ scenario.task_text }}</p>
+      <div class="side-block">
+        <p class="eyebrow">Scenarij{% if assignment.completed_at %} <span class="badge">Završen</span>{% endif %}</p>
+        <div class="task-card"><p>{{ scenario.task_text }}</p></div>
+        <p class="muted small">Napiši pitanje svojim riječima. Scenarij je završen kad ocijeniš odgovor.</p>
       </div>
-      <p class="muted small">Napišite pitanje svojim riječima. Scenarij je završen kad ocijenite odgovor.</p>
-      {% if assignment.completed_at %}<p class="badge">Završen</p>{% endif %}
     {% else %}
-      <p class="eyebrow">Kako pitati</p>
-      <ul class="tips">
-        <li><strong>Pravila, ispiti, stipendije</strong> → na bosanskom</li>
-        <li><strong>Predmeti i semestri</strong> → na engleskom, puni naziv programa</li>
-        <li>Jedno pitanje, punom rečenicom</li>
-      </ul>
-      <p class="eyebrow">Probaj</p>
-      <div class="examples">
-        <button type="button" class="example">Koliko puta mogu izaći na isti ispit?</button>
-        <button type="button" class="example">Kako dobiti stipendiju?</button>
-        <button type="button" class="example">What courses are in the first semester of Information Technology?</button>
-      </div>
-      <p class="muted small">Ne upisuj lične podatke.</p>
+      <details class="chat-help" id="chat-help" open>
+        <summary><span>Kako pitati</span><span class="muted small">savjeti i primjeri</span></summary>
+        <div class="chat-help-body">
+          <ul class="tips">
+            <li>Pitaj <strong>na bosanskom ili engleskom</strong></li>
+            <li>Navedi <strong>program i ciklus</strong> (npr. IT, prvi ciklus) kad pitaš o predmetima ili pravilima</li>
+            <li>Jedno pitanje po poruci; možeš nastaviti, npr. „A na masteru?“</li>
+          </ul>
+          <p class="eyebrow">Probaj</p>
+          <div class="examples">
+            <button type="button" class="example">Koliko puta mogu izaći na isti ispit?</button>
+            <button type="button" class="example">Kako dobiti stipendiju?</button>
+            <button type="button" class="example">Koji su predmeti u prvom semestru IT-a na prvom ciklusu?</button>
+          </div>
+          <p class="muted small">Ne upisuj lične podatke.</p>
+        </div>
+      </details>
     {% endif %}
-    <a class="link" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">← Početna</a>
+    <a class="link side-back" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">← Početna</a>
   </aside>
 
   <section class="chat" aria-label="Razgovor">
-    <div id="messages" class="messages" aria-live="polite">
-      <div class="msg msg-bot"><p>Zdravo! Pitaj me nešto o studiranju na IBU ili klikni na jedan od primjera. Nakon odgovora ga ocijeni. 🙂</p></div>
+    <div class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">IBU</span>
+      <div class="chat-title">
+        <strong>IBU asistent</strong>
+        <small>Odgovara iz zvaničnih IBU dokumenata</small>
+      </div>
+      {% if history %}
+      <a class="btn btn-small btn-secondary new-chat" href="?new=1" title="Počni prazan razgovor; ovaj ostaje sačuvan">+ Novi razgovor</a>
+      {% endif %}
     </div>
-    <form id="chat-form" class="composer" autocomplete="off"
-          data-scenario="{{ scenario.id if scenario else '' }}" data-max="{{ settings.max_question_chars }}">
-      <label for="question" class="sr-only">Vaše pitanje</label>
-      <textarea id="question" name="question" rows="2" maxlength="{{ settings.max_question_chars }}"
-                placeholder="Napiši pitanje…" required></textarea>
-      <button class="btn" type="submit" id="send">Pošalji</button>
-    </form>
-    <p id="status" class="status" role="status"></p>
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="msg msg-bot"><p>Zdravo! Pitaj me nešto o studiranju na IBU ili izaberi jedan od primjera. Nakon odgovora ga ocijeni. 🙂</p></div>
+      {% if history %}<p class="history-note">Nastavak prethodnog razgovora</p>{% endif %}
+      {% macro doc_links(docs, cls, prefix) %}{% if docs %}<div class="{{ cls }}">{{ prefix }}
+          {%- for d in docs %}{{ "; " if not loop.first }}{% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer" title="Otvori zvanični dokument">{{ d.label }}</a>{% else %}{{ d.label }}{% endif %}{% endfor %}</div>{% endif %}{% endmacro %}
+      {% for m in history %}
+      <div class="msg msg-user"><p>{{ m.question }}</p></div>
+      <div class="msg msg-bot{{ ' msg-error' if m.failed }}{{ ' msg-uncertain' if m.uncertain }}">
+        {{ m.answer_html }}
+        {{ doc_links(m.sources, "msg-sources", "Izvori: ") }}
+        {{ doc_links(m.related, "msg-related", "Možda vam pomognu ovi dokumenti (ne sadrže nužno odgovor): ") }}
+        {% if not m.failed %}{% if m.rated %}<p class="fb-done">Ocijenjeno ✓</p>{% else %}<div class="fb-slot" data-interaction="{{ m.id }}"></div>{% endif %}{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    <div class="composer-wrap">
+      <p id="status" class="status" role="status"></p>
+      <form id="chat-form" class="composer" autocomplete="off"
+            data-scenario="{{ scenario.id if scenario else '' }}" data-session="{{ chat_session_id }}"
+            data-max="{{ settings.max_question_chars }}">
+        <label for="question" class="sr-only">Tvoje pitanje</label>
+        <textarea id="question" name="question" rows="1" maxlength="{{ settings.max_question_chars }}"
+                  placeholder="Napiši pitanje…" required></textarea>
+        <button class="btn btn-send" type="submit" id="send" aria-label="Pošalji"><span>Pošalji</span></button>
+      </form>
+      <p class="composer-note">Istraživački prototip — nije zvanični IBU servis. Provjeri važne informacije u Studentskoj službi. · <a href="/privacy">Privatnost</a></p>
+    </div>
   </section>
 </div>
 
@@ -86,4 +116,5 @@
   </form>
 </template>
 {% endblock %}
+{% block footer %}{% endblock %}
 {% block scripts %}<script src="/static/js/chat.js" defer></script>{% endblock %}
