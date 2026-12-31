@@ -1,10 +1,11 @@
 name: Request review
 
 on:
-  # pull_request_target daje token s pravom pisanja i za PR-ove iz forkova.
-  # Sigurno je jer ovaj job ne checkoutuje niti pokreće kod iz PR-a.
-  pull_request_target:
-    types: [opened, reopened, ready_for_review]
+  # pull_request (ne pull_request_target, koji je na ovom repou padao sa startup_failure).
+  # Token ima pravo pisanja samo za PR-ove iz istog repoa, ne iz forkova.
+  # synchronize: nakon novog commita review se ponovo traži (stari approval se odbacuje).
+  pull_request:
+    types: [opened, reopened, ready_for_review, synchronize]
 
 permissions:
   pull-requests: write
