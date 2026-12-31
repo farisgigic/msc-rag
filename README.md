@@ -12,8 +12,6 @@ magistarski/
 ├── chatbot/          RAG engine, ingest, evaluacije, eksperimenti i rezultati za rad
 ├── webapp1/          pilot web aplikacija, aktivna verzija (produkcija na Azure-u)
 ├── webapp/           prva verzija pilot aplikacije (zamrznuta, ima bs/en prevod UI-a)
-├── documentation/    prijedlog teze, šablon i verzije IJCSMC članka
-├── dokumentacija/    dokumentacija projekta (bosanski)
 ├── .github/          GitHub Actions i pravila za naslov PR-a (RULES.md)
 ├── DEPLOY.md         kratko uputstvo za deploy webapp1 na Azure
 ├── komande.txt       komande za lokalno pokretanje i lista otvorenih zadataka
