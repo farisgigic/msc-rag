@@ -11,7 +11,7 @@ Repozitorij sadrži RAG chatbot koji odgovara na studentska pitanja o pravilima 
 magistarski/
 ├── chatbot/          RAG engine, ingest, evaluacije, eksperimenti i rezultati za rad
 ├── webapp1/          pilot web aplikacija, aktivna verzija (produkcija na Azure-u)
-├── webapp/           prva verzija pilot aplikacije (zamrznuta, ima bs/en prevod UI-a)
+├── webapp/           prva verzija pilot aplikacije (zamrznuta)
 ├── .github/          GitHub Actions i pravila za naslov PR-a (RULES.md)
 ├── DEPLOY.md         kratko uputstvo za deploy webapp1 na Azure
 ├── komande.txt       komande za lokalno pokretanje i lista otvorenih zadataka
@@ -34,6 +34,7 @@ Svaki od foldera `chatbot/`, `webapp/` i `webapp1/` ima svoj `README.md` (detalj
 ### `webapp1/` — pilot aplikacija (aktivna)
 
 FastAPI + Jinja2 aplikacija na adresi https://ibu-rag-pilot.azurewebsites.net.
+- Interfejs na bosanskom i engleskom (prekidač BS/EN u zaglavlju).
 - Prijava Google nalogom `@stu.ibu.edu.ba`, saglasnost za istraživanje, chat s pamćenjem razgovora, klikabilni izvori (PDF se otvara na citiranoj stranici), ocjene odgovora, SUS upitnik, bodovi za učešće.
 - Admin dio: lista i upravljanje studentima, metrike, greške, pravila bodovanja, pseudonimni izvoz istraživačkih podataka.
 - Vlastiti KB u `webapp1/kb/`, sinhronizovan sa zvanične IBU stranice pravilnika (`tools/sync_ibu_docs.py`).
@@ -41,7 +42,7 @@ FastAPI + Jinja2 aplikacija na adresi https://ibu-rag-pilot.azurewebsites.net.
 
 ### `webapp/` — prva verzija pilot aplikacije
 
-Ista namjena kao `webapp1/`, ali koristi indeks iz `chatbot/` i postavke iz rada (MiniLM). Zamrznuta je; jedino ona ima bs/en prevod interfejsa.
+Ista namjena kao `webapp1/`, ali koristi indeks iz `chatbot/` i postavke iz rada (MiniLM). Zamrznuta je.
 
 ## Brzi start
 
