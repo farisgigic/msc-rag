@@ -1,0 +1,31 @@
+name: Request review
+
+on:
+  # pull_request_target daje token s pravom pisanja i za PR-ove iz forkova.
+  # Sigurno je jer ovaj job ne checkoutuje niti pokreće kod iz PR-a.
+  pull_request_target:
+    types: [opened, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request-review:
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Zatraži review od drugog autora
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+        run: |
+          # Autor ne može biti reviewer svog PR-a, pa se traži onaj drugi; za ostale oba
+          case "$AUTHOR" in
+            farisgigic) reviewers="farisymp" ;;
+            farisymp)   reviewers="farisgigic" ;;
+            *)          reviewers="farisgigic,farisymp" ;;
+          esac
+          echo "Autor: $AUTHOR -> reviewer: $reviewers"
+          gh pr edit "$PR" --add-reviewer "$reviewers"

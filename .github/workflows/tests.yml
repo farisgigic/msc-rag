@@ -1,0 +1,27 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  webapp1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: webapp1/requirements.txt
+
+      - name: Instaliraj zavisnosti
+        run: |
+          # torch CPU posebno (kao u Dockerfile-u), inače pip povuče CUDA verziju od nekoliko GB
+          pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r webapp1/requirements.txt
+
+      - name: Pokreni testove
+        run: python -m pytest webapp1/tests -q
