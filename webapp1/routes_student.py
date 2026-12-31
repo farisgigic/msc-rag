@@ -1,6 +1,7 @@
 """Student pages and the chat/feedback API (roadmap Sections 7–9 and 12)."""
 
 import uuid
+from urllib.parse import urlsplit
 from datetime import datetime, time, timezone
 from typing import Literal
 
@@ -47,9 +48,28 @@ def landing(request: Request, auth: Auth | None = Depends(optional_auth)):
     return templates.TemplateResponse(request, "landing.html", _ctx(auth))
 
 
+# Pages a signed-out visitor can go back to; the rest would only bounce to sign-in.
+_PUBLIC_BACK_PATHS = {"/", "/withdrawn"}
+
+
+def _privacy_back_url(request: Request, auth: Auth | None) -> str:
+    """Back link for /privacy: the same-site page the visitor came from, else their home page."""
+    ref = urlsplit(request.headers.get("referer", ""))
+    path = ref.path or "/"
+    if (ref.netloc == request.url.netloc and path.startswith("/") and not path.startswith("//")
+            and path != "/privacy" and not path.startswith(("/auth/", "/lang/"))
+            and (auth or path in _PUBLIC_BACK_PATHS)):
+        return path + (f"?{ref.query}" if ref.query else "")
+    if not auth:
+        return "/"
+    if auth.user.role == "admin":
+        return "/admin"
+    return "/dashboard" if auth.user.has_consented else "/consent"
+
+
 @router.get("/privacy")
 def privacy(request: Request, auth: Auth | None = Depends(optional_auth)):
-    return templates.TemplateResponse(request, "privacy.html", _ctx(auth))
+    return templates.TemplateResponse(request, "privacy.html", _ctx(auth, back_url=_privacy_back_url(request, auth)))
 
 
 # ── Consent (roadmap Section 15.1: nothing is logged before consent) ──

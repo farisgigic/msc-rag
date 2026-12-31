@@ -31,7 +31,7 @@
           <form method="post" action="/auth/logout" class="inline">
             <button class="link-btn" type="submit">Odjava</button>
           </form>
-        {% else %}
+        {% elif request.url.path != "/privacy" %}
           <a href="/privacy">Privatnost</a>
         {% endif %}
       </nav>
@@ -46,8 +46,8 @@
   {% block footer %}
   <footer class="footer">
     <div class="wrap">
-      <p>Istraživački prototip (magistarski rad, IBU) — nije zvanični IBU servis. Za službene informacije javi se Studentskoj službi.
-        · <a href="/privacy">Privatnost</a></p>
+      <p>Istraživački prototip (magistarski rad, IBU) — nije zvanični IBU servis. Za službene informacije javi se Studentskoj službi.{% if request.url.path != "/privacy" %}
+        · <a href="/privacy">Privatnost</a>{% endif %}</p>
     </div>
   </footer>
   {% endblock %}

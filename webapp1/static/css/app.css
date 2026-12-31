@@ -65,6 +65,7 @@ main { padding-top: 32px; padding-bottom: 48px; flex: 1 0 auto; }  /* pushes the
 .btn-gold:hover { background: #7d663b; }
 .btn-small { padding: 6px 12px; font-size: .85rem; }
 .link { font-weight: 500; }
+.back-link { display: inline-block; margin: 0 0 12px; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 24px 0; }
 
 /* Landing */
