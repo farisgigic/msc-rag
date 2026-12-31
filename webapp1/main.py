@@ -52,7 +52,12 @@ def create_app(settings: Settings | None = None, backend: ChatBackend | None = N
             app.state.config_id = None
             if chat_backend is not None:
                 values = chat_backend.config_values()
-                app.state.config_id = resolve_config_id(settings.pilot_config_id, values)
+                app.state.config_id = resolve_config_id(settings.pilot_config_id, values,
+                                                         settings.pilot_uncertain_top_k,
+                                                         settings.pilot_correction_mode,
+                                                         settings.pilot_bm25_tokenizer,
+                                                         settings.pilot_query_translate,
+                                                         getattr(chat_backend, "pipeline_values", dict)())
                 sync_system_config(db, app.state.config_id, values)
                 log.info("Pilot configuration: %s", app.state.config_id)
             app.state.chat_backend = chat_backend

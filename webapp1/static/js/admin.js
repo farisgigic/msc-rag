@@ -6,6 +6,9 @@
     dialog.querySelectorAll("[data-field]").forEach((el) => { el.textContent = data[el.dataset.field] || ""; });
   }
 
+  // "Po stranici" select: apply immediately (a button is shown without JavaScript)
+  document.querySelectorAll(".js-autosubmit").forEach((el) => el.addEventListener("change", () => el.form.submit()));
+
   document.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => document.getElementById(btn.dataset.open).showModal());
   });

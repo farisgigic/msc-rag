@@ -9,15 +9,36 @@
 {% if msg %}<p class="notice" role="status">{{ msg }}</p>{% endif %}
 {% if err %}<p class="error-box" role="alert">{{ err }}</p>{% endif %}
 
+{% macro th(label, column) -%}
+  {%- set active = sort == column -%}
+  <th{% if active %} aria-sort="{{ 'ascending' if dir == 'asc' else 'descending' }}"{% endif %}>
+    <a class="sort-link{{ ' active' if active }}" href="{{ sort_url(column) }}">{{ label }}<span class="sort-arrow" aria-hidden="true">{{ ('▲' if dir == 'asc' else '▼') if active else '↕' }}</span></a></th>
+{%- endmacro %}
+
 <form method="get" class="search"><label class="sr-only" for="q">Pretraga</label>
-  <input id="q" name="q" value="{{ q }}" placeholder="email, ime ili participant ID"><button class="btn btn-small">Traži</button></form>
+  <input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="dir" value="{{ dir }}"><input type="hidden" name="per" value="{{ per }}">
+  <input id="q" name="q" value="{{ q }}" placeholder="email, ime ili participant ID"><button class="btn btn-small">Traži</button>
+  {% if q %}<a class="small" href="{{ url(q='', page=1) }}">Poništi</a>{% endif %}</form>
+
+<div class="list-meta">
+  <span class="muted small">{% if total %}Prikazano {{ first }}–{{ last }} od {{ total }}{% else %}Nema rezultata{% endif %} · administratori su uvijek prvi</span>
+  <form method="get" class="per-page">
+    {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+    <input type="hidden" name="sort" value="{{ sort }}"><input type="hidden" name="dir" value="{{ dir }}">
+    <label class="small muted" for="per">Po stranici</label>
+    <select id="per" name="per" class="js-autosubmit">{% for n in page_sizes %}<option value="{{ n }}"{{ ' selected' if n == per }}>{{ n }}</option>{% endfor %}</select>
+    <noscript><button class="btn btn-small">OK</button></noscript>
+  </form>
+</div>
+
 <div class="table-wrap"><table class="table">
-  <thead><tr><th>Participant</th><th>Email</th><th>Ime</th><th>Uloga</th><th>Status</th><th>Registracija</th><th>Zadnja aktivnost</th>
-    <th>Sesije</th><th>Pitanja</th>{% if settings.scenarios_enabled %}<th>Scenariji</th>{% endif %}<th>Bodovi</th><th>Akcije</th></tr></thead>
+  <thead><tr>{{ th("Participant", "participant") }}{{ th("Email", "email") }}{{ th("Ime", "name") }}<th>Uloga</th>{{ th("Status", "status") }}
+    {{ th("Registracija", "created") }}{{ th("Zadnja aktivnost", "last_seen") }}{{ th("Sesije", "sessions") }}{{ th("Pitanja", "questions") }}
+    {% if settings.scenarios_enabled %}<th>Scenariji</th>{% endif %}{{ th("Bodovi", "points") }}<th>Akcije</th></tr></thead>
   <tbody>
   {% for r in rows %}
-    <tr><td><a href="/admin/students/{{ r.u.id }}">{{ r.u.participant_id }}</a></td><td>{{ r.u.email }}</td><td>{{ r.u.display_name or "" }}</td>
-      <td>{{ r.u.role }}</td>
+    <tr{% if r.u.role == "admin" %} class="row-admin"{% endif %}><td><a href="/admin/students/{{ r.u.id }}">{{ r.u.participant_id }}</a></td><td>{{ r.u.email }}</td><td>{{ r.u.display_name or "" }}</td>
+      <td>{% if r.u.role == "admin" %}<span class="badge">admin</span>{% else %}{{ r.u.role }}{% endif %}</td>
       <td>{{ r.u.status }}{% if r.u.google_sub.startswith("pending:") %} <span class="badge badge-muted" title="Dodan ručno; još se nije prijavio">čeka prijavu</span>{% endif %}</td>
       <td>{{ r.u.created_at.strftime("%Y-%m-%d") }}</td>
       <td>{{ r.u.last_seen_at.strftime("%Y-%m-%d %H:%M") if r.u.last_seen_at else "" }}</td>
@@ -34,6 +55,18 @@
   {% else %}<tr><td colspan="12">Nema rezultata.</td></tr>{% endfor %}
   </tbody>
 </table></div>
+
+{% if pages > 1 %}
+<nav class="pagination" aria-label="Stranice">
+  {% if page > 1 %}<a href="{{ url(page=page - 1) }}" rel="prev">‹ Prethodna</a>{% else %}<span class="disabled">‹ Prethodna</span>{% endif %}
+  {% set shown = [1, pages] + range(page - 2, page + 3)|list %}
+  {% for n in range(1, pages + 1) if n in shown %}
+    {% if loop.previtem is defined and n - loop.previtem > 1 %}<span class="gap">…</span>{% endif %}
+    {% if n == page %}<span class="current" aria-current="page">{{ n }}</span>{% else %}<a href="{{ url(page=n) }}">{{ n }}</a>{% endif %}
+  {% endfor %}
+  {% if page < pages %}<a href="{{ url(page=page + 1) }}" rel="next">Sljedeća ›</a>{% else %}<span class="disabled">Sljedeća ›</span>{% endif %}
+</nav>
+{% endif %}
 
 {# ── Add student ── #}
 <dialog id="dlg-add" class="modal" aria-labelledby="dlg-add-title">

@@ -115,6 +115,21 @@ def test_chat_stores_interaction_and_sanitizes(client, backend):
         assert i.scenario_id is None and i.hit_at_5 is None
 
 
+def test_follow_up_gets_the_chat_history(client, backend):
+    login(client, STUDENT)
+    token = csrf_of(client, "/chat")
+    first = _chat(client, "Koliko traje jedan čas na bachelor studiju?", token=token).json()
+    r = client.post("/api/chat", json={"question": "A na masteru?", "chat_session_id": first["chat_session_id"]},
+                    headers={"X-CSRF-Token": token})
+    assert r.status_code == 200, r.text
+    assert backend.histories[0] == []
+    assert [m["role"] for m in backend.histories[1]] == ["user", "assistant"]
+    assert backend.histories[1][0]["content"] == "Koliko traje jedan čas na bachelor studiju?"
+    # a new chat starts without history
+    _chat(client, "Koliko traje ispitni rok?", token=token)
+    assert backend.histories[2] == []
+
+
 def test_question_validity_and_daily_session_points(client):
     login(client, STUDENT)
     token = csrf_of(client, "/chat")

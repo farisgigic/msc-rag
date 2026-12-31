@@ -28,9 +28,17 @@ SHA-256), `exclude` (55: laws, strategies, reports, employee-only rules, Statut)
 discipline rulebook, whose Drive link requires an IBU login; its official link is still cited). A document that
 appears on the page later is reported as NEW and is not added until you move it to `include` or `exclude`.
 
-**Embedding model:** the app and the sync script pin `EMBEDDING_MODEL` (MiniLM) and `RAG_PROFILE=paper` from
-`config.py`, so `chatbot/.env` (now bge-m3 + reranker) never applies to `webapp1/kb`. Without this pin the chat
-was disabled (384 vs 1024 dimensions) and a sync started a bge-m3 rebuild of the index.
+**Retrieval pipeline (since 2026-12-29):** the app and the sync script pin `EMBEDDING_MODEL=BAAI/bge-m3`,
+`RAG_PROFILE=current` and the index paths `kb/chroma_bgem3` + `kb/store_bgem3` from `config.py`
+(`chatbot/.env` never applies to `webapp1/kb`). `current` is `chatbot/`'s optimised pipeline: structural chunks
+(articles, cleaned PDF text, document/program/cycle metadata), stemmed BM25, RRF fusion, `bge-reranker-v2-m3`,
+refusal on the reranker score, language routing for English questions, prompt v2 with citations, and rewriting of
+follow-up questions from the last `PILOT_HISTORY_TURNS` turns of the chat. Its switches can be overridden with
+environment variables of the same name (`RERANKER=none`, `RERANK_CANDIDATES`, `REFUSAL_THRESHOLD`, ...).
+The configuration id names the pipeline (`…-stem-bgem3-rr-kb…`); the other switches are hashed into
+`prompt_version`. Memory: ~4.5 GB per worker (B3 / P1v3 or larger on Azure).
+The paper's pipeline is still available: `RAG_PROFILE=paper`, `EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2`,
+`CHROMA_PATH=…/kb/chroma_db`, `PARENT_STORE_PATH=…/kb/parent_docs_store`, `PILOT_BM25_TOKENIZER=whitespace`.
 
 **Reproducibility:** `kb/manifest.json` records each document's official link, SHA-256 and download date. Re-indexing
 changes the KB fingerprint and therefore `config_id` — do not sync during a pilot phase.
@@ -120,7 +128,7 @@ alembic -c webapp1/alembic.ini revision --autogenerate -m "..."
 
 ## Deploy (Docker Compose: app + PostgreSQL + Caddy with automatic HTTPS)
 
-1. Build the knowledge-base indexes: `cd chatbot && python ingest.py`. They are copied into the image.
+1. Build the knowledge-base indexes: `webapp1/tools/sync_ibu_docs.py --force-ingest` (writes `webapp1/kb/chroma_bgem3` + `store_bgem3`). They are copied into the image.
 2. Create `webapp1/.env` from `.env.example` with production values:
    - `APP_ENV=production`
    - `PUBLIC_BASE_URL=https://<domain>`
@@ -143,8 +151,12 @@ docker compose -f webapp1/docker-compose.yml --env-file webapp1/.env up -d --bui
 
 ```bash
 chatbot/venv/bin/python webapp1/tools/curriculum_summaries.py
-cd chatbot && PYTHONHASHSEED=0 venv/bin/python ingest.py
+PYTHONHASHSEED=0 chatbot/venv/bin/python webapp1/tools/sync_ibu_docs.py --force-ingest
 ```
+
+  (`sync_ibu_docs.py` indexes `webapp1/kb/data` into the paths from `config.py`; add
+  `EMBED_CACHE_FROM=webapp1/kb/chroma_bgem3` to reuse the vectors of unchanged chunks — it reads
+  `<parent>/store/index_meta.json`, so point it at a copy laid out as `…/chroma` + `…/store`.)
 
   Then restart the server. The configuration name (`…-kb<fingerprint>`) changes by itself.
 - The paper's original knowledge base is backed up in `chatbot/kb_backup_paper_2026-11-10/`.

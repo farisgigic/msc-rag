@@ -245,14 +245,18 @@ def copy_local(entries: list) -> dict:
     return {"files": files, "changed": changed}
 
 
-def ingest() -> None:
-    # Same embedding model and RAG profile as the app (webapp1/config.py), never chatbot/.env's (bge-m3).
+def get_settings():
     sys.path.insert(0, str(ROOT))
-    from webapp1.config import get_settings
+    from webapp1.config import get_settings as _get_settings
+    return _get_settings()
+
+
+def ingest() -> None:
+    # Same embedding model, RAG profile and index paths as the app (webapp1/config.py), never chatbot/.env's.
     settings = get_settings()
     env = {**os.environ, "EMBEDDING_MODEL": settings.embedding_model, "RAG_PROFILE": settings.rag_profile}
     cmd = [sys.executable, str(CHATBOT_DIR / "ingest.py"), "--data-dir", str(DATA_DIR),
-           "--chroma-path", str(KB_DIR / "chroma_db"), "--parent-store-path", str(KB_DIR / "parent_docs_store")]
+           "--chroma-path", settings.chroma_path, "--parent-store-path", settings.parent_store_path]
     print(f"\nIndeksiram webapp1/kb (chatbot/ingest.py, {settings.embedding_model}, profil {settings.rag_profile}) ...")
     subprocess.run(cmd, cwd=CHATBOT_DIR, check=True, env=env)
 
@@ -291,7 +295,7 @@ def main() -> None:
           f"{len(manifest['local'])} lokalnih fajlova)")
     if args.no_ingest:
         print("Indeksiranje preskočeno (--no-ingest).")
-    elif changed or args.force_ingest or not (KB_DIR / "parent_docs_store").exists():
+    elif changed or args.force_ingest or not Path(get_settings().parent_store_path).exists():
         ingest()
         print("Gotovo. Restartuj webapp1 — config_id će dobiti novi KB fingerprint.")
     else:

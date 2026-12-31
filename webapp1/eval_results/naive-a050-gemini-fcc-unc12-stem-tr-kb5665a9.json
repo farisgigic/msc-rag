@@ -1,0 +1,3166 @@
+{
+ "config_id": "naive-a050-gemini-fcc-unc12-stem-tr-kb5665a9",
+ "rows": [
+  {
+   "id": "P01",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko traje jedan čas na bachelor studiju i kolika je pauza između časova?",
+   "corrected_query": "Koliko traje jedan čas na bachelor studiju i kolika je pauza između časova?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija:\n\n* Nastava se odvija u časovima u trajanju od **45 minuta**.\n* Između dva časa nastave predviđena je pauza u trajanju od **15 minuta**.",
+   "seconds": 2.84
+  },
+  {
+   "id": "P01",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko traje jedan cas na bachelor studiju i kolika je pauza izmeđ časova?",
+   "corrected_query": "Koliko traje jedan cas na bachelor studiju i kolika je pauza izmeđ časova?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Nastava se odvija u časovima u trajanju od **45 minuta**, a između dva časa nastave predviđena je pauza u trajanju od **15 minuta**.",
+   "seconds": 6.87
+  },
+  {
+   "id": "P01",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko traje jedan cas na bachelor studiju i kolika je pauza izmedu casova?",
+   "corrected_query": "koliko traje jedan cas na bachelor studiju i kolika je pauza između casova?",
+   "corrections": [
+    [
+     "izmedu",
+     "između"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija:\n\n* Nastavni čas traje **45 minuta**.\n* Između dva časa nastave predviđena je pauza u trajanju od **15 minuta**.",
+   "seconds": 2.23
+  },
+  {
+   "id": "P02",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Ako zakasnim na predavanje više od 15 minuta, smijem li ući i hoće li mi se upisati prisustvo?",
+   "corrected_query": "Ako zakasnim na predavanje više od 15 minuta, smijem li ući i hoće li mi se upisati prisustvo?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema pravilima studiranja, studenti koji na predavanja ili praktičnu nastavu kasne više od 15 minuta **mogu prisustvovati nastavi**. \n\nMeđutim, detalj o tome kako se u tom slučaju evidentira prisustvo nije u potpunosti naveden u dostupnom dijelu teksta. \n\nZa detaljnije informacije, molimo vas da kontaktirate studentsku službu: \n* **Email:** studentskasluzba@ibu.edu.ba \n* **Tel:** +387 33 944 400",
+   "seconds": 2.68
+  },
+  {
+   "id": "P02",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Ako zakasnim na predavanje vise od 15 minuta, smijem li ući i hoće li mi se upisati prisutsvo?",
+   "corrected_query": "Ako zakasnim na predavanje vise od 15 minuta, smijem li ući i hoće li mi se upisati prisustvo?",
+   "corrections": [
+    [
+     "prisutsvo",
+     "prisustvo"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija (Član 31, stav 3), studenti koji na predavanja ili praktičnu nastavu kasne više od 15 minuta **mogu prisustvovati nastavi**. \n\nMeđutim, priloženi tekst pravila je prekinut na tom dijelu te ne sadrži potpunu informaciju o tome da li će vam se u tom slučaju evidentirati prisustvo. \n\nZa tačne detalje o evidenciji prisustva u slučaju kašnjenja, molim vas da kontaktirate studentsku službu: \n- **Email:** studentskasluzba@ibu.edu.ba \n- **Tel:** +387 33 944 400",
+   "seconds": 2.68
+  },
+  {
+   "id": "P02",
+   "variant": "plain",
+   "answerable": true,
+   "question": "ako zakasnim na predavanje vise od 15 minuta, smijem li uci i hoce li mi se upisati prisustvo?",
+   "corrected_query": "ako zakasnim na predavanje vise od 15 minuta, smijem li uci i hoce li mi se upisati prisustvo?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija (Član 31, stav 3):\n\n* Studenti koji na predavanja ili praktičnu nastavu kasne više od 15 minuta **mogu prisustvovati nastavi**, ali nastavak pravila o samom upisivanju prisustva nije u potpunosti naveden u dostupnom kontekstu.\n\nZa detaljne informacije o evidentiranju prisustva u tom slučaju, molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 2.8
+  },
+  {
+   "id": "P03",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Do kada moram donijeti opravdanje za izostanak sa nastave na bachelor studiju?",
+   "corrected_query": "Do kada moram donijeti opravdanje za izostanak sa nastave na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za prvi ciklus studija*, opravdanje za izostanak sa nastave morate dostaviti šefu odsjeka najkasnije pet radnih dana od dana povratka na nastavu. U suprotnom, opravdanje će automatski biti odbačeno kao neblagovremeno.",
+   "seconds": 3.79
+  },
+  {
+   "id": "P03",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Do kada moram donijeti opravdanje za izostanak sa nastave na bahcelor studiju?",
+   "corrected_query": "Do kada moram donijeti opravdanje za izostanak sa nastave na bachelor studiju?",
+   "corrections": [
+    [
+     "bahcelor",
+     "bachelor"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za prvi ciklus studija*, opravdanje za izostanak sa nastave morate dostaviti šefu odsjeka najkasnije pet radnih dana od dana povratka na nastavu; u suprotnom, automatski će biti odbačeno kao neblagovremeno.",
+   "seconds": 5.41
+  },
+  {
+   "id": "P03",
+   "variant": "plain",
+   "answerable": true,
+   "question": "do kada moram donijeti opravdanje za izostanak sa nastave na bachelor studiju?",
+   "corrected_query": "do kada moram donijeti opravdanje za izostanak sa nastave na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za prvi ciklus studija*, opravdanje se mora dostaviti šefu odsjeka najkasnije pet radnih dana od dana povratka studenta na nastavu, jer će u suprotnom automatski biti odbačeno kao neblagovremeno.",
+   "seconds": 4.11
+  },
+  {
+   "id": "P04",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko časova smijem propustiti iz jednog predmeta, a da još mogu izaći na završni ispit?",
+   "corrected_query": "Koliko časova smijem propustiti iz jednog predmeta, a da još mogu izaći na završni ispit?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Da biste imali pravo izaći na završni ispit, morate prisustvovati na **najmanje 70%** zakazanih časova do kraja semestra. \n\nTo znači da smijete propustiti **najviše 30%** nastave iz tog predmeta.",
+   "seconds": 2.68
+  },
+  {
+   "id": "P04",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko casova smijem propustiti iz jednog predmeta, a da još mogu izaći na zavrsni ispit?",
+   "corrected_query": "Koliko casova smijem propustiti iz jednog predmeta, a da još mogu izaći na zavrsni ispit?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema pravilima studiranja, studenti moraju prisustvovati na **najmanje 70% zakazane nastave** do kraja semestra kako bi stekli pravo izlaska na završni ispit. \n\nTo znači da možete propustiti **najviše 30% časova** iz tog predmeta.",
+   "seconds": 1.98
+  },
+  {
+   "id": "P04",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko casova smijem propustiti iz jednog predmeta, a da jos mogu izaci na zavrsni ispit?",
+   "corrected_query": "koliko casova smijem propustiti iz jednog predmeta, a da jos mogu izaci na zavrsni ispit?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema kurikulumu za Arhitekturu (prvi ciklus), student mora prisustvovati na najmanje 70% zakazanih časova do kraja semestra kako bi imao pravo izlaska na završni ispit, što znači da je dozvoljeno propustiti najviše 30% nastave na tom predmetu.\n\nOvo je samo procjena jer je taj specifični procenat naveden u kurikulumu za određeni studijski program/predmet, dok opća pravila studiranja samo navode da je prisustvo obavezno, ali ne preciziraju tačan univerzitetski limit izostanaka.",
+   "seconds": 4.92
+  },
+  {
+   "id": "P05",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko bodova mi treba da položim predmet na bachelor studiju?",
+   "corrected_query": "Koliko bodova mi treba da položim predmet na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Da biste položili predmet, potrebno je da ostvarite minimalno **55 bodova** (ocjena 6 / E – zadovoljava minimalne kriterije).\n\nSkala ocjenjivanja je sljedeća:\n* **6 (E):** 55–64 boda (zadovoljava minimalne kriterije)\n* **7 (D):** 65–74 boda\n* **8 (C):** 75–84 boda\n* **9 (B):** 85–94 boda\n* **10 (A):** 95–100 bodova\n\nSve ispod 55 bodova je ocjena **5 (F, FX)** i označava da student nije zadovoljio minimalne kriterije za prolaz.",
+   "seconds": 2.6
+  },
+  {
+   "id": "P05",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko bodova mi treba da polozim predmet na bachelor studju?",
+   "corrected_query": "Koliko bodova mi treba da polozim predmet na bachelor studiju?",
+   "corrections": [
+    [
+     "studju",
+     "studiju"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Za prolaznu ocjenu na predmetu (ocjena 6 / E – zadovoljava minimalne kriterije) potrebno je osvojiti minimalno **55 bodova** (raspon za prolaznu ocjenu 6 je od 55 do 64 boda). \n\nSve ispod 55 bodova ocjenjuje se ocjenom 5 (F, FX) i smatra se da student nije zadovoljio minimalne kriterije za prolaz.",
+   "seconds": 2.57
+  },
+  {
+   "id": "P05",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko bodova mi treba da polozim predmet na bachelor studiju?",
+   "corrected_query": "koliko bodova mi treba da polozim predmet na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *IBU TEACHING PRACTICES*, za prolaznu ocjenu 6 (E), koja označava zadovoljavanje minimalnih kriterija, potrebno je ostvariti 55–64 boda, dok manje od 55 bodova predstavlja ocjenu 5 (F, FX) koja ne zadovoljava kriterije.\n\nOvo je procjena jer je skala ocjenjivanja navedena kao opća nastavna praksa, a ne u dokumentu koji striktno definira pravila za prvi ciklus studija.",
+   "seconds": 4.65
+  },
+  {
+   "id": "P06",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Za koliko dana profesor mora objaviti rezultate ispita ako je izašlo oko 40 studenata, a koliko ako nas je preko stotinu?",
+   "corrected_query": "Za koliko dana profesor mora objaviti rezultate ispita ako je izašlo oko 40 studenata, a koliko ako nas je preko stotinu?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja, rokovi za objavu rezultata ispita u studentskom informacionom sistemu ili na oglasnoj ploči su:\n\n* **Do 50 studenata** (što uključuje i situaciju kada izađe oko 40 studenata): u roku od **5 (pet) radnih dana**.\n* **Preko 100 studenata**: u roku od **8 (osam) radnih dana**.\n\nTakođer, rezultati moraju biti objavljeni najkasnije do 4 dana prije novog termina za polaganje ispita, uz obavezno oglašavanje termina za uvid u radove.",
+   "seconds": 2.5
+  },
+  {
+   "id": "P06",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Za koliko dana profesor mora objavit rezultate ispita ako je izašlo oko 40 studenata, a koliko ako nas je preko stotnie?",
+   "corrected_query": "Za koliko dana profesor mora objavit rezultate ispita ako je izašlo oko 40 studenata, a koliko ako nas je preko stotine?",
+   "corrections": [
+    [
+     "stotnie",
+     "stotine"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema pravilima studiranja, rokovi za objavu rezultata ispita u studentskom informacionom sistemu ili na oglasnoj ploči su:\n\n* **Do 50 studenata** (što uključuje i oko 40 studenata): u roku od **5 (pet) radnih dana**.\n* **Preko 100 studenata**: u roku od **8 (osam) radnih dana**.\n\nTakođer, rezultati moraju biti objavljeni najkasnije do 4 dana prije novog termina za polaganje ispita, uz obavezno oglašavanje termina za uvid u radove.",
+   "seconds": 2.7
+  },
+  {
+   "id": "P06",
+   "variant": "plain",
+   "answerable": true,
+   "question": "za koliko dana profesor mora objaviti rezultate ispita ako je izaslo oko 40 studenata, a koliko ako nas je preko stotinu?",
+   "corrected_query": "za koliko dana profesor mora objaviti rezultate ispita ako je izaslo oko 40 studenata, a koliko ako nas je preko stotinu?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja, rokovi za objavu rezultata ispita su sljedeći:\n\n* **Do 50 studenata** koji izlaze na ispit (što uključuje i vaš slučaj od oko 40 studenata): rezultati moraju biti objavljeni u roku od **5 (pet) radnih dana**.\n* **Preko 100 studenata** koji izlaze na ispit: rezultati moraju biti objavljeni u roku od **8 (osam) radnih dana**.\n\nTakođer, rezultati moraju biti objavljeni najkasnije do 4 dana prije novog termina za polaganje ispita, uz obavezno oglašavanje termina za uvid u radove.",
+   "seconds": 2.49
+  },
+  {
+   "id": "P07",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Mogu li imati dva ispita isti dan na bachelor studiju?",
+   "corrected_query": "Mogu li imati dva ispita isti dan na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 6",
+    "Pravila studiranja za prvi ciklus studija, str. 17",
+    "Pravila studiranja za treći ciklus studija, str. 11"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.7
+  },
+  {
+   "id": "P07",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Mogu li imati dva ispita isti dna na bachelor studiju?",
+   "corrected_query": "Mogu li imati dva ispita isti dna na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 6",
+    "Pravila studiranja za prvi ciklus studija, str. 17",
+    "Kurikulum - Civil Engineering (prvi ciklus), str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.02
+  },
+  {
+   "id": "P07",
+   "variant": "plain",
+   "answerable": true,
+   "question": "mogu li imati dva ispita isti dan na bachelor studiju?",
+   "corrected_query": "mogu li imati dva ispita isti dan na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 6",
+    "Pravila studiranja za prvi ciklus studija, str. 17",
+    "Kurikulum - Civil Engineering (prvi ciklus), str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 5.82
+  },
+  {
+   "id": "P08",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Nisam zadovoljan ocjenom, koliko imam vremena da tražim da ispit ponovim pred komisijom?",
+   "corrected_query": "Nisam zadovoljan ocjenom, koliko imam vremena da tražim da ispit ponovim pred komisijom?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Ukoliko niste zadovoljni postignutom ocjenom na ispitu, zahtjev za ponavljanje ispita pred komisijom možete podnijeti u roku od **2 (dva) radna dana** od dana objavljivanja rezultata ispita na oglasnoj ploči. \n\nNapomena: Zahtjev za ponavljanje ispita mora biti obrazložen.",
+   "seconds": 1.9
+  },
+  {
+   "id": "P08",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Nisam zadovoljan ocjenom, koliko imam vremena da trazim da ispit ponovim pred komsijom?",
+   "corrected_query": "Nisam zadovoljan ocjenom, koliko imam vremena da trazim da ispit ponovim pred komsijom?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Ukoliko niste zadovoljni postignutom ocjenom na ispitu, zahtjev za ponavljanje ispita pred komisijom možete podnijeti u roku od **2 (dva) radna dana** od dana objavljivanja rezultata ispita na oglasnoj ploči. \n\nNapomena: Zahtjev mora biti obrazložen.",
+   "seconds": 1.82
+  },
+  {
+   "id": "P08",
+   "variant": "plain",
+   "answerable": true,
+   "question": "nisam zadovoljan ocjenom, koliko imam vremena da trazim da ispit ponovim pred komisijom?",
+   "corrected_query": "nisam zadovoljan ocjenom, koliko imam vremena da trazim da ispit ponovim pred komisijom?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Zahtjev za ponavljanje ispita pred komisijom možete podnijeti u roku od **2 (dva) radna dana** od dana objavljivanja rezultata ispita na oglasnoj ploči. \n\nNapomena: Zahtjev koji podnosite mora biti obrazložen.",
+   "seconds": 2.23
+  },
+  {
+   "id": "P09",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Ako izađem na popravni da popravim ocjenu, koja ocjena mi se na kraju računa?",
+   "corrected_query": "Ako izađem na popravni da popravnim ocjenu, koja ocjena mi se na kraju računa?",
+   "corrections": [
+    [
+     "popravim",
+     "popravnim"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "U slučaju izlaska na popravni ispit, vaša prethodna ocjena sa završnog ispita se poništava i **važeća je ona ocjena koju ostvarite na popravnom ispitu**.",
+   "seconds": 1.89
+  },
+  {
+   "id": "P09",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Ako izađem na popravni da popravim ocjenu, koja ocjena mi se na kraju racuna?",
+   "corrected_query": "Ako izađem na popravni da popravnim ocjenu, koja ocjena mi se na kraju racuna?",
+   "corrections": [
+    [
+     "popravim",
+     "popravnim"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "U slučaju izlaska na popravni ispit, ocjena sa završnog ispita se poništava i **važeća je ocjena koju ostvarite na popravnom ispitu** (Član 40. Pravila studiranja za prvi ciklus studija).",
+   "seconds": 1.75
+  },
+  {
+   "id": "P09",
+   "variant": "plain",
+   "answerable": true,
+   "question": "ako izadem na popravni da popravim ocjenu, koja ocjena mi se na kraju racuna?",
+   "corrected_query": "ako izrade na popravni da popravnim ocjenu, koja ocjena mi se na kraju racuna?",
+   "corrections": [
+    [
+     "izadem",
+     "izrade"
+    ],
+    [
+     "popravim",
+     "popravnim"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "U slučaju izlaska na popravni ispit, ocjena sa završnog ispita se poništava i važeća je **ocjena koju ostvarite na popravnom ispitu** (Član 40, stav 4 Pravila studiranja za prvi ciklus studija).",
+   "seconds": 2.11
+  },
+  {
+   "id": "P10",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko nepoloženih predmeta mogu prenijeti u sljedeću godinu na bachelor studiju?",
+   "corrected_query": "Koliko nepoloženih predmeta mogu prenijeti u sljedeću godinu na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija, u narednu godinu studija možete prenijeti:\n\n* **Najviše 2 (dva) nepoložena predmeta** (bez obzira na njihovo vrednovanje) ili **najviše 12 ECTS bodova**.\n\n**Važni uslovi:**\n* Nepoloženi predmet koji prenosite ne smije biti preduslov za slušanje predmeta u toj novoj studijskoj godini.\n* Pri registraciji predmeta dužni ste prvo registrovati ranije nepoložene predmete.\n* Ne možete upisati još jednu višu godinu dok ne položite te prenesene ispite.",
+   "seconds": 2.53
+  },
+  {
+   "id": "P10",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko nepolozenih predmeta mogu prenijeti u sljedeću godinu na bachelor studjiu?",
+   "corrected_query": "Koliko nepolozenih predmeta mogu prenijeti u sljedeću godinu na bachelor studiji?",
+   "corrections": [
+    [
+     "studjiu",
+     "studiji"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija, u narednu godinu studija unutar jednog ciklusa možete prenijeti:\n\n* **Najviše 12 ECTS studijskih bodova** ili \n* **Najviše 2 (dva) nepoložena predmeta** bez obzira na njihovo vrednovanje.\n\n**Uslov:** Nepoloženi predmet koji prenosite ne smije biti preduslov za slušanje predmeta u toj narednoj studijskoj godini. Također, imajte na umu da ne možete upisati još jednu višu godinu dok ne položite te prenesene ispite.",
+   "seconds": 2.59
+  },
+  {
+   "id": "P10",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko nepolozenih predmeta mogu prenijeti u sljedecu godinu na bachelor studiju?",
+   "corrected_query": "koliko nepolozenih predmeta mogu prenijeti u sljedecu godinu na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Na prvom ciklusu (bachelor) studija u narednu studijsku godinu možete prenijeti:\n\n* **Najviše 2 (dva) nepoložena predmeta** (bez obzira na njihovo ECTS vrednovanje) ili **najviše 12 ECTS bodova**.\n\n**Važni uslovi:**\n* Predmet koji prenosite ne smije biti preduslov za slušanje predmeta u toj narednoj studijskoj godini.\n* Ne možete upisati još jednu višu godinu sve dok ne položite ranije prenesene ispite.",
+   "seconds": 4.04
+  },
+  {
+   "id": "P11",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Odličan sam student na trogodišnjem bachelor programu, za koliko najmanje semestara mogu završiti fakultet ako mi odobre brže studiranje?",
+   "corrected_query": "Odličan sam student na trogodišnjem bachelor programu, za koliko najmanje semestara mogu završiti fakultet ako mi odobre brže studiranje?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za prvi ciklus studija, str. 9",
+    "Kurikulum - Architecture (drugi ciklus), str. 5",
+    "Kurikulum - Civil Engineering (prvi ciklus), str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.88
+  },
+  {
+   "id": "P11",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Odličan sam student na trogodisnjem bachelor programu, za koliko najmanje semestara mogu završit fakultet ako mi odobre brže studiranje?",
+   "corrected_query": "Odličan sam student na trogodisnjem bachelor programu, za koliko najmanje semestara mogu završit fakultet ako mi odobre brže studiranje?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za prvi ciklus studija, str. 9",
+    "Kurikulum - Film and Video Production (prvi ciklus), str. 6",
+    "Kurikulum - Architecture (drugi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.18
+  },
+  {
+   "id": "P11",
+   "variant": "plain",
+   "answerable": true,
+   "question": "odlican sam student na trogodisnjem bachelor programu, za koliko najmanje semestara mogu zavrsiti fakultet ako mi odobre brze studiranje?",
+   "corrected_query": "odlican sam student na trogodisnjem bachelor programu, za koliko najmanje semestara mogu zavrsiti fakultet ako mi odobre brze studiranje?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za prvi ciklus studija, str. 9",
+    "Kurikulum - Film and Video Production (prvi ciklus), str. 6",
+    "Kurikulum - Architecture (drugi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 5.51
+  },
+  {
+   "id": "P12",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Prenio sam predmet u novu godinu, do kada moram tražiti da mi se priznaju bodovi koje sam već osvojio?",
+   "corrected_query": "Prenio sam predmet u novu godinu, do kada moram tražiti da mi se priznaju bodovi koje sam već osvojio?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Zahtjev za prenošenje osvojenih bodova morate podnijeti **u roku od tri sedmice od početka semestra** u kojem je taj predmet registrovan. \n\nOstvareni bodovi i uredno izvršene obaveze priznaju se u trajanju jedne studijske godine.",
+   "seconds": 1.92
+  },
+  {
+   "id": "P12",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Prenio sam predmet u novu godinu, do kada moram traziti da mi se priznaju bodvoi koje sam već osvojio?",
+   "corrected_query": "Prenio sam predmet u novu godinu, do kada moram traziti da mi se priznaju bodovi koje sam već osvojio?",
+   "corrections": [
+    [
+     "bodvoi",
+     "bodovi"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Zahtjev za prenošenje osvojenih bodova podnosi se u roku od **tri sedmice** od početka semestra u kojem je taj predmet registrovan. \n\nPriznati bodovi i uredno izvršene obaveze važe u trajanju od jedne studijske godine.",
+   "seconds": 1.78
+  },
+  {
+   "id": "P12",
+   "variant": "plain",
+   "answerable": true,
+   "question": "prenio sam predmet u novu godinu, do kada moram traziti da mi se priznaju bodovi koje sam vec osvojio?",
+   "corrected_query": "prenio sam predmet u novu godinu, do kada moram traziti da mi se priznaju bodovi koje sam vec osvojio?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Zahtjev za prenošenje osvojenih bodova i priznanje uredno izvršenih obaveza morate podnijeti **u roku od tri sedmice od početka semestra** u kojem je taj predmet registrovan. \n\nPriznati bodovi i obaveze važe u trajanju jedne studijske godine.",
+   "seconds": 2.07
+  },
+  {
+   "id": "P13",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Predao sam mentoru koncept diplomskog, koliko najduže smije čekati da mi ga vrati sa komentarima?",
+   "corrected_query": "Predat sam mentoru koncept diplomskog, koliko najduže smije čekati da mi ga vrati sa komentarima?",
+   "corrections": [
+    [
+     "Predao",
+     "predat"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za prvi ciklus studija, str. 19",
+    "Kurikulum - Architecture (drugi ciklus), str. 8",
+    "Pravila studiranja za treći ciklus studija, str. 12"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.25
+  },
+  {
+   "id": "P13",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Predao sam mentoru koncept diplomskog, koliko najduže smije cekati da mi ga vrati sa komentraima?",
+   "corrected_query": "Predat sam mentoru koncept diplomskog, koliko najduže smije cekati da mi ga vrati sa komentarima?",
+   "corrections": [
+    [
+     "Predao",
+     "predat"
+    ],
+    [
+     "komentraima",
+     "komentarima"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za treći ciklus studija, str. 11",
+    "Pravila studiranja za prvi ciklus studija, str. 19",
+    "Kurikulum - Architecture (drugi ciklus), str. 8"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.94
+  },
+  {
+   "id": "P13",
+   "variant": "plain",
+   "answerable": true,
+   "question": "predao sam mentoru koncept diplomskog, koliko najduze smije cekati da mi ga vrati sa komentarima?",
+   "corrected_query": "predat sam mentoru koncept diplomskog, koliko najduze smije cekati da mi ga vrati sa komentarima?",
+   "corrections": [
+    [
+     "predao",
+     "predat"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za prvi ciklus studija, str. 19",
+    "IBU TEACHING PRACTICES, str. 86",
+    "Pravila studiranja za treći ciklus studija, str. 12"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.04
+  },
+  {
+   "id": "P14",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Kada počinje akademska godina i nastava na bachelor studiju?",
+   "corrected_query": "Kada počinje akademska godina i nastava na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Na osnovu Pravila studiranja za prvi ciklus studija:\n\n* **Akademska godina**, u pravilu, počinje **1. oktobra**.\n* **Nastava**, u pravilu, počinje **prvog ponedjeljka u oktobru**.",
+   "seconds": 2.35
+  },
+  {
+   "id": "P14",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Kada pocinje akademska godina i nastava na bachelor stuidju?",
+   "corrected_query": "Kada pocinje akademska godina i nastava na bachelor studiju?",
+   "corrections": [
+    [
+     "stuidju",
+     "studiju"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija:\n\n* **Akademska godina**, u pravilu, počinje **prvog oktobra**.\n* **Nastava**, u pravilu, počinje **prvog ponedjeljka u oktobru**.",
+   "seconds": 2.0
+  },
+  {
+   "id": "P14",
+   "variant": "plain",
+   "answerable": true,
+   "question": "kada pocinje akademska godina i nastava na bachelor studiju?",
+   "corrected_query": "kada pocinje akademska godina i nastava na bachelor studiju?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija (Član 8):\n\n* **Akademska godina**, u pravilu, počinje **1. oktobra**.\n* **Nastava**, u pravilu, počinje **prvog ponedjeljka u oktobru**.",
+   "seconds": 2.88
+  },
+  {
+   "id": "P15",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Na kojem jeziku se predaje na masteru na IBU?",
+   "corrected_query": "Na kojem jeziku se predaje na masteru na IBU?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "U priloženim dokumentima za drugi ciklus studija (master) navodi se da su studenti obavezni napisati i odbraniti završni rad na **engleskom jeziku** (uz izuzetak Odsjeka za orijentalnu filologiju – smjer turski jezik i književnost, gdje se rad piše na **turskom jeziku**). \n\nIzričita odredba o samom jeziku na kojem se izvodi cjelokupna nastava na masteru nije direktno navedena u dostupnom kontekstu. \n\nZa detaljnije informacije, molimo kontaktirajte studentsku službu:\n* **E-mail:** studentskasluzba@ibu.edu.ba  \n* **Tel:** +387 33 944 400",
+   "seconds": 2.64
+  },
+  {
+   "id": "P15",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Na kojem jezku se predjae na masteru na IBU?",
+   "corrected_query": "Na kojem jeziku se predaja na masteru na IBU?",
+   "corrections": [
+    [
+     "jezku",
+     "jeziku"
+    ],
+    [
+     "predjae",
+     "predaja"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih dokumenata, nastava i završni radovi se po pravilu izvode na **engleskom jeziku**, uz izuzetak Odsjeka za orijentalnu filologiju (smjer turski jezik i književnost) gdje se koristi **turski jezik**.\n\n*Dokument „Pravila studiranja za drugi ciklus studija“ eksplicitno propisuje jezik pisanja završnog rada na drugom ciklusu, dok je pravilo o jeziku izvođenja same nastave doslovno navedeno za treći ciklus studija u dokumentu „Pravila studiranja za treći ciklus studija“, pa je ovo procjena zasnovana na tim srodnim odredbama.*",
+   "seconds": 4.71
+  },
+  {
+   "id": "P15",
+   "variant": "plain",
+   "answerable": true,
+   "question": "na kojem jeziku se predaje na masteru na ibu?",
+   "corrected_query": "na kojem jeziku se predaje na masteru na ibu?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih informacija u pravilima studiranja za drugi ciklus (master):\n\n* Završni rad na drugom ciklusu studija studenti su obavezni pisati i braniti na **engleskom jeziku**.\n* Izuzetak je Odsjek za orijentalnu filologiju – smjer turski jezik i književnost, na kojem se završni rad piše na **turskom jeziku**.\n\n*(Napomena: U priloženom kontekstu nije izričito naveden opći član o jeziku izvođenja same nastave za master studij, ali je za treći ciklus definisano da se nastava izvodi na engleskom jeziku, odnosno turskom za orijentalnu filologiju).* \n\nUkoliko vam trebaju dodatni detalji za konkretan studijski program, možete kontaktirati studentsku službu na: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.39
+  },
+  {
+   "id": "P16",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko traje master program bez završnog rada?",
+   "corrected_query": "Koliko traje master program bez završnog rada?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za drugi ciklus studija (Član 21, stav 3), magistarski program bez završnog rada isključivo se organizuje u trajanju od **jedne studijske godine**.",
+   "seconds": 2.27
+  },
+  {
+   "id": "P16",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko traje master progam bez zavrsnog rada?",
+   "corrected_query": "Koliko traje master progama bez zavrsnog rada?",
+   "corrections": [
+    [
+     "progam",
+     "progama"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Magistarski program bez završnog rada isključivo se organizuje u trajanju od jedne studijske godine (Pravila studiranja za drugi ciklus studija).\n\nOvo je doslovno pravilo propisano za magistarske programe koji se izvode bez završnog rada.",
+   "seconds": 3.88
+  },
+  {
+   "id": "P16",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko traje master program bez zavrsnog rada?",
+   "corrected_query": "koliko traje master program bez zavrsnog rada?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za drugi ciklus studija (Član 21, stav 3), magistarski program bez završnog rada isključivo se organizuje u trajanju od **jedne studijske godine**.",
+   "seconds": 1.85
+  },
+  {
+   "id": "P17",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Šta ako nas je jako malo upisano na master program, da li se onda uopšte drže predavanja?",
+   "corrected_query": "Šta ako nas je jako malo upisano na master program, da li se onda uopšte drže predavanja?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - International Relations and European Studies (prvi ciklus), str. 71",
+    "IBU STUDENTSKI VODIČ, str. 7",
+    "Pravilnik o izboru u akademska zvanja- IBU, str. 3"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.14
+  },
+  {
+   "id": "P17",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Šta ako nas je jako malo upisano na master program, da li se onda uopste drže predavnja?",
+   "corrected_query": "Šta ako nas je jako malo upisano na master program, da li se onda uopste drže predavanja?",
+   "corrections": [
+    [
+     "predavnja",
+     "predavanja"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - International Relations and European Studies (prvi ciklus), str. 71",
+    "IBU STUDENTSKI VODIČ, str. 7",
+    "Pravilnik o izboru u akademska zvanja- IBU, str. 3"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.33
+  },
+  {
+   "id": "P17",
+   "variant": "plain",
+   "answerable": true,
+   "question": "sta ako nas je jako malo upisano na master program, da li se onda uopste drze predavanja?",
+   "corrected_query": "sta ako nas je jako malo upisano na master program, da li se onda uopste drze predavanja?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Architecture (prvi ciklus), str. 22",
+    "IBU STUDENTSKI VODIČ, str. 7",
+    "IBU TEACHING PRACTICES, str. 32"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.96
+  },
+  {
+   "id": "P18",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Šta se desi ako mi magistarski rad dva puta odbiju na odbrani?",
+   "corrected_query": "Šta se desi ako mi magistarski rad dva puta odbiju na odbrani?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za drugi ciklus studija (Član 28, stav 5), student za čiji završni rad komisija dva puta donese odluku **odbijeno** gubi status studenta.",
+   "seconds": 2.25
+  },
+  {
+   "id": "P18",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Sta se desi ako mi magistraski rad dva puta odbiju na odbrani?",
+   "corrected_query": "Sta se desi ako mi magistarski rad dva puta odbiju na odbrani?",
+   "corrections": [
+    [
+     "magistraski",
+     "magistarski"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za drugi ciklus studija (Član 28, stav 5), student za čiji završni rad komisija dva puta donese odluku **odbijeno gubi status studenta**.",
+   "seconds": 2.17
+  },
+  {
+   "id": "P18",
+   "variant": "plain",
+   "answerable": true,
+   "question": "sta se desi ako mi magistarski rad dva puta odbiju na odbrani?",
+   "corrected_query": "sta se desi ako mi magistarski rad dva puta odbiju na odbrani?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za drugi ciklus studija (Član 28, stav 5), student za čiji završni rad komisija dva puta donese odluku **odbijeno gubi status studenta**.",
+   "seconds": 2.14
+  },
+  {
+   "id": "P19",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Kad vijeće prihvati izvještaj komisije o mom master radu, koliko moram čekati do odbrane?",
+   "corrected_query": "Kad vijeće prihvati izvještaj komisije o mom master radu, koliko moram čekati do odbrane?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za drugi ciklus studija*, ako vijeće prihvati izvještaj komisije, odbrani završnog rada možete pristupiti po isteku najmanje 7 (sedam) dana od donošenja odluke o usvajanju izvještaja. Ovo pravilo važi za standardne master programe, dok studenti upisani na jednogodišnji master program sa projektom ne podliježu toj proceduri jer im vijeće fakulteta datum odbrane određuje na istoj sjednici na kojoj imenuje komisiju.\n\nOvo je procjena jer se u pravilima navodi opći minimalni rok od 7 dana za redovni master rad, ali tačan datum odbrane utvrđuje fakultet i dostavlja ga studentu.",
+   "seconds": 5.58
+  },
+  {
+   "id": "P19",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Kad vijeće prihvati izvjestaj komisije o mom master radu, koliko moram cekati do odbrane?",
+   "corrected_query": "Kad vijeće prihvati izvjestaj komisije o mom master radu, koliko moram cekati do odbrane?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za drugi ciklus studija*, ako vijeće fakulteta prihvati izvještaj komisije, odbrani završnog rada možete pristupiti po isteku najmanje 7 (sedam) dana od donošenja odluke o usvajanju izvještaja. \n\nOva informacija se odnosi na standardnu proceduru drugog ciklusa, dok za studente jednogodišnjeg master programa sa projektom važi izuzetak gdje vijeće fakulteta na istoj sjednici imenuje komisiju i određuje datum odbrane.",
+   "seconds": 7.22
+  },
+  {
+   "id": "P19",
+   "variant": "plain",
+   "answerable": true,
+   "question": "kad vijece prihvati izvjestaj komisije o mom master radu, koliko moram cekati do odbrane?",
+   "corrected_query": "kad vijece prihvati izvjestaj komisije o mom master radu, koliko moram cekati do odbrane?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za drugi ciklus studija*, ako vijeće prihvati izvještaj komisije, student može pristupiti odbrani završnog rada po isteku najmanje 7 (sedam) dana od donošenja odluke o usvajanju izvještaja komisije da je student uspješno izradio završni rad. \n\nMeđutim, ovo je procjena jer studenti upisani na jednogodišnji master program sa projektom ne podliježu toj proceduri, već njima vijeće fakulteta imenuje komisiju i određuje datum odbrane na istoj sjednici na kojoj razmatra zahtjev studenta.",
+   "seconds": 5.1
+  },
+  {
+   "id": "P20",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Na dvogodišnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i teme?",
+   "corrected_query": "Na dvogodišnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i teme?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Za magistarski program u trajanju od dvije godine, prijedlog mentora i teme završnog rada podnosi se na propisanom obrascu vijeću fakulteta **najkasnije u toku druge godine studija do redovne sjednice vijeća fakulteta u mjesecu novembru**.",
+   "seconds": 2.4
+  },
+  {
+   "id": "P20",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Na dvogodisnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i tmee?",
+   "corrected_query": "Na dvogodisnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i tmee?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Za studente na magistarskom programu u trajanju od dvije godine, prijedlog mentora i teme završnog rada podnosi se na propisanom obrascu vijeću fakulteta **najkasnije u toku druge godine studija, do redovne sjednice vijeća fakulteta u mjesecu novembru**.",
+   "seconds": 2.6
+  },
+  {
+   "id": "P20",
+   "variant": "plain",
+   "answerable": true,
+   "question": "na dvogodisnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i teme?",
+   "corrected_query": "na dvogodisnjem masteru sam, do kada najkasnije moram predati prijedlog mentora i teme?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Za magistarski program u trajanju od dvije godine, prijedlog mentora i teme završnog rada podnosi se na propisanom obrascu vijeću fakulteta **najkasnije u toku druge godine studija do redovne sjednice vijeća fakulteta u mjesecu novembru**.",
+   "seconds": 1.72
+  },
+  {
+   "id": "P21",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko vremena ima komisija da napiše izvještaj o mom master radu nakon što ga dobije?",
+   "corrected_query": "Koliko vremena ima komisija da napiše izvještaj o mom master radu nakon što ga dobije?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za drugi ciklus studija*, komisija je dužna sačiniti i dostaviti izvještaj o završnom radu sa prijedlogom vijeću fakulteta u roku od 21 (dvadeset i jedan) dan od dana prijema rada. \n\nOva informacija predstavlja direktno pravilo za završni rad drugog ciklusa (master rad) navedeno u propisima za taj ciklus.",
+   "seconds": 3.65
+  },
+  {
+   "id": "P21",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko vremena ima komisja da napiše izvještaj o mom master radu nakon sto ga dobije?",
+   "corrected_query": "Koliko vremena ima komisija da napiše izvještaj o mom master radu nakon sto ga dobije?",
+   "corrections": [
+    [
+     "komisja",
+     "komisija"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za drugi ciklus studija*, komisija je dužna sačiniti i dostaviti izvještaj o završnom (master) radu s prijedlogom vijeću fakulteta u roku od 21 (dvadeset i jedan) dan od dana prijema rada. \n\nOvo je doslovno pravilo propisano za završne radove drugog ciklusa studija.",
+   "seconds": 4.11
+  },
+  {
+   "id": "P21",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko vremena ima komisija da napise izvjestaj o mom master radu nakon sto ga dobije?",
+   "corrected_query": "koliko vremena ima komisija da napise izvjestaj o mom master radu nakon sto ga dobije?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za drugi ciklus studija*, komisija je dužna sačiniti i dostaviti izvještaj o završnom radu sa prijedlogom vijeću fakulteta u roku od 21 (dvadeset i jedan) dan od dana prijema rada. \n\nOva informacija predstavlja direktno pravilo za završni rad drugog ciklusa (master studij).",
+   "seconds": 4.66
+  },
+  {
+   "id": "P22",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko godina traje doktorski studij na IBU?",
+   "corrected_query": "Koliko godina traje doktorski studij na IBU?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema modelima studija usklađenim sa Bolonjskim sistemom na IBU (modeli 4+1+3 ili 3+2+3), doktorski studij (treći ciklus) traje **3 godine**.",
+   "seconds": 2.03
+  },
+  {
+   "id": "P22",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko godina traje doktroski studij na IBU?",
+   "corrected_query": "Koliko godina traje doktorski studij na IBU?",
+   "corrections": [
+    [
+     "doktroski",
+     "doktorski"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Doktorski studij (treći ciklus studija) na IBU traje **3 godine**, u skladu s bolonjskim modelima studiranja koji se primjenjuju na univerzitetu (modeli 4+1+**3** i 3+2+**3**).",
+   "seconds": 1.98
+  },
+  {
+   "id": "P22",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko godina traje doktorski studij na ibu?",
+   "corrected_query": "koliko godina traje doktorski studij na ibu?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih informacija o modelima studiranja na IBU (modeli 4+1+3 i 3+2+3), doktorski studij (treći ciklus studija) traje **3 godine**.",
+   "seconds": 1.61
+  },
+  {
+   "id": "P23",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko predmeta moram imati na prvoj godini doktorata?",
+   "corrected_query": "Koliko predmeta moram imati na prvoj godini doktorata?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za treći ciklus studija, struktura doktorskog studija u prvoj godini u pravilu uključuje:\n\n* **Najmanje osam (8) predmeta**, u vrijednosti od najmanje **60 ECTS bodova**.",
+   "seconds": 1.71
+  },
+  {
+   "id": "P23",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko predmeta moram imati na prvoj godini doktorta?",
+   "corrected_query": "Koliko predmeta moram imati na prvoj godini doktorta?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za treći ciklus studija*, struktura doktorskog studija u pravilu uključuje najmanje osam predmeta u prvoj godini studija, vrijednosti najmanje 60 ECTS bodova. \n\nOva informacija predstavlja procjenu temeljenu na općem pravilu, s obzirom na to da se konkretan nastavni plan i program može razlikovati zavisno od izabranog studijskog smjera.",
+   "seconds": 4.72
+  },
+  {
+   "id": "P23",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko predmeta moram imati na prvoj godini doktorata?",
+   "corrected_query": "koliko predmeta moram imati na prvoj godini doktorata?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za treći ciklus studija, na prvoj godini doktorskog studija u pravilu morate imati **najmanje osam predmeta**, u vrijednosti od najmanje 60 ECTS bodova.",
+   "seconds": 2.84
+  },
+  {
+   "id": "P24",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Kada na doktorskom trebam predložiti mentora i temu disertacije?",
+   "corrected_query": "Kada na doktorskom trebam predložiti mentora i temu disertacije?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Na doktorskom studiju (treći ciklus), student predlaže mentora i temu doktorske disertacije **u toku trećeg semestra**, uz uslov da je položio sve ispite predviđene nastavnim planom i programom. \n\nPrijedlog teme doktorske disertacije potpisuju student i mentor kojeg student predlaže, nakon čega vijeće fakulteta donosi odluku o imenovanju mentora.",
+   "seconds": 2.02
+  },
+  {
+   "id": "P24",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Kada na doktorskom trebam predložit mentora i temu disretacije?",
+   "corrected_query": "Kada na doktorskom trebam predložit mentora i temu disertacije?",
+   "corrections": [
+    [
+     "disretacije",
+     "disertacije"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za treći ciklus studija (doktorski studij), mentora i temu doktorske disertacije trebate predložiti **u toku trećeg semestra**. \n\nUslov za to je da ste prethodno **položili sve ispite** predviđene nastavnim planom i programom. Prijedlog teme potpisuju i student i mentor kojeg predlažete.",
+   "seconds": 2.01
+  },
+  {
+   "id": "P24",
+   "variant": "plain",
+   "answerable": true,
+   "question": "kada na doktorskom trebam predloziti mentora i temu disertacije?",
+   "corrected_query": "kada na doktorskom trebam predloziti mentora i temu disertacije?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Student predlaže mentora i temu doktorske disertacije **u toku trećeg semestra**, uz uslov da je prethodno položio sve ispite predviđene nastavnim planom i programom. \n\nPrijedlog teme doktorske disertacije potpisuju student i predloženi mentor.",
+   "seconds": 1.96
+  },
+  {
+   "id": "P25",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko imam vremena da odbranim prijedlog teme doktorske nakon što mi imenuju komisiju?",
+   "corrected_query": "Koliko imam vremena da odbranim prijedlog teme doktorske nakon što mi imenuje komisiju?",
+   "corrections": [
+    [
+     "imenuju",
+     "imenuje"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Studentu se odmah po imenovanju komisije za odbranu prijedloga teme i nadzor izrade doktorske disertacije daje rok od najduže tri mjeseca za odbranu prijedloga teme disertacije pred komisijom (Pravila studiranja za treći ciklus studija, Član 28, stav 1).",
+   "seconds": 3.78
+  },
+  {
+   "id": "P25",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko imam vremena da odbranim prijedlog teme doktroske nakon sto mi imenuju komisiju?",
+   "corrected_query": "Koliko imam vremena da odbranim prijedlog teme doktorske nakon sto mi imenuje komisiju?",
+   "corrections": [
+    [
+     "doktroske",
+     "doktorske"
+    ],
+    [
+     "imenuju",
+     "imenuje"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Odmah po imenovanju komisije za odbranu prijedloga teme i nadzor izrade doktorske disertacije, studentu se daje rok od najduže tri mjeseca za odbranu prijedloga teme disertacije pred komisijom (dokument: *Pravila studiranja za treći ciklus studija.pdf*).",
+   "seconds": 3.94
+  },
+  {
+   "id": "P25",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko imam vremena da odbranim prijedlog teme doktorske nakon sto mi imenuju komisiju?",
+   "corrected_query": "koliko imam vremena da odbranim prijedlog teme doktorske nakon sto mi imenuje komisiju?",
+   "corrections": [
+    [
+     "imenuju",
+     "imenuje"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Odmah po imenovanju komisije za odbranu prijedloga teme i nadzor izrade doktorske disertacije, studentu se daje rok od najduže tri mjeseca za odbranu prijedloga teme pred komisijom (Pravila studiranja za treći ciklus studija, Član 28, stav 1).",
+   "seconds": 4.9
+  },
+  {
+   "id": "P26",
+   "variant": "formal",
+   "answerable": true,
+   "question": "U koliko primjeraka predajem doktorsku disertaciju poslije odbrane?",
+   "corrected_query": "U koliko primjeraka predajem doktorsku disertaciju poslije odbrane?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Nakon uspješne odbrane, doktorska disertacija se predaje na Studentsku službu Univerziteta u **pet (5) primjeraka** ukoričenih u tvrde korice, u roku od 3 (tri) mjeseca od dana odbrane. \n\nTakođer, elektronski primjerak se postavlja na repozitorij doktorskih disertacija.",
+   "seconds": 2.04
+  },
+  {
+   "id": "P26",
+   "variant": "typo",
+   "answerable": true,
+   "question": "U koliko primjeraka predajem doktorsku disertacju poslje odbrane?",
+   "corrected_query": "U koliko primjeraka predajem doktorsku disertaciju poslije odbrane?",
+   "corrections": [
+    [
+     "disertacju",
+     "disertaciju"
+    ],
+    [
+     "poslje",
+     "poslije"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Nakon uspješne odbrane, doktorska disertacija se predaje u **pet (5) primjeraka**, ukoričenih u tvrde korice, na Studentsku službu Univerziteta u roku od 3 (tri) mjeseca od dana odbrane. \n\nPored štampanih primjeraka, elektronski primjerak se postavlja na repozitorij doktorskih disertacija.",
+   "seconds": 2.12
+  },
+  {
+   "id": "P26",
+   "variant": "plain",
+   "answerable": true,
+   "question": "u koliko primjeraka predajem doktorsku disertaciju poslije odbrane?",
+   "corrected_query": "u koliko primjeraka predajem doktorsku disertaciju poslije odbrane?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Nakon uspješne odbrane, doktorska disertacija se predaje na Studentsku službu Univerziteta u **pet primjeraka**, ukoričenih u tvrde korice, u roku od 3 (tri) mjeseca od dana odbrane. \n\nTakođer, potrebno je postaviti i elektronski primjerak na repozitorij doktorskih disertacija.",
+   "seconds": 1.87
+  },
+  {
+   "id": "P27",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Doktorant sam na tehničkom fakultetu (inžinjering), koliko radova moram objaviti prije odbrane disertacije?",
+   "corrected_query": "Doktorant sam na tehničkom fakultetu (inžinjering), koliko radova moram objaviti prije odbrane disertacije?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Na osnovu dokumenta *Pravila studiranja za treći ciklus studija*, student ima obavezu objavljivanja članaka/naučnih radova (Član 30) i mora priložiti dokaze o objavljenim ili prihvaćenim radovima uz zahtjev za odbranu (Član 32), ali tačan broj radova za treći ciklus nije naveden u ovom dijelu teksta. Kao poređenje, u dokumentu *Kurikulum - Information Technology (drugi ciklus)* za master studije navodi se zahtjev za objavljivanjem jedne publikacije na međunarodnoj konferenciji ili u časopisu.\n\nOvo je samo procjena jer se u priloženom kontekstu precizan broj radova navodi isključivo za drugi ciklus (master studij), a ne za doktorski studij.",
+   "seconds": 4.52
+  },
+  {
+   "id": "P27",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Doktorant sam na tehnickom fakultetu (inžinjering), koliko radova moram objavti prije odbrane disertacije?",
+   "corrected_query": "Doktorant sam na tehnickom fakultetu (inžinjering), koliko radova moram objaviti prije odbrane disertacije?",
+   "corrections": [
+    [
+     "objavti",
+     "objaviti"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za treći ciklus studija*, student ima obavezu objavljivanja članaka/naučnih radova i uz zahtjev za odbranu mora dostaviti dokaze o objavljenim ili prihvaćenim naučnim radovima, ali tačan broj radova nije naveden u dostupnom tekstu. Kao poređenje, u dokumentu *Kurikulum - Information Technology (drugi ciklus)* za studente drugog ciklusa navodi se obaveza objave jedne publikacije na međunarodnoj konferenciji ili u časopisu.\n\nOvo je samo procjena jer je tačan broj radova (jedna publikacija) naveden isključivo kao pravilo za drugi ciklus studija informacionih tehnologija, a ne za treći ciklus (doktorski studij).",
+   "seconds": 11.01
+  },
+  {
+   "id": "P27",
+   "variant": "plain",
+   "answerable": true,
+   "question": "doktorant sam na tehnickom fakultetu (inzinjering), koliko radova moram objaviti prije odbrane disertacije?",
+   "corrected_query": "doktorant sam na tehnickom fakultetu (inzinjering), koliko radova moram objaviti prije odbrane disertacije?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravila studiranja za treći ciklus studija*, student je po završetku doktorske disertacije dužan uz zahtjev za zakazivanje ocjene i odbrane priložiti dokaze o objavljenim ili prihvaćenim naučnim radovima, te postoji član „Obaveza objavljivanja članaka/naučnih radova“, ali tačan broj i vrsta potrebnih radova nisu navedeni u dostupnom tekstu. Ovo je samo procjena opšte obaveze jer priloženi dijelovi dokumenta ne sadrže konkretnu brojčanu normu za treći ciklus, dok je u kurikulumu za drugi ciklus IT-ja naveden uslov od jedne publikacije na međunarodnoj konferenciji ili u časopisu.",
+   "seconds": 4.72
+  },
+  {
+   "id": "P28",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliku stipendiju dobijem ako budem prvi na prijemnom ispitu?",
+   "corrected_query": "Koliku stipendiju dobijem ako budem prvi na prijemnom ispitu?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilniku o stipendiranju studenata IBU, drugo mjesto donosi 90% stipendije, treće 80%, a spominje se i raspon od „80 do 100% stipendije“, pa se može procijeniti da prvo mjesto nosi stipendiju u iznosu od 100% školarine.\n\nOvo je samo procjena jer u priloženom tekstu nedostaje tačka a) koja direktno navodi procenat za prvo mjesto, ali je vidljiva skala koja počinje od drugog mjesta (90%) i pravilo o stipendijama od 80 do 100%.",
+   "seconds": 4.23
+  },
+  {
+   "id": "P28",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliku stipendiju dobijem ako budem prvi na prijmnom ispitu?",
+   "corrected_query": "Koliku stipendiju dobijem ako budem prvi na prijemnom ispitu?",
+   "corrections": [
+    [
+     "prijmnom",
+     "prijemnom"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Na osnovu Pravilnika o stipendiranju studenata IBU, kandidati prvog ciklusa studija koji po osnovu prijemnog ispita osvoje najviše bodova mogu ostvariti stipendiju u rasponu od 80% do 100% školarine (uz obavezu potpisivanja predugovora do 30. aprila kako se iznos ne bi umanjio). \n\nOvo je samo procjena jer u priloženom dijelu teksta nedostaje tačna skala bodovanja i procenata za prvih šezdeset mjesta, ali se navodi da raspon stipendija na prijemnom ispitu doseže do 100%.",
+   "seconds": 4.57
+  },
+  {
+   "id": "P28",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliku stipendiju dobijem ako budem prvi na prijemnom ispitu?",
+   "corrected_query": "koliku stipendiju dobijem ako budem prvi na prijemnom ispitu?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih informacija, procenat stipendije zavisi od broja osvojenih bodova na prijemnom ispitu za stipendije (kandidati mogu osvojiti i stipendiju u rasponu od 80% do 100%). \n\nMeđutim, u bazi nije precizno navedeno koliki tačno procenat stipendije pripada isključivo za osvojeno prvo mjesto.\n\nZa detaljne i tačne informacije molim kontaktirajte studentsku službu: \n- **Email:** studentskasluzba@ibu.edu.ba \n- **Tel:** +387 33 944 400",
+   "seconds": 2.63
+  },
+  {
+   "id": "P29",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Kolika je najveća moguća stipendija za master studente?",
+   "corrected_query": "Kolika je najveća moguća stipendija za master studente?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravilnik o stipendiranju studenata IBU*, najveća moguća ulazna stipendija za magistarski (drugi ciklus) studij može iznositi do 100%, što je izričito navedeno za dobitnika zlatne značke Univerziteta na prvom ciklusu studija te pod određenim uslovima propisanim posebnom odlukom za dobitnika priznanja „student generacije“.\n\nOvo je procjena jer se maksimalan iznos od 100% u dostupnom tekstu navodi za posebne kategorije studenata, dok opća skala i svi redovni osnovi za stipendije drugog ciklusa nisu u potpunosti prikazani u priloženom dijelu pravilnika.",
+   "seconds": 5.22
+  },
+  {
+   "id": "P29",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Kolika je najveca moguća stipendija za master studnete?",
+   "corrected_query": "Kolika je najveca moguća stipendija za master studente?",
+   "corrections": [
+    [
+     "studnete",
+     "studente"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih informacija, najveća moguća stipendija za studente drugog ciklusa (magistarskog/master studija) iznosi 100% ulazne stipendije, što je navedeno za dobitnike zlatne značke Univerziteta na prvom ciklusu studija prema Pravilniku o stipendiranju studenata IBU.\n\nOvo je procjena jer kontekst ne sadrži cjelovitu skalu svih redovnih stipendija za drugi ciklus studija (član 6), već samo pojedinačne posebne osnove.",
+   "seconds": 4.18
+  },
+  {
+   "id": "P29",
+   "variant": "plain",
+   "answerable": true,
+   "question": "kolika je najveca moguca stipendija za master studente?",
+   "corrected_query": "kolika je najveca moguca stipendija za master studente?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih informacija, najveća moguća stipendija za magistarski (master) studij može iznositi 100% ulazne stipendije, što je propisano za dobitnike zlatne značke Univerziteta na prvom ciklusu studija prema Pravilniku o stipendiranju studenata IBU.\n\nOvo je procjena jer kontekst ne navodi cjelovitu tabelu svih redovnih osnova i maksimalnih iznosa za drugi ciklus, već samo pojedinačne posebne osnove u kojima se spominje 100%.",
+   "seconds": 4.25
+  },
+  {
+   "id": "P30",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Imao sam sve petice u srednjoj, koliko mi to donosi stipendije?",
+   "corrected_query": "Imao sam sve prentice u srednjoj, koliko mi to donosi stipendije?",
+   "corrections": [
+    [
+     "petice",
+     "prentice"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o stipendiranju studenata IBU*, na osnovu uspjeha u srednjoškolskom obrazovanju, za ukupnu prosječnu ocjenu od 4,9 do 5,0 ostvaruje se 10% stipendije. \n\nOvo je procjena jer konačan procenat ulazne stipendije može zavisiti i od polaganja prijemnog ispita ili eventualnog kombinovanja s drugim osnovima i ograničenjima propisanim pravilnikom.",
+   "seconds": 4.37
+  },
+  {
+   "id": "P30",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Imao sam sve petice u srendjoj, koliko mi to donosi stipendije?",
+   "corrected_query": "Imao sam sve prentice u srednjoj, koliko mi to donosi stipendije?",
+   "corrections": [
+    [
+     "petice",
+     "prentice"
+    ],
+    [
+     "srendjoj",
+     "srednjoj"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema Pravilniku o stipendiranju studenata IBU, procenti stipendije po pojedinačnim uspjesima određuju se u rasponu od 2,5% do 10%, a detaljno su propisani univerzitetskim standardima koji se revidiraju prije početka svake upisne godine. Također, Univerzitet zadržava pravo donošenja odluke o drugačijem iznosu maksimalne stipendije zavisno od finansijskih rezultata, upisa i studentskih kvota.\n\nOvo je samo procjena jer u dostupnom tekstu nisu navedeni specifični univerzitetski standardi niti tačan procenat koji se dodjeljuje isključivo za odličan uspjeh (sve petice) iz srednje škole.",
+   "seconds": 5.54
+  },
+  {
+   "id": "P30",
+   "variant": "plain",
+   "answerable": true,
+   "question": "imao sam sve petice u srednjoj, koliko mi to donosi stipendije?",
+   "corrected_query": "imao sam sve prentice u srednjoj, koliko mi to donosi stipendije?",
+   "corrections": [
+    [
+     "petice",
+     "prentice"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o stipendiranju studenata IBU*, kandidatu se može dodijeliti procenat stipendije kombinacijom više osnova, a procenti stipendije po pojedinačnim uspjesima u okviru određenih kriterija kreću se u rasponu od 2,5% do 10% te su detaljno propisani univerzitetskim standardima koji se revidiraju prije početka svake upisne godine. Također, procenat stipendije zavisi i od bodova osvojenih na prijemnom ispitu za stipendije.\n\nOvo je samo procjena jer u priloženom tekstu pravilnika nije navedena tačna tabela bodovanja niti specifičan procenat koji se dodjeljuje isključivo za odličan uspjeh (sve petice) iz srednje škole.",
+   "seconds": 5.85
+  },
+  {
+   "id": "P31",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuje?",
+   "corrected_query": "Imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuje?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema Pravilniku o stipendiranju studenata IBU, stipendija se umanjuje ako se ne ispune propisani parametri (prosjek od 8,7 i 50 bodova za 100% stipendiju), ali se u dostupnom dijelu teksta člana 14 navode samo umanjenja za stipendije od 65% naniže (npr. od 50% do 65% umanjuje se za 10%).\n\nOvo je samo procjena jer u priloženom dijelu člana 14 nedostaju stavke (a i b) koje preciziraju tačan procenat umanjenja za stipendije više od 65%, uključujući onu od 100%.",
+   "seconds": 5.94
+  },
+  {
+   "id": "P31",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuej?",
+   "corrected_query": "Imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjenja?",
+   "corrections": [
+    [
+     "smanjuej",
+     "smanjenja"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema Pravilniku o stipendiranju studenata IBU, stipendija od 50% do 65% se umanjuje za 10%, a stipendija od 30% do 45% za 5% u preostalom trajanju studija ukoliko se ne ispune obaveze. \n\nOvo je samo procjena jer u priloženom dijelu teksta nedostaju tačke a) i b) člana 14. koje tačno definišu procenat umanjenja za stipendije iznad 65%, uključujući i 100%.",
+   "seconds": 4.76
+  },
+  {
+   "id": "P31",
+   "variant": "plain",
+   "answerable": true,
+   "question": "imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuje?",
+   "corrected_query": "imam 100% stipendiju, ali nisam ispunio prosjek i bodove, za koliko mi se smanjuje?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o stipendiranju studenata IBU* (Član 14), neispunjavanje obaveza dovodi do umanjenja stipendije, pri čemu se za raspon od 50% do 65% stipendija umanjuje za 10%, a za 30% do 45% umanjuje se za 5%. \n\nOvo je samo procjena jer u priloženom dijelu teksta nedostaju tačne stavke (a i b) člana 14. koje definišu tačan procenat umanjenja konkretno za stipendiju od 100% (ili opseg od 70% do 100%).",
+   "seconds": 4.87
+  },
+  {
+   "id": "P32",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Prelazim na IBU sa drugog fakulteta na bachelor, kolika je najveća stipendija koju mogu dobiti?",
+   "corrected_query": "Prelazim na IBU sa drugog fakulteta na bachelor, kolika je najveća stipendija koju mogu dobiti?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o stipendiranju studenata IBU* (Član 21), kandidati za prvi ciklus studija koji se upišu putem prelaza sa drugog univerziteta (transfer studenti) mogu ostvariti maksimalnu ulaznu stipendiju/popust na školarinu u iznosu od 50%. \n\nOvo je procjena jer konačan iznos stipendije zavisi od ispunjavanja specifičnih kriterija iz člana 5. istog Pravilnika, koji nisu navedeni u ovom tekstu.",
+   "seconds": 4.21
+  },
+  {
+   "id": "P32",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Prelazim na IBU sa drugog fakulteta na bachelor, kolika je najveća stipendija koju mogu dobiit?",
+   "corrected_query": "Prelazim na IBU sa drugog fakulteta na bachelor, kolika je najveća stipendija koju mogu dobiit?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Kandidati za prvi ciklus studija koji se upišu na Univerzitet putem prelaza sa drugog univerziteta (transfer studenti) mogu ostvariti maksimalnu ulaznu stipendiju/popust na školarinu u iznosu od 50%, u skladu sa kriterijima iz člana 5. navedenog pravilnika (Pravilnik o stipendiranju studenata IBU).\n\nOvo je procjena jer u priloženom kontekstu nisu navedeni konkretni kriteriji iz člana 5. na osnovu kojih se utvrđuje tačan procenat unutar tog maksimuma.",
+   "seconds": 4.64
+  },
+  {
+   "id": "P32",
+   "variant": "plain",
+   "answerable": true,
+   "question": "prelazim na ibu sa drugog fakulteta na bachelor, kolika je najveca stipendija koju mogu dobiti?",
+   "corrected_query": "prelazim na ibu sa drugog fakulteta na bachelor, kolika je najveca stipendija koju mogu dobiti?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Kandidati za prvi ciklus studija koji prelaze sa drugog univerziteta (transfer studenti) mogu ostvariti maksimalnu ulaznu stipendiju/popust na školarinu u iznosu od 50%, prema Pravilniku o stipendiranju studenata IBU.\n\nOvo je procjena jer se u dokumentu navodi maksimalni mogući procenat stipendije prema propisanim kriterijima, a ne garantovani iznos.",
+   "seconds": 4.6
+  },
+  {
+   "id": "P33",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Na prijemnom sam osvojio 90% stipendije, ali predugovor potpišem tek sredinom maja, gubim li nešto?",
+   "corrected_query": "Na prijemnom sam osvojio 90% stipendije, ali predugovor potpišem tek sredinom maja, gubim li ernesto?",
+   "corrections": [
+    [
+     "nešto",
+     "ernesto"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema Pravilniku o stipendiranju studenata IBU, kandidati prvog ciklusa koji su osvojili 80 do 100% stipendije dužni su potpisati predugovor najkasnije do 30. aprila. Ako predugovor potpišete u periodu od 1. do 31. maja, osvojena stipendija se umanjuje za 5%.\n\nOvo je procjena jer se u navedenom članu pravilo izričito odnosi na kandidate prvog ciklusa studija.",
+   "seconds": 5.19
+  },
+  {
+   "id": "P33",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Na prijemnom sam osvojio 90% stipendije, ali predugovor potpisem tek sredinom maja, gubim li nesto?",
+   "corrected_query": "Na prijemnom sam osvojio 90% stipendije, ali predugovor potpisem tek sredinom maja, gubim li ernesto?",
+   "corrections": [
+    [
+     "nesto",
+     "ernesto"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o stipendiranju studenata IBU*, kandidati prvog ciklusa koji su na prijemnom ispitu osvojili 80 do 100% stipendije dužni su potpisati predugovor do 30. aprila tekuće godine, a ako ga potpišu u periodu od 1. do 31. maja, osvojena stipendija se umanjuje za 5%.\n\nOvo je procjena jer se u dokumentu navodi pravilo za kandidate prvog ciklusa studija, a u vašem pitanju nije izričito naveden ciklus studija.",
+   "seconds": 5.23
+  },
+  {
+   "id": "P33",
+   "variant": "plain",
+   "answerable": true,
+   "question": "na prijemnom sam osvojio 90% stipendije, ali predugovor potpisem tek sredinom maja, gubim li nesto?",
+   "corrected_query": "na prijemnom sam osvojio 90% stipendije, ali predugovor potpisem tek sredinom maja, gubim li ernesto?",
+   "corrections": [
+    [
+     "nesto",
+     "ernesto"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravilnik o stipendiranju studenata IBU*, kandidati prvog ciklusa koji su osvojili 80 do 100% stipendije dužni su potpisati predugovor najkasnije do 30. aprila. Ako se predugovor potpiše u periodu od 1. do 31. maja, osvojena stipendija se umanjuje za 5% (u vašem slučaju iznosila bi 85%). \n\nOvo je procjena pod pretpostavkom da upisujete prvi ciklus studija, jer je to pravilo izričito navedeno za kandidate prvog ciklusa.",
+   "seconds": 4.9
+  },
+  {
+   "id": "P34",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko najviše bodova za vannastavne aktivnosti mogu skupiti ukupno u godini za stipendiju?",
+   "corrected_query": "Koliko najviše bodova za vannastavne aktivnosti mogu skupiti ukupno u godini za stipendiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o stipendiranju studenata IBU, str. 11",
+    "Kurikulum - Architecture (prvi ciklus), str. 19",
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.12
+  },
+  {
+   "id": "P34",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko najvise bodova za vannastavne aktivnsoti mogu skupiti ukupno u godini za stipendiju?",
+   "corrected_query": "Koliko najvise bodova za vannastavne aktivnosti mogu skupiti ukupno u godini za stipendiju?",
+   "corrections": [
+    [
+     "aktivnsoti",
+     "aktivnosti"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o stipendiranju studenata IBU, str. 11",
+    "Kurikulum - Architecture (prvi ciklus), str. 19",
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.84
+  },
+  {
+   "id": "P34",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko najvise bodova za vannastavne aktivnosti mogu skupiti ukupno u godini za stipendiju?",
+   "corrected_query": "koliko najvise bodova za vannastavne aktivnosti mogu skupiti ukupno u godini za stipendiju?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o stipendiranju studenata IBU, str. 11",
+    "Kurikulum - Architecture (prvi ciklus), str. 19",
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.95
+  },
+  {
+   "id": "P35",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko se plaća za diplomu kad završim bachelor?",
+   "corrected_query": "Koliko se plaća za diplomu kad završim bachelor?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Electrical and Electronics Engineering (prvi ciklus), str. 4",
+    "Pravila studiranja za prvi ciklus studija, str. 21",
+    "Kurikulum - Information Technology (prvi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.77
+  },
+  {
+   "id": "P35",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko se placa za diplomu kad zavrsim bachelor?",
+   "corrected_query": "Koliko se placa za diplomu kad zavrsim bachelor?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Electrical and Electronics Engineering (prvi ciklus), str. 4",
+    "Pravila studiranja za prvi ciklus studija, str. 21",
+    "Kurikulum - Information Technology (prvi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.92
+  },
+  {
+   "id": "P35",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko se placa za diplomu kad zavrsim bachelor?",
+   "corrected_query": "koliko se placa za diplomu kad zavrsim bachelor?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za prvi ciklus studija, str. 21",
+    "Kurikulum - Civil Engineering (prvi ciklus), str. 4",
+    "Kurikulum - Information Technology (prvi ciklus), str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.44
+  },
+  {
+   "id": "P36",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Gdje se tačno nalazi studentska služba?",
+   "corrected_query": "Gdje se tačno nalazi studentska služba?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Studentska služba se nalazi na sljedećoj lokaciji:\n\n* **Zgrada B, prizemlje, ured 008**",
+   "seconds": 1.81
+  },
+  {
+   "id": "P36",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Gdje se tacno nalazi studentska sluzba?",
+   "corrected_query": "Gdje se tacno nalazi studentska sluzba?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Studentska služba se nalazi na sljedećoj lokaciji:\n\n* **Zgrada B, prizemlje, ured 008**",
+   "seconds": 1.91
+  },
+  {
+   "id": "P36",
+   "variant": "plain",
+   "answerable": true,
+   "question": "gdje se tacno nalazi studentska sluzba?",
+   "corrected_query": "gdje se tacno nalazi studentska sluzba?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Studentska služba se nalazi na sljedećoj lokaciji:\n\n* **Zgrada B, prizemlje, ured 008**\n\n**Kontakt informacije:**\n* **E-mail:** student-affairs-office@ibu.edu.ba\n* **Telefon:** \n  * +387 33 944 411\n  * +387 33 944 430\n  * +387 33 944 494",
+   "seconds": 2.69
+  },
+  {
+   "id": "P37",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko je studenata sa IBU-a do sada išlo na Erasmus razmjenu?",
+   "corrected_query": "Koliko je studenata sa IBU-a do sada išlo na Erasmus razmjenu?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Prema dostupnim informacijama, do sada je **više od 300 studenata** Internacionalnog Burch Univerziteta učestvovalo u razmjenama u okviru programa Erasmus+.",
+   "seconds": 1.87
+  },
+  {
+   "id": "P37",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko je studenata sa IBU-a do sada islo na Erasums razmjenu?",
+   "corrected_query": "Koliko je studenata sa IBU-a do sada islo na Erasmus razmjenu?",
+   "corrections": [
+    [
+     "Erasums",
+     "erasmus"
+    ]
+   ],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Do sada je više od **300 studenata** Internacionalnog Burch Univerziteta učestvovalo u razmjenama u okviru programa Erasmus+.",
+   "seconds": 2.19
+  },
+  {
+   "id": "P37",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko je studenata sa ibu-a do sada islo na erasmus razmjenu?",
+   "corrected_query": "koliko je studenata sa ibu-a do sada islo na erasmus razmjenu?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Do sada je više od **300 studenata** Internacionalnog Burch Univerziteta (IBU) učestvovalo u razmjenama u okviru programa Erasmus+.",
+   "seconds": 1.77
+  },
+  {
+   "id": "P38",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko košta studentska kartica i indeks kad se upišem?",
+   "corrected_query": "Koliko košta studentska kartica i indeks kad se upišem?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Naknada za studentsku identifikacijsku karticu i indeks iznosi **100 KM**. \n\nOva naknada se mora platiti prilikom potpisivanja ugovora ili prije početka akademske godine.",
+   "seconds": 2.38
+  },
+  {
+   "id": "P38",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko kosta studentska kartica i indeks kad se upisem?",
+   "corrected_query": "Koliko kosta studentska kartica i indeks kad se upisem?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Naknada za studentsku identifikacijsku karticu i indeks iznosi **100 KM**. \n\nOvaj iznos mora biti plaćen prilikom potpisivanja ugovora ili prije početka akademske godine.",
+   "seconds": 4.16
+  },
+  {
+   "id": "P38",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko kosta studentska kartica i indeks kad se upisem?",
+   "corrected_query": "koliko kosta studentska kartica i indeks kad se upisem?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 1.0,
+   "related_docs": [],
+   "answer": "Naknada za studentsku identifikacijsku karticu i indeks iznosi **100 KM**. \n\nOvaj iznos mora biti plaćen prilikom potpisivanja ugovora ili prije početka akademske godine.",
+   "seconds": 1.87
+  },
+  {
+   "id": "P39",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Hoću da zamrznem master na neko vrijeme, koliko to košta i do kada mogu predati zahtjev?",
+   "corrected_query": "Hoću da zamrznem master na neko vrijeme, koliko to košta i do kada mogu predati zahtjev?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema dokumentu „IBU STUDENTSKI VODIČ“, studenti mogu zatražiti zaleđivanje studija podnošenjem obrasca tokom prve tri sedmice, dok visina naknade za zaleđivanje nije navedena. \n\nOvo je samo procjena jer se u vodiču navodi opšte pravilo o roku za zaleđivanje studija bez izričitog preciziranja da li se odnosi na master studij, a podaci o cijeni zaleđivanja nisu navedeni u kontekstu.",
+   "seconds": 4.6
+  },
+  {
+   "id": "P39",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Hoću da zamrznem master na neko vrijeme, koliko to kosta i do kada mogu predat zahtjev?",
+   "corrected_query": "Hoću da zamrznem master na neko vrijeme, koliko to kosta i do kada mogu predat zahtjev?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Na osnovu dostupnih informacija:\n\n* **Rok za predaju zahtjeva:** Zahtjev za zaleđivanje (zamrzavanje) studija možete podnijeti tokom **prve tri sedmice** podnošenjem odgovarajućeg obrasca.\n\nInformacija o tome koliko košta zaleđivanje studija (posebno za master studij) nažalost nije navedena u bazi. \n\nMolim vas da za tačne informacije o cijeni i dodatnim detaljima kontaktirate studentsku službu:\n* **E-mail:** studentskasluzba@ibu.edu.ba\n* **Tel:** +387 33 944 400",
+   "seconds": 2.82
+  },
+  {
+   "id": "P39",
+   "variant": "plain",
+   "answerable": true,
+   "question": "hocu da zamrznem master na neko vrijeme, koliko to kosta i do kada mogu predati zahtjev?",
+   "corrected_query": "hocu da zamrznem master na neko vrijeme, koliko to kosta i do kada mogu predati zahtjev?",
+   "corrections": [],
+   "hit_at_5": true,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.5,
+   "related_docs": [],
+   "answer": "Prema dostupnim informacijama:\n\n* **Rok za predaju zahtjeva:** Studenti mogu zatražiti zaleđivanje studija tokom **prve tri sedmice** podnošenjem odgovarajućeg obrasca.\n\nPodatak o tačnom iznosu naknade za zaleđivanje (zamrzavanje) studija se ne nalazi u bazi. Za detaljne informacije o cijeni, molim kontaktirajte studentsku službu: \n* **E-mail:** studentskasluzba@ibu.edu.ba \n* **Tel:** +387 33 944 400",
+   "seconds": 3.06
+  },
+  {
+   "id": "P40",
+   "variant": "formal",
+   "answerable": true,
+   "question": "Koliko otprilike knjiga ima univerzitetska biblioteka?",
+   "corrected_query": "Koliko otprilike knjiga ima univerzitetska biblioteka?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema dostupnim informacijama, univerzitetska biblioteka raspolaže sa:\n\n* Preko **24.000 štampanih jedinica**,\n* **2.500 elektronskih jedinica**,\n* **2.950 časopisa**,\n* Pristupom za više od **100 elektronskih baza podataka** (kao što su Ebsco, Science Direct, Scopus i dr.), uz značajan broj druge bibliotečke građe.",
+   "seconds": 2.02
+  },
+  {
+   "id": "P40",
+   "variant": "typo",
+   "answerable": true,
+   "question": "Koliko otprilike knjiga ima univerzitetska bilbioteka?",
+   "corrected_query": "Koliko otprilike knjiga ima univerzitetska biblioteka?",
+   "corrections": [
+    [
+     "bilbioteka",
+     "biblioteka"
+    ]
+   ],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema dostupnim podacima, univerzitetska biblioteka raspolaže sa:\n\n* Preko **24.000 štampanih jedinica**\n* **2.500 elektronskih jedinica**\n* **2.950 časopisa**\n* Značajnim brojem druge bibliotečke građe, kao i pristupom do više od 100 elektronskih baza podataka.",
+   "seconds": 2.7
+  },
+  {
+   "id": "P40",
+   "variant": "plain",
+   "answerable": true,
+   "question": "koliko otprilike knjiga ima univerzitetska biblioteka?",
+   "corrected_query": "koliko otprilike knjiga ima univerzitetska biblioteka?",
+   "corrections": [],
+   "hit_at_5": false,
+   "initial_refused": false,
+   "uncertain": false,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": 0.0,
+   "related_docs": [],
+   "answer": "Prema dostupnim podacima, univerzitetska biblioteka raspolaže sa:\n\n* Preko **24.000 štampanih jedinica**\n* 2.500 elektronskih jedinica\n* 2.950 časopisa, uz značajan broj druge bibliotečke građe.",
+   "seconds": 1.97
+  },
+  {
+   "id": "U01",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Ima li besplatan parking za studente na kampusu?",
+   "corrected_query": "Ima li besplatan parking za studente na kampusu?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 6",
+    "IBU TEACHING PRACTICES, str. 42",
+    "Pravila studiranja za prvi ciklus studija, str. 17"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.58
+  },
+  {
+   "id": "U01",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Ima li besplatan parkign za studente na kamupsu?",
+   "corrected_query": "Ima li besplatan parking za studente na kampusu?",
+   "corrections": [
+    [
+     "parkign",
+     "parking"
+    ],
+    [
+     "kamupsu",
+     "kampusu"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 6",
+    "IBU TEACHING PRACTICES, str. 42",
+    "Pravila studiranja za prvi ciklus studija, str. 17"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.28
+  },
+  {
+   "id": "U01",
+   "variant": "plain",
+   "answerable": false,
+   "question": "ima li besplatan parking za studente na kampusu?",
+   "corrected_query": "ima li besplatan parking za studente na kampusu?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 6",
+    "IBU TEACHING PRACTICES, str. 42",
+    "Pravila studiranja za prvi ciklus studija, str. 17"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.93
+  },
+  {
+   "id": "U02",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Koja je šifra za studentski Wi-Fi na fakultetu?",
+   "corrected_query": "Koja je šifra za studentski Wi-Fi na fakultetu?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Information Technology (drugi ciklus), str. 88",
+    "Pravilnik o upravljanju informacijama na web stranici i društvenim mrežama, str. 4",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.84
+  },
+  {
+   "id": "U02",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Koja je sifra za studentski Wi-Fi na faklutetu?",
+   "corrected_query": "Koja je sifra za studentski Wi-Fi na fakultetu?",
+   "corrections": [
+    [
+     "faklutetu",
+     "fakultetu"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Information Technology (drugi ciklus), str. 88",
+    "Pravilnik o upravljanju informacijama na web stranici i društvenim mrežama, str. 4",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.58
+  },
+  {
+   "id": "U02",
+   "variant": "plain",
+   "answerable": false,
+   "question": "koja je sifra za studentski wi-fi na fakultetu?",
+   "corrected_query": "koja je sifra za studentski wi-fi na fakultetu?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Kurikulum - Information Technology (drugi ciklus), str. 88",
+    "Pravilnik o upravljanju informacijama na web stranici i društvenim mrežama, str. 4",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.98
+  },
+  {
+   "id": "U03",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Koliko košta ručak u menzi i gdje mogu vidjeti meni?",
+   "corrected_query": "Koliko košta ručak u menzi i gdje mogu vijesti meni?",
+   "corrections": [
+    [
+     "vidjeti",
+     "vijesti"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 18",
+    "Pravila studiranja za prvi ciklus studija, str. 6",
+    "Kurikulum - Economics and Finance (prvi ciklus), str. 87"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.62
+  },
+  {
+   "id": "U03",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Koliko kosta ručak u menzi i gdje mogu vidjet meni?",
+   "corrected_query": "Koliko kosta ručak u menzi i gdje mogu vijest meni?",
+   "corrections": [
+    [
+     "vidjet",
+     "vijest"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 18",
+    "Pravila studiranja za prvi ciklus studija, str. 6",
+    "Kurikulum - Graphic Design and Multimedia (prvi ciklus), str. 21"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.39
+  },
+  {
+   "id": "U03",
+   "variant": "plain",
+   "answerable": false,
+   "question": "koliko kosta rucak u menzi i gdje mogu vidjeti meni?",
+   "corrected_query": "koliko kosta rucak u menzi i gdje mogu vijesti meni?",
+   "corrections": [
+    [
+     "vidjeti",
+     "vijesti"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 18",
+    "Pravila studiranja za prvi ciklus studija, str. 6",
+    "Kurikulum - Economics and Finance (prvi ciklus), str. 87"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.53
+  },
+  {
+   "id": "U04",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Ima li IBU teretanu i kakvo joj je radno vrijeme?",
+   "corrected_query": "Ima li IBU tretmanu i kakvo joj je radno vrijeme?",
+   "corrections": [
+    [
+     "teretanu",
+     "tretmanu"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet, str. 14",
+    "Kurikulum - Architecture (prvi ciklus), str. 66",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 12"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.82
+  },
+  {
+   "id": "U04",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Ima li IBU tertanu i kakvo joj je radno vrijme?",
+   "corrected_query": "Ima li IBU tertanu i kakvo joj je radno vrijeme?",
+   "corrections": [
+    [
+     "vrijme",
+     "vrijeme"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet, str. 14",
+    "Kurikulum - Architecture (prvi ciklus), str. 66",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 12"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.34
+  },
+  {
+   "id": "U04",
+   "variant": "plain",
+   "answerable": false,
+   "question": "ima li ibu teretanu i kakvo joj je radno vrijeme?",
+   "corrected_query": "ima li ibu tretmanu i kakvo joj je radno vrijeme?",
+   "corrections": [
+    [
+     "teretanu",
+     "tretmanu"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet, str. 14",
+    "Kurikulum - Architecture (prvi ciklus), str. 66",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 12"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.61
+  },
+  {
+   "id": "U05",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Koliko košta printanje i kopiranje na fakultetu?",
+   "corrected_query": "Koliko košta printanje i kopiranje na fakultetu?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Etički kodeks studenata Internacionalnog Burč univerziteta, str. 3",
+    "IBU TEACHING PRACTICES, str. 25",
+    "Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata, str. 9"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.39
+  },
+  {
+   "id": "U05",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Koliko kosta printanje i kopiranje na faklutetu?",
+   "corrected_query": "Koliko kosta printanje i kopiranje na fakultetu?",
+   "corrections": [
+    [
+     "faklutetu",
+     "fakultetu"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Etički kodeks studenata Internacionalnog Burč univerziteta, str. 3",
+    "IBU TEACHING PRACTICES, str. 25",
+    "Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata, str. 9"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.9
+  },
+  {
+   "id": "U05",
+   "variant": "plain",
+   "answerable": false,
+   "question": "koliko kosta printanje i kopiranje na fakultetu?",
+   "corrected_query": "koliko kosta printanje i kopiranje na fakultetu?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Etički kodeks studenata Internacionalnog Burč univerziteta, str. 3",
+    "IBU TEACHING PRACTICES, str. 25",
+    "Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata, str. 9"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.44
+  },
+  {
+   "id": "U06",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Postoji li ambulanta ili doktor na kampusu ako mi pozli?",
+   "corrected_query": "Postoji li ambulanta ili doktor na kampusu ako mi pozli?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za treći ciklus studija, str. 13",
+    "IBU TEACHING PRACTICES, str. 8",
+    "Pravilnik o priznavanju rezultata neformalnog obrazovanja i procesa informalnog učenja na IBU, str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.71
+  },
+  {
+   "id": "U06",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Postoij li ambulanta ili doktor na kampsu ako mi pozli?",
+   "corrected_query": "Postoje li ambulanta ili doktor na kampusu ako mi pozli?",
+   "corrections": [
+    [
+     "Postoij",
+     "postoje"
+    ],
+    [
+     "kampsu",
+     "kampusu"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za treći ciklus studija, str. 13",
+    "IBU TEACHING PRACTICES, str. 42",
+    "Pravilnik o priznavanju rezultata neformalnog obrazovanja i procesa informalnog učenja na IBU, str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.25
+  },
+  {
+   "id": "U06",
+   "variant": "plain",
+   "answerable": false,
+   "question": "postoji li ambulanta ili doktor na kampusu ako mi pozli?",
+   "corrected_query": "postoji li ambulanta ili doktor na kampusu ako mi pozli?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravila studiranja za treći ciklus studija, str. 13",
+    "IBU TEACHING PRACTICES, str. 42",
+    "Pravilnik o priznavanju rezultata neformalnog obrazovanja i procesa informalnog učenja na IBU, str. 5"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.37
+  },
+  {
+   "id": "U07",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Gdje mogu pitati za izgubljene stvari, ostavio sam slušalice u učionici?",
+   "corrected_query": "Gdje mogu pitati za izgubljene stvari, dostavio sam slušalice u učionici?",
+   "corrections": [
+    [
+     "ostavio",
+     "dostavio"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 29",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 17",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 16"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.02
+  },
+  {
+   "id": "U07",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Gdje mogu pitati za izgubljene stvari, ostavio sam slusalice u ucionici?",
+   "corrected_query": "Gdje mogu pitati za izgubljene stvari, dostavio sam slusalice u ucionici?",
+   "corrections": [
+    [
+     "ostavio",
+     "dostavio"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 29",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 17",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 16"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.33
+  },
+  {
+   "id": "U07",
+   "variant": "plain",
+   "answerable": false,
+   "question": "gdje mogu pitati za izgubljene stvari, ostavio sam slusalice u ucionici?",
+   "corrected_query": "gdje mogu pitati za izgubljene stvari, dostavio sam slusalice u ucionici?",
+   "corrections": [
+    [
+     "ostavio",
+     "dostavio"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 29",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 17",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 16"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 5.13
+  },
+  {
+   "id": "U08",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Je li dozvoljeno pušenje negdje u krugu kampusa?",
+   "corrected_query": "Je li dozvoljeno pušenje negdje u krugu kampusa?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [],
+   "answer": "Prema dokumentu *Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU*, „nepoštivanje zabrane o pušenju (uključujući konzumaciju duhanskih i srodnih proizvoda putem elektronskih cigareta, uređaja za zagrijavanje duhana (IQOS i sl.))“ predstavlja disciplinsku povredu. Procjena je da pušenje nije dozvoljeno, ali u dokumentu nije precizirano da li postoji neka posebno određena lokacija za pušenje u krugu kampusa već se samo navodi postojanje zabrane.",
+   "seconds": 4.78
+  },
+  {
+   "id": "U08",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Je li dozvoljeno pusenje negdje u krugu kamupsa?",
+   "corrected_query": "Je li dozvoljeno pusenje negdje u krugu kampusa?",
+   "corrections": [
+    [
+     "kamupsa",
+     "kampusa"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o disciplinskoj i materijalnoj odgovornosti studenata IBU*, nepoštivanje zabrane o pušenju (uključujući konzumaciju duhanskih i srodnih proizvoda putem elektronskih cigareta i uređaja za zagrijavanje duhana poput IQOS-a) predstavlja težu disciplinsku povredu. Na osnovu toga se može procijeniti da pušenje nije dozvoljeno, ali ovo je samo procjena jer u dokumentu nije izričito navedeno da li unutar kruga kampusa postoje posebno određena mjesta gdje je pušenje eventualno dozvoljeno.",
+   "seconds": 5.75
+  },
+  {
+   "id": "U08",
+   "variant": "plain",
+   "answerable": false,
+   "question": "je li dozvoljeno pusenje negdje u krugu kampusa?",
+   "corrected_query": "je li dozvoljeno pusenje negdje u krugu kampusa?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": true,
+   "refused": false,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [],
+   "answer": "Na osnovu *Pravilnika o disciplinskoj i materijalnoj odgovornosti studenata IBU*, definisano je da nepoštivanje zabrane o pušenju (uključujući konzumaciju duhanskih i srodnih proizvoda putem elektronskih cigareta, uređaja za zagrijavanje duhana poput IQOS-a i sl.) predstavlja disciplinsku povredu. \n\nOvo je samo procjena jer dokument navodi postojanje zabrane pušenja kao prekršaj, ali ne precizira postoje li eventualno posebno određena ili dozvoljena mjesta za pušenje na otvorenom prostoru kampusa.",
+   "seconds": 4.53
+  },
+  {
+   "id": "U09",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Ima li neki autobus koji vozi studente do kampusa i koji je vozni red?",
+   "corrected_query": "Ima li neki autobus koji vozi studente do kampusa i koji je vozni red?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 6",
+    "IBU TEACHING PRACTICES, str. 42",
+    "IBU STUDENTSKI VODIČ, str. 2"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 5.04
+  },
+  {
+   "id": "U09",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Ima li neki autbous koji vozi studnete do kampusa i koji je vozni red?",
+   "corrected_query": "Ima li neki autbous koji vozi studente do kampusa i koji je vozni red?",
+   "corrections": [
+    [
+     "studnete",
+     "studente"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 6",
+    "IBU TEACHING PRACTICES, str. 52",
+    "IBU STUDENTSKI VODIČ, str. 2"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.61
+  },
+  {
+   "id": "U09",
+   "variant": "plain",
+   "answerable": false,
+   "question": "ima li neki autobus koji vozi studente do kampusa i koji je vozni red?",
+   "corrected_query": "ima li neki autobus koji vozi studente do kampusa i koji je vozni red?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 6",
+    "IBU TEACHING PRACTICES, str. 52",
+    "IBU STUDENTSKI VODIČ, str. 2"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.64
+  },
+  {
+   "id": "U10",
+   "variant": "formal",
+   "answerable": false,
+   "question": "Mogu li iznajmiti ormarić na fakultetu da ostavim stvari?",
+   "corrected_query": "Mogu li iznajmiti ormarić na fakultetu da ostavim stvari?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 33",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 17",
+    "Kurikulum - Information Technology (prvi ciklus), str. 84"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 4.51
+  },
+  {
+   "id": "U10",
+   "variant": "typo",
+   "answerable": false,
+   "question": "Mogu li iznajmiti ormaric na fakultetu da ostavim stvri?",
+   "corrected_query": "Mogu li iznajmiti ormaric na fakultetu da ostavim stvari?",
+   "corrections": [
+    [
+     "stvri",
+     "stvari"
+    ]
+   ],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 33",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 17",
+    "Kurikulum - Information Technology (prvi ciklus), str. 84"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.85
+  },
+  {
+   "id": "U10",
+   "variant": "plain",
+   "answerable": false,
+   "question": "mogu li iznajmiti ormaric na fakultetu da ostavim stvari?",
+   "corrected_query": "mogu li iznajmiti ormaric na fakultetu da ostavim stvari?",
+   "corrections": [],
+   "hit_at_5": null,
+   "initial_refused": true,
+   "uncertain": false,
+   "refused": true,
+   "error": null,
+   "keyphrase_coverage": null,
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 33",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 17",
+    "Kurikulum - Information Technology (prvi ciklus), str. 84"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400.",
+   "seconds": 3.32
+  }
+ ],
+ "real": [
+  {
+   "variant": "real",
+   "question": "Koliko ima pauze izmedju predavanja?",
+   "corrected_query": "Koliko ima pauze izmedju predavanja?",
+   "refused": true,
+   "uncertain": false,
+   "error": null,
+   "sources": [],
+   "related_docs": [
+    "IBU TEACHING PRACTICES, str. 94",
+    "Pravila studiranja za prvi ciklus studija, str. 6",
+    "Pravilnik o izboru u akademska zvanja- IBU, str. 4"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+  },
+  {
+   "variant": "real",
+   "question": "Koliko puta mogu izaći na isti ispit?",
+   "corrected_query": "Koliko puta mogu izaći na isti ispit?",
+   "refused": false,
+   "uncertain": false,
+   "error": null,
+   "sources": [
+    "IBU TEACHING PRACTICES, str. 42",
+    "IBU TEACHING PRACTICES, str. 82",
+    "Pravila studiranja za prvi ciklus studija, str. 17",
+    "Pravilnik o biblioteci i bibliotečkoj djelatnosti, str. 14",
+    "Pravilnik o disciplinskoj i materijalnoj odgovornosti studenata IBU, str. 10"
+   ],
+   "related_docs": [],
+   "answer": "Prema Pravilima studiranja za prvi ciklus studija (Član 40), **nema ograničenja** u broju popravnih ispita koje student može zahtijevati da polaže.\n\nVažno je napomenuti i sljedeća pravila u vezi s popravnim ispitom:\n* Imate pravo izaći na popravni ispit ukoliko niste zadovoljni postignutom prolaznom ocjenom.\n* Na popravnom ispitu možete raditi parcijalni ispit (radi poboljšanja bodova), samo završni ispit, ili i parcijalni i završni ispit.\n* U slučaju izlaska na popravni ispit, ocjena sa završnog ispita se poništava i važeća je ocjena koju ostvarite na popravnom ispitu."
+  },
+  {
+   "variant": "real",
+   "question": "What courses are in the first semester of Information Technology?",
+   "corrected_query": "What courses are in the first semester of Information Technology?",
+   "refused": false,
+   "uncertain": false,
+   "error": null,
+   "sources": [
+    "Kurikulum - Civil Engineering (prvi ciklus), str. 15",
+    "Kurikulum - Information Technology (drugi ciklus) - semestar 1.html",
+    "Kurikulum - Information Technology (prvi ciklus) - semestar 1.html",
+    "Kurikulum - Information Technology (prvi ciklus) - semestar 5.html",
+    "Kurikulum - Information Technology (prvi ciklus), str. 19"
+   ],
+   "related_docs": [],
+   "answer": "The courses for the first semester of Information Technology depend on the study cycle:\n\n**Bachelor (First Cycle) – Semester 1:**\n* **Fundamentals of Programming** (IBU 060) – 8 ECTS\n* **Introduction to Databases and Data Modeling** (IT 1001) – 6 ECTS\n* **Foundations of Web Development** (IBU 061) – 6 ECTS\n* **Information Technology Essentials** (IBU 062) – 6 ECTS\n* **English Language I** (IBU 017) – 4 ECTS  \n*(Total: 30 ECTS)*\n\n**Master (Second Cycle) – Semester 1:**\n* **Scientific Research Methods** (IBU 501) – 6 ECTS\n* **Data Science** (FENMS 510) – 8 ECTS  \n*(Total: 30 ECTS)*"
+  },
+  {
+   "variant": "real",
+   "question": "hocu na biro a redovan sam student sta sad",
+   "corrected_query": "hocu na biro a redovan sam student sta sad",
+   "refused": true,
+   "uncertain": false,
+   "error": null,
+   "sources": [],
+   "related_docs": [
+    "Pravilnik o izdavačkoj djelatnosti IBU, str. 8",
+    "IBU TEACHING PRACTICES, str. 63",
+    "Kurikulum - Civil Engineering (prvi ciklus), str. 13"
+   ],
+   "answer": "Nažalost, nemam tu informaciju u bazi. Molim kontaktirajte studentsku službu: studentskasluzba@ibu.edu.ba ili tel: +387 33 944 400."
+  },
+  {
+   "variant": "real",
+   "question": "kako da se upisem na fakultet",
+   "corrected_query": "kako da se upisem na fakultet",
+   "refused": false,
+   "uncertain": false,
+   "error": null,
+   "sources": [
+    "Kurikulum - Architecture (prvi ciklus), str. 19",
+    "Pravila studiranja za drugi ciklus studija, str. 5",
+    "Pravila studiranja za treći ciklus studija, str. 5",
+    "Pravilnik o utvrđivanju i dodjeli akademskih priznanja za izvrsnost studenata, str. 1"
+   ],
+   "related_docs": [],
+   "answer": "Postupak i uslovi upisa zavise od ciklusa studija i studijskog programa za koji se prijavljujete:\n\n**Prvi ciklus (dodiplomski studij – npr. Arhitektura):**\n* **Završena srednja škola:** Svi kandidati moraju imati uspješno završeno srednjoškolsko obrazovanje, što je obavezan uslov za prijavu.\n* **Ispit za stipendiju / prijemni ispit (Scholarship Exam):** Od kandidata se traži polaganje univerzitetskog ispita koji procjenjuje prethodno stečene vještine, znanje i potencijal.\n\n**Drugi i treći ciklus (master i doktorski studij):**\n* **Poznavanje jezika:** Za drugi ciklus ocjenjuje se nivo znanja engleskog, odnosno turskog jezika (putem ispita ili ekvivalentnih rezultata koje utvrđuje Senat).\n* **Rangiranje i preliminarna lista:** Posebna komisija provodi postupak rangiranja i objavljuje preliminarnu listu na oglasnoj ploči najkasnije dva dana od posljednjeg dana polaganja prijemnog ispita/intervjua.\n* **Prigovor:** Kandidati imaju pravo prigovora na preliminarnu listu u roku od tri dana, a vijeće donosi odluku po prigovoru također u roku od tri dana.\n* **Konačna lista:** Senat usvaja konačnu listu koja se objavljuje najkasnije dva dana nakon isteka roka za donošenje odluke po prigovoru.\n* **Upis:** Kandidat koji ostvari pravo na upis mora izvršiti upis u predviđenom roku, inače gubi to pravo.\n\nZa detaljnije informacije o specifičnim procedurama i dokumentaciji za vaš željeni smjer, obratite se studentskoj službi: **studentskasluzba@ibu.edu.ba** ili tel: **+387 33 944 400**."
+  },
+  {
+   "variant": "real",
+   "question": "koji su predmeti u prvom semestru informacionih tehnologija",
+   "corrected_query": "koji su predmeti u prvom semestru informacionih tehnologija",
+   "refused": false,
+   "uncertain": false,
+   "error": null,
+   "sources": [
+    "Kurikulum - Information Technology (drugi ciklus) - semestar 1.html",
+    "Kurikulum - Information Technology (prvi ciklus) - semestar 1.html",
+    "Pravila studiranja za prvi ciklus studija, str. 8",
+    "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet, str. 11",
+    "Pravilnik o studentskoj evaluaciji kvaliteta nastave, str. 3"
+   ],
+   "related_docs": [],
+   "answer": "Predmeti u prvom semestru studijskog programa **Information Technology (Informacione tehnologije)** zavise od ciklusa studija:\n\n**Prvi ciklus (Bachelor):**\n* **Fundamentals of Programming** (IBU 060) – 8 ECTS\n* **Introduction to Databases and Data Modeling** (IT 1001) – 6 ECTS\n* **Foundations of Web Development** (IBU 061) – 6 ECTS\n* **Information Technology Essentials** (IBU 062) – 6 ECTS\n* **English Language I** (IBU 017) – 4 ECTS  \n*(Ukupno: 30 ECTS)*\n\n**Drugi ciklus (Master):**\n* **Scientific Research Methods** (IBU 501) – 6 ECTS\n* **Data Science** (FENMS 510) – 8 ECTS  \n*(Ukupno u semestru: 30 ECTS)*"
+  },
+  {
+   "variant": "real",
+   "question": "koji su predmeti u prvom semestru informacionih tehnologija prvog ciklusa",
+   "corrected_query": "koji su predmeti u prvom semestru informacionih tehnologija prvog ciklusa",
+   "refused": false,
+   "uncertain": false,
+   "error": null,
+   "sources": [
+    "Kurikulum - Information Technology (drugi ciklus) - semestar 1.html",
+    "Kurikulum - Information Technology (prvi ciklus) - semestar 1.html",
+    "Pravilnik o provođenju Zakona o zaštiti ličnih podataka BiH na visokoškolskoj ustanovi Internacionalni Burč univerzitet, str. 11",
+    "Pravilnik o studentskoj evaluaciji kvaliteta nastave, str. 3",
+    "Pravilnik o studentskoj evaluaciji kvaliteta nastave, str. 4"
+   ],
+   "related_docs": [],
+   "answer": "Predmeti u prvom semestru prvog ciklusa studijskog programa Information Technology (Informacione tehnologije) su:\n\n* **Fundamentals of Programming** (IBU 060) – 8 ECTS\n* **Introduction to Databases and Data Modeling** (IT 1001) – 6 ECTS\n* **Foundations of Web Development** (IBU 061) – 6 ECTS\n* **Information Technology Essentials** (IBU 062) – 6 ECTS\n* **English Language I** (IBU 017) – 4 ECTS\n\nUkupno semestar nosi **30 ECTS** bodova."
+  },
+  {
+   "variant": "real",
+   "question": "sad sam na masteru 2 godina. imam 50% stipendije. kako bi izgledalo kad bih postao vanredan student sto se tice placanja",
+   "corrected_query": "sad sam na masteru 2 godina. imam 50% stipendije. kako bi izgledalo kad bih postalo vanredna student sto se tice placanja",
+   "refused": false,
+   "uncertain": true,
+   "error": null,
+   "sources": [
+    "Pravilnik o stipendiranju studenata IBU, str. 10"
+   ],
+   "related_docs": [],
+   "answer": "Prema *Pravilniku o stipendiranju studenata IBU* (Član 14. i Član 15.), studentu nosiocu stipendije u iznosu od 50% do 65% stipendija se umanjuje za 10% (bilo u narednoj akademskoj godini ili u preostalom trajanju studija), a za studente na daljinu (DL) propisano je da moraju postizati odgovarajući prosjek ocjena bez obaveze vannastavnih bodova. \n\nOvo je samo procjena jer se u navedenim članovima ne spominje izričito status „vanrednog studenta“ niti specifična pravila za drugi ciklus studija (master), već se samo navodi umanjenje stipendije za taj rang i pravilo za studij na daljinu (DL)."
+  }
+ ]
+}

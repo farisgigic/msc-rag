@@ -20,3 +20,6 @@ dokumentacija
 webapp1/kb/cache
 webapp1/kb/data
 webapp1/kb_backup_*
+# the paper's MiniLM index; the image uses kb/chroma_bgem3 + kb/store_bgem3
+webapp1/kb/chroma_db
+webapp1/kb/parent_docs_store

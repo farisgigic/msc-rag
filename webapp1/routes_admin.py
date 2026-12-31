@@ -9,7 +9,9 @@ from datetime import datetime, time, timedelta, timezone
 
 from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse, Response
-from sqlalchemy import func, or_, select
+from urllib.parse import urlencode
+
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
 from webapp1 import exports, points
@@ -78,26 +80,62 @@ def overview(request: Request, auth: Auth = Depends(require_admin), db: Session 
     return templates.TemplateResponse(request, "admin/overview.html", _ctx(auth, data=data))
 
 
+# Sortable columns of the student list: query value → SQL expression (aggregates are correlated subqueries,
+# so sorting and paging happen in the database and there is no query per row)
+_Q_COUNT = (select(func.count()).select_from(Interaction).where(Interaction.user_id == User.id)
+            .correlate(User).scalar_subquery())
+_S_COUNT = (select(func.count()).select_from(ChatSession).where(ChatSession.user_id == User.id)
+            .correlate(User).scalar_subquery())
+_DONE = (select(func.count()).select_from(ScenarioAssignment).where(
+    ScenarioAssignment.user_id == User.id, ScenarioAssignment.completed_at.is_not(None)).correlate(User).scalar_subquery())
+_ASSIGNED = (select(func.count()).select_from(ScenarioAssignment).where(ScenarioAssignment.user_id == User.id)
+             .correlate(User).scalar_subquery())
+_POINTS = (select(func.coalesce(func.sum(PointEvent.points), 0)).where(PointEvent.user_id == User.id)
+           .correlate(User).scalar_subquery())
+STUDENT_SORTS = {
+    "participant": User.participant_id, "email": User.email, "name": func.lower(func.coalesce(User.display_name, "")),
+    "status": User.status, "created": User.created_at, "last_seen": User.last_seen_at,
+    "sessions": _S_COUNT, "questions": _Q_COUNT, "points": _POINTS,
+}
+STUDENT_PAGE_SIZES = (25, 50, 100)
+
+
 @router.get("/students")
-def students(request: Request, q: str = "", auth: Auth = Depends(require_admin), db: Session = Depends(get_db)):
-    stmt = select(User).order_by(User.created_at.desc())
+def students(request: Request, q: str = "", sort: str = "created", dir: str = "desc", page: int = 1, per: int = 25,
+             auth: Auth = Depends(require_admin), db: Session = Depends(get_db)):
+    sort = sort if sort in STUDENT_SORTS else "created"
+    dir = "asc" if dir == "asc" else "desc"
+    per = per if per in STUDENT_PAGE_SIZES else STUDENT_PAGE_SIZES[0]
+    where = []
     if q:
         like = f"%{q.lower()}%"
-        stmt = stmt.where(or_(User.email.ilike(like), User.participant_id.ilike(like), User.display_name.ilike(like)))
-    rows = []
-    for u in db.scalars(stmt.limit(500)):
-        rows.append({
-            "u": u,
-            "questions": db.scalar(select(func.count()).select_from(Interaction).where(Interaction.user_id == u.id)),
-            "sessions": db.scalar(select(func.count()).select_from(ChatSession).where(ChatSession.user_id == u.id)),
-            "done": db.scalar(select(func.count()).select_from(ScenarioAssignment).where(
-                ScenarioAssignment.user_id == u.id, ScenarioAssignment.completed_at.is_not(None))),
-            "assigned": db.scalar(select(func.count()).select_from(ScenarioAssignment).where(ScenarioAssignment.user_id == u.id)),
-            "points": points.total(db, u.id),
-        })
+        where.append(or_(User.email.ilike(like), User.participant_id.ilike(like), User.display_name.ilike(like)))
+    total = db.scalar(select(func.count()).select_from(User).where(*where)) or 0
+    pages = max(1, -(-total // per))
+    page = min(max(page, 1), pages)
+    col = STUDENT_SORTS[sort]
+    key = col.asc() if dir == "asc" else col.desc()
+    # Administrators always come first (top of page 1), whatever the sort; nulls (never seen) last
+    stmt = (select(User, _S_COUNT, _Q_COUNT, _DONE, _ASSIGNED, _POINTS).where(*where)
+            .order_by(case((User.role == "admin", 0), else_=1), key.nulls_last(), User.id)
+            .offset((page - 1) * per).limit(per))
+    rows = [{"u": u, "sessions": s_, "questions": q_, "done": d_, "assigned": a_, "points": int(p_)}
+            for u, s_, q_, d_, a_, p_ in db.execute(stmt)]
+
+    state = {"q": q, "sort": sort, "dir": dir, "per": per, "page": page}
+
+    def url(**changes) -> str:
+        params = {**state, **changes}
+        return "/admin/students?" + urlencode({k: v for k, v in params.items() if v not in ("", None)})
+
+    def sort_url(column: str) -> str:  # same column flips the direction; a new column starts descending
+        return url(sort=column, dir=("asc" if sort == column and dir == "desc" else "desc"), page=1)
+
     audit(db, auth, "view_students", query=q or None)
     return templates.TemplateResponse(request, "admin/students.html", _ctx(
-        auth, rows=rows, q=q, statuses=EDITABLE_STATUSES,
+        auth, rows=rows, q=q, statuses=EDITABLE_STATUSES, sort=sort, dir=dir, page=page, pages=pages, per=per,
+        total=total, first=(page - 1) * per + 1 if total else 0, last=min(page * per, total),
+        page_sizes=STUDENT_PAGE_SIZES, url=url, sort_url=sort_url,
         msg=request.query_params.get("msg"), err=request.query_params.get("err")))
 
 

@@ -27,9 +27,9 @@ RESEARCH_STATUSES = ("consented", "active", "completed")
 
 INTERACTION_COLUMNS = [
     "interaction_id", "participant_id", "chat_session_id", "scenario_id", "config_id", "created_at",
-    "question", "question_lang", "corrected_query", "query_corrections", "answer", "fallback_used", "refused",
+    "question", "question_lang", "rewritten_query", "corrected_query", "query_corrections", "answer", "fallback_used", "refused",
     "initial_refused", "uncertain", "initial_answer", "extra_prompt_tokens", "extra_completion_tokens", "extra_time_s",
-    "extra_error",
+    "extra_error", "extra_retrievals", "related_docs",
     "retrieved_chunks", "top_score", "latency_s", "retrieval_time_s", "generation_time_s",
     "prompt_tokens", "completion_tokens", "token_source", "tokens_per_second",
     "hit_at_1", "hit_at_3", "hit_at_5", "reciprocal_rank", "error", "valid_for_points", "points_visible",
@@ -46,6 +46,8 @@ interactions.csv   one row per question. Timings in seconds. tokens from the pro
                    refused = final answer is the fixed refusal (REFUSAL_RE) or a retrieval fallback.
                    initial_refused = the strict (paper) prompt refused; uncertain = a second pass replaced that
                    refusal with a labelled estimate (initial_answer keeps the refusal; extra_* = second call).
+                   extra_retrievals = JSON [{{rank, doc_key, score}}] the second pass read (wider than retrievals.csv
+                   in '-uncN' configurations). related_docs = documents offered as "might help" links with a refusal.
 retrievals.csv     ranked retrieved chunks per interaction (doc_key = file#p<0-based page>); is_relevant for scenarios.
 feedback.csv       student feedback per answer. form_version=v2 rows use the research form below; rows with an empty
                    form_version come from the earlier form (legacy_* columns) and should be analysed separately.
@@ -153,9 +155,11 @@ def research_zip(db: Session) -> bytes:
         row.update(interaction_id=str(i.id), participant_id=pid[i.user_id], chat_session_id=str(i.chat_session_id),
                    created_at=i.created_at.isoformat(), question=scrub_pii(i.question),
                    question_lang=question_lang(i.question),
-                   corrected_query=scrub_pii(i.corrected_query), answer=scrub_pii(i.answer),
+                   rewritten_query=scrub_pii(i.rewritten_query), corrected_query=scrub_pii(i.corrected_query), answer=scrub_pii(i.answer),
                    initial_answer=scrub_pii(i.initial_answer),
-                   query_corrections=json.dumps(i.query_corrections or [], ensure_ascii=False))
+                   query_corrections=json.dumps(i.query_corrections or [], ensure_ascii=False),
+                   extra_retrievals=json.dumps(i.extra_retrievals, ensure_ascii=False) if i.extra_retrievals else None,
+                   related_docs=";".join(i.related_docs or []) or None)
         i_rows.append([row.get(c) for c in INTERACTION_COLUMNS])
 
     r_rows = [[str(r.interaction_id), r.rank, r.doc_key, r.source, r.score, r.is_relevant]
