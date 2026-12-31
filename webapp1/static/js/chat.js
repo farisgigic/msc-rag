@@ -9,6 +9,7 @@
   const status = document.getElementById("status");
   const csrf = document.querySelector('meta[name="csrf-token"]').content;
   const scenarioId = form.dataset.scenario || null;
+  const t = JSON.parse(document.getElementById("chat-strings").textContent);  // interface language strings
   const mobile = window.matchMedia("(max-width: 760px)");
   const client = mobile.matches ? "mobile" : "desktop";
   const help = document.getElementById("chat-help");
@@ -29,7 +30,7 @@
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.textContent = s.label;
-        a.title = "Otvori zvanični dokument";
+        a.title = t.openDoc;
         box.append(a);
       } else {
         box.append(s.label);
@@ -47,7 +48,7 @@
     let data = {};
     try { data = await res.json(); } catch (_) { /* non-JSON error */ }
     if (!res.ok) {
-      const err = new Error(typeof data.detail === "string" ? data.detail : "Greška (" + res.status + ").");
+      const err = new Error(typeof data.detail === "string" ? data.detail : t.error + " (" + res.status + ").");
       err.status = res.status;
       throw err;
     }
@@ -110,8 +111,8 @@
         const res = await post("/api/feedback", body);
         const done = document.createElement("p");
         done.className = "fb-done";
-        done.textContent = "Hvala na ocjeni!" + (res.points_awarded ? " +" + res.points_awarded + " bodova" : "") +
-          (res.scenario_completed ? " · Scenarij završen." : "");
+        done.textContent = t.thanks + (res.points_awarded ? " +" + res.points_awarded + " " + t.points : "") +
+          (res.scenario_completed ? " · " + t.scenarioDone : "");
         fbForm.replaceWith(done);
       } catch (err) {
         btn.disabled = false;
@@ -132,9 +133,9 @@
     addMessage("msg-user", textNode(question));
     input.value = "";
     autoGrow();
-    const pending = addMessage("msg-bot", textNode("Tražim odgovor u dokumentima"));
+    const pending = addMessage("msg-bot", textNode(t.searching));
     pending.firstChild.classList.add("typing");
-    const slowTimer = setTimeout(() => { status.textContent = "Još radim — ponekad odgovor potraje do 20 sekundi."; }, 8000);
+    const slowTimer = setTimeout(() => { status.textContent = t.slow; }, 8000);
     try {
       const res = await post("/api/chat", { question, chat_session_id: chatSessionId, scenario_id: scenarioId, client });
       chatSessionId = res.chat_session_id;
@@ -143,11 +144,11 @@
       pending.innerHTML = res.answer_html; // sanitized on the server (Markdown with raw HTML disabled)
       if (res.failed) pending.classList.add("msg-error");
       if (res.uncertain) pending.classList.add("msg-uncertain");
-      appendDocLinks(pending, res.sources, "msg-sources", "Izvori: ");
+      appendDocLinks(pending, res.sources, "msg-sources", t.sources + ": ");
       // with a refusal: the closest documents, clearly not presented as the basis of an answer
-      appendDocLinks(pending, res.related, "msg-related", "Možda vam pomognu ovi dokumenti (ne sadrže nužno odgovor): ");
+      appendDocLinks(pending, res.related, "msg-related", t.related + ": ");
       if (!res.failed) addFeedback(pending, res.interaction_id);
-      status.textContent = res.points_awarded ? "+" + res.points_awarded + " bodova" : "";
+      status.textContent = res.points_awarded ? "+" + res.points_awarded + " " + t.points : "";
     } catch (err) {
       pending.replaceChildren(textNode(err.message));
       pending.classList.add("msg-error");

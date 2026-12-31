@@ -1,44 +1,56 @@
 <!doctype html>
-<html lang="bs">
+<html lang="{{ lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#003A6D">
   {% if csrf_token %}<meta name="csrf-token" content="{{ csrf_token }}">{% endif %}
-  <title>{% block title %}IBU Study Assistant{% endblock %} · istraživački prototip</title>
+  <title>{% block title %}IBU Study Assistant{% endblock %} · {{ _("istraživački prototip") }}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500&display=swap">
   <link rel="stylesheet" href="/static/css/app.css">
 </head>
 <body class="{% block body_class %}{% endblock %}">
-  <a class="skip" href="#main">Preskoči na sadržaj</a>
+  <a class="skip" href="#main">{{ _("Preskoči na sadržaj") }}</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-text"><strong>IBU Study Assistant</strong><small>istraživački prototip · izvori sa ibu.edu.ba</small></span>
+        <span class="brand-text"><strong>IBU Study Assistant</strong><small>{{ _("istraživački prototip") }} · {{ _("izvori sa ibu.edu.ba") }}</small></span>
       </a>
-      <nav class="nav" aria-label="Glavna navigacija">
+      <nav class="nav" aria-label="{{ _('Glavna navigacija') }}">
         {% if user %}
           {% if user.role == "admin" %}
-            <a href="/admin">Administracija</a>
-            <a href="/chat">Test chat</a>
+            <a href="/admin">{{ _("Administracija") }}</a>
+            <a href="/chat">{{ _("Test chat") }}</a>
           {% else %}
-            <a href="/dashboard">Početna</a>
-            <a href="/chat">Chat</a>
+            <a href="/dashboard">{{ _("Početna") }}</a>
+            <a href="/chat">{{ _("Chat") }}</a>
           {% endif %}
           <form method="post" action="/auth/logout" class="inline">
-            <button class="link-btn" type="submit">Odjava</button>
+            <button class="link-btn" type="submit">{{ _("Odjava") }}</button>
           </form>
         {% elif request.url.path != "/privacy" %}
-          <a href="/privacy">Privatnost</a>
+          <a href="/privacy">{{ _("Privatnost") }}</a>
         {% endif %}
+        {% set here = request.url.path ~ ("?" ~ request.url.query if request.url.query else "") %}
+        {% set lang_names = {"bs": "Bosanski", "en": "English"} %}
+        <div class="lang-switch" role="group" aria-label="{{ _('Jezik') }}">
+          <svg class="lang-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>
+          </svg>
+          {% for code in langs %}
+            <a href="/lang/{{ code }}?next={{ here|urlencode }}" lang="{{ code }}" hreflang="{{ code }}"
+               title="{{ lang_names[code] }}" aria-label="{{ lang_names[code] }}"
+               {% if code == lang %}aria-current="true"{% endif %}>{{ code|upper }}</a>
+          {% endfor %}
+        </div>
       </nav>
     </div>
   </header>
   {% if settings.app_env != "production" %}
-  <div class="env-banner">Razvojno okruženje ({{ settings.app_env }}){% if not settings.consent_approved %} · tekst saglasnosti još nije odobren{% endif %}</div>
+  <div class="env-banner">{{ _("Razvojno okruženje") }} ({{ settings.app_env }}){% if not settings.consent_approved %} · {{ _("tekst saglasnosti još nije odobren") }}{% endif %}</div>
   {% endif %}
   <main id="main" class="wrap {% block main_class %}{% endblock %}">
     {% block content %}{% endblock %}
@@ -46,8 +58,8 @@
   {% block footer %}
   <footer class="footer">
     <div class="wrap">
-      <p>Istraživački prototip (magistarski rad, IBU) — nije zvanični IBU servis. Za službene informacije javi se <a href="https://bs.ibu.edu.ba/offices/student-affairs-office" target="_blank" rel="noopener">Studentskoj službi</a>.{% if request.url.path != "/privacy" %}
-        · <a href="/privacy">Privatnost</a>{% endif %}</p>
+      <p>{{ _("Istraživački prototip (magistarski rad, IBU) — nije zvanični IBU servis.") }} {{ _("Za službene informacije javi se") }} <a href="https://bs.ibu.edu.ba/offices/student-affairs-office" target="_blank" rel="noopener">{{ _("Studentskoj službi") }}</a>.{% if request.url.path != "/privacy" %}
+        · <a href="/privacy">{{ _("Privatnost") }}</a>{% endif %}</p>
     </div>
   </footer>
   {% endblock %}

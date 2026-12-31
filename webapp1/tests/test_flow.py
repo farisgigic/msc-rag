@@ -260,8 +260,8 @@ def test_questionnaire(client_noscen):
     token = csrf_of(client, "/admin")
     z = zipfile.ZipFile(io.BytesIO(client.post("/admin/exports/research.zip", data={"csrf_token": token}).content))
     [row] = csv.DictReader(io.StringIO(z.read("questionnaire.csv").decode("utf-8-sig")))
-    assert (row["version"], row["study_cycle"], row["ss_wait"], row["trust"], row["would_use"]) == (
-        "sus-bs-draft-v1", "bachelor", "3plus_days", "4", "yes")
+    assert (row["version"], row["ui_lang"], row["study_cycle"], row["ss_wait"], row["trust"], row["would_use"]) == (
+        "sus-bs-draft-v1", "bs", "bachelor", "3plus_days", "4", "yes")
     assert (row["n_questions"], row["n_rated_v2"], row["resolved_yes_share"], row["en_question_share"]) == ("2", "2", "1.0", "0.0")
 
 

@@ -64,6 +64,8 @@ feedback_analysis.csv  one row per v2-rated answer: the interaction (language, r
                    source, latency) joined with the student's ratings. Start the analysis here.
                    question_lang is a word-list heuristic (bs/en/unknown); check a sample by hand.
 questionnaire.csv  one row per participant (version sus-bs-draft-v1; v0 rows lack the profile items).
+                     ui_lang         bs/en  language the questionnaire was shown in (en = original SUS wording);
+                                            rows from before the language switch are bs
                      study_cycle     bachelor/master/phd                      -> segmentation
                      ss_frequency    never/1_2_semester/more                  -> support baseline (how often students
                      ss_wait         same_day/1_2_days/3plus_days/unknown        contact Student Services, how long they wait)
@@ -119,7 +121,7 @@ def _analysis_rows(db: Session, feedback: list[Feedback], interactions: dict, pi
     return rows
 
 
-QUESTIONNAIRE_COLUMNS = ["participant_id", "version", *CHOICE_FIELDS, *[f"sus{i}" for i in range(1, 11)], "sus_score",
+QUESTIONNAIRE_COLUMNS = ["participant_id", "version", "ui_lang", *CHOICE_FIELDS, *[f"sus{i}" for i in range(1, 11)], "sus_score",
                          "trust", "satisfaction", "comment", "created_at",
                          "n_questions", "en_question_share", "n_rated_v2", "resolved_yes_share", "correct_yes_share"]
 
@@ -135,7 +137,7 @@ def _questionnaire_rows(db: Session, ids: list, pid: dict, interactions: list, f
         a = q.answers
         mine = [i for i in interactions if i.user_id == q.user_id]
         rated = [f for f in feedback if f.user_id == q.user_id and f.form_version]
-        rows.append([pid[q.user_id], q.questionnaire_version, *[a.get(c) for c in CHOICE_FIELDS], *a.get("sus", []),
+        rows.append([pid[q.user_id], q.questionnaire_version, a.get("ui_lang", "bs"), *[a.get(c) for c in CHOICE_FIELDS], *a.get("sus", []),
                      a.get("sus_score"), a.get("trust"), a.get("satisfaction"), scrub_pii(a.get("comment")),
                      q.created_at.isoformat(), len(mine), _share(mine, lambda i: question_lang(i.question) == "en"),
                      len(rated), _share(rated, lambda f: f.resolved == "yes"), _share(rated, lambda f: f.correct == "yes")])

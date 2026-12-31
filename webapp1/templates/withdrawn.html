@@ -1,10 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Povlačenje{% endblock %}
+{% block title %}{{ _("Povlačenje") }}{% endblock %}
 {% block content %}
 <article class="prose narrow">
-  <h1>Povukli ste se iz istraživanja</h1>
-  <p>Vaši podaci neće biti korišteni u analizi. Ako ste se predomislili, prijavite se ponovo i dajte saglasnost.
-     Za pitanja kontaktirajte istraživača.</p>
-  <p><a class="btn" href="/">Početna</a></p>
+  <h1>{{ _("Povukli ste se iz istraživanja") }}</h1>
+  <p>{{ _("Vaši podaci neće biti korišteni u analizi. Ako ste se predomislili, prijavite se ponovo i dajte saglasnost. Za pitanja kontaktirajte istraživača.") }}</p>
+  <p><a class="btn" href="/">{{ _("Početna") }}</a></p>
 </article>
 {% endblock %}

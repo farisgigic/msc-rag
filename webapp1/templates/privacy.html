@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Privatnost i istraživanje{% endblock %}
+{% block title %}{{ _("Privatnost i istraživanje") }}{% endblock %}
 {% block content %}
 <article class="prose">
-  <a class="link back-link" href="{{ back_url }}">← Nazad</a>
-  {% include "_consent_text.html" %}
+  <a class="link back-link" href="{{ back_url }}">{{ _("← Nazad") }}</a>
+  {% include "_consent_text_en.html" if lang == "en" else "_consent_text.html" %}
 </article>
 {% endblock %}

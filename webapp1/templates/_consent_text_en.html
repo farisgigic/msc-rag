@@ -1,0 +1,38 @@
+{# English version of _consent_text.html (version {{ settings.consent_version }}). DRAFT translation:
+   keep it in sync with the Bosnian text and have it approved together with it (roadmap Section 15.2). #}
+{% if not settings.consent_approved %}
+<p class="draft-flag">DRAFT — this text has not been approved yet and must not be used for real data collection.</p>
+{% endif %}
+<h1>Study information and consent</h1>
+<p><strong>Study:</strong> Evaluation of RAG architectures for university information systems (master's thesis,
+  Department of Information Technologies, International Burch University).</p>
+<p><strong>Researcher:</strong> Faris Gigić · <strong>Supervisor:</strong> Dino Kečo · <strong>Contact:</strong> faris.gigic@stu.ibu.edu.ba</p>
+
+<h2>What you do as a participant</h2>
+<p>You ask an AI assistant questions{% if settings.scenarios_enabled %}, solve short tasks (scenarios){% endif %},
+  rate the answers and finally fill in a questionnaire. Participation takes about 30 minutes and is voluntary.</p>
+
+<h2>What data we collect</h2>
+<ul>
+  <li>Your IBU email address and name from your Google account — only for signing in and recording participation/points.</li>
+  <li>The questions you ask, the assistant's answers, the retrieved document passages, response times and technical errors.</li>
+  <li>Your ratings of the answers, your comments and your questionnaire answers.</li>
+</ul>
+<p><strong>Do not enter personal data</strong> (student ID number, phone number, health information) in questions or comments.</p>
+
+<h2>How the data is used and protected</h2>
+<ul>
+  <li>Research data is stored under a random pseudonym (e.g. P-7K3QX9), separately from your email address.</li>
+  <li>Results are published only in aggregate, without data that could identify you.</li>
+  <li>Only the researcher and the supervisor have access.</li>
+  <li>Questions and document passages are sent to the AI model provider (Google, Gemini API, USA) to generate answers.</li>
+  <li>Email addresses are deleted no later than 6 months after testing ends; pseudonymised data is kept until the thesis defence.</li>
+</ul>
+
+<h2>Points</h2>
+<p>You receive points for taking part (signing in, questions, ratings, scenarios, questionnaire). Points do not depend on
+  how you rate the answers.</p>
+
+<h2>Withdrawal</h2>
+<p>You can withdraw at any time without consequences, using the button on the “Home” page or by emailing the researcher.
+  After you withdraw, your research data is deleted.</p>

@@ -5,6 +5,7 @@ from markdown_it import MarkdownIt
 from markupsafe import Markup
 
 from webapp1.config import WEBAPP_DIR, get_settings
+from webapp1.i18n import LANGS, get_lang, gettext
 
 # html=False: raw HTML in model output is escaped, never rendered (XSS protection).
 # markdown-it's default link validation already rejects javascript:, vbscript: and data: URLs.
@@ -20,5 +21,9 @@ def _settings_context(request) -> dict:
     return {"settings": getattr(request.app.state, "settings", None) or get_settings()}
 
 
-templates = Jinja2Templates(directory=str(WEBAPP_DIR / "templates"), context_processors=[_settings_context])
+def _lang_context(request) -> dict:
+    return {"lang": get_lang(request), "langs": LANGS, "_": gettext(request)}
+
+
+templates = Jinja2Templates(directory=str(WEBAPP_DIR / "templates"), context_processors=[_settings_context, _lang_context])
 templates.env.filters["markdown"] = render_markdown

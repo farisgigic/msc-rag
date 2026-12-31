@@ -1,61 +1,61 @@
 {% extends "base.html" %}
-{% block title %}{{ "Scenarij" if scenario else "Chat" }}{% endblock %}
+{% block title %}{{ _("Scenarij") if scenario else _("Chat") }}{% endblock %}
 {% block main_class %}chat-main{% endblock %}
 {% block body_class %}page-chat{% endblock %}
 {% block content %}
 <div class="chat-layout">
-  <aside class="chat-side" aria-label="Pomoć">
+  <aside class="chat-side" aria-label="{{ _('Pomoć') }}">
     {% if scenario %}
       <div class="side-block">
-        <p class="eyebrow">Scenarij{% if assignment.completed_at %} <span class="badge">Završen</span>{% endif %}</p>
+        <p class="eyebrow">{{ _("Scenarij") }}{% if assignment.completed_at %} <span class="badge">{{ _("Završen") }}</span>{% endif %}</p>
         <div class="task-card"><p>{{ scenario.task_text }}</p></div>
-        <p class="muted small">Napiši pitanje svojim riječima. Scenarij je završen kad ocijeniš odgovor.</p>
+        <p class="muted small">{{ _("Napiši pitanje svojim riječima. Scenarij je završen kad ocijeniš odgovor.") }}</p>
       </div>
     {% else %}
       <details class="chat-help" id="chat-help" open>
-        <summary><span>Kako pitati</span><span class="muted small">savjeti i primjeri</span></summary>
+        <summary><span>{{ _("Kako pitati") }}</span><span class="muted small">{{ _("savjeti i primjeri") }}</span></summary>
         <div class="chat-help-body">
           <ul class="tips">
-            <li>Pitaj <strong>na bosanskom ili engleskom</strong></li>
-            <li>Navedi <strong>program i ciklus</strong> (npr. IT, prvi ciklus) kad pitaš o predmetima ili pravilima</li>
-            <li>Jedno pitanje po poruci; možeš nastaviti, npr. „A na masteru?“</li>
+            <li>{{ _("Pitaj") }} <strong>{{ _("na bosanskom ili engleskom") }}</strong></li>
+            <li>{{ _("Navedi") }} <strong>{{ _("program i ciklus") }}</strong> {{ _("(npr. IT, prvi ciklus) kad pitaš o predmetima ili pravilima") }}</li>
+            <li>{{ _("Jedno pitanje po poruci; možeš nastaviti, npr. „A na masteru?“") }}</li>
           </ul>
-          <p class="eyebrow">Probaj</p>
+          <p class="eyebrow">{{ _("Probaj") }}</p>
           <div class="examples">
             <button type="button" class="example">Koliko puta mogu izaći na isti ispit?</button>
             <button type="button" class="example">Kako dobiti stipendiju?</button>
             <button type="button" class="example">Koji su predmeti u prvom semestru IT-a na prvom ciklusu?</button>
           </div>
-          <p class="muted small">Ne upisuj lične podatke.</p>
+          <p class="muted small">{{ _("Ne upisuj lične podatke.") }}</p>
         </div>
       </details>
     {% endif %}
-    <a class="link side-back" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">← Početna</a>
+    <a class="link side-back" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">{{ _("← Početna") }}</a>
   </aside>
 
-  <section class="chat" aria-label="Razgovor">
+  <section class="chat" aria-label="{{ _('Razgovor') }}">
     <div class="chat-head">
       <span class="chat-avatar" aria-hidden="true">IBU</span>
       <div class="chat-title">
-        <strong>IBU asistent</strong>
-        <small>Odgovara iz zvaničnih IBU dokumenata</small>
+        <strong>{{ _("IBU asistent") }}</strong>
+        <small>{{ _("Odgovara iz zvaničnih IBU dokumenata") }}</small>
       </div>
       {% if history %}
-      <a class="btn btn-small btn-secondary new-chat" href="?new=1" title="Počni prazan razgovor; ovaj ostaje sačuvan">+ Novi razgovor</a>
+      <a class="btn btn-small btn-secondary new-chat" href="?new=1" title="{{ _('Počni prazan razgovor; ovaj ostaje sačuvan') }}">{{ _("+ Novi razgovor") }}</a>
       {% endif %}
     </div>
     <div id="messages" class="messages" aria-live="polite">
-      <div class="msg msg-bot"><p>Zdravo! Pitaj me nešto o studiranju na IBU ili izaberi jedan od primjera. Nakon odgovora ga ocijeni. 🙂</p></div>
-      {% if history %}<p class="history-note">Nastavak prethodnog razgovora</p>{% endif %}
+      <div class="msg msg-bot"><p>{{ _("Zdravo! Pitaj me nešto o studiranju na IBU ili izaberi jedan od primjera. Nakon odgovora ga ocijeni. 🙂") }}</p></div>
+      {% if history %}<p class="history-note">{{ _("Nastavak prethodnog razgovora") }}</p>{% endif %}
       {% macro doc_links(docs, cls, prefix) %}{% if docs %}<div class="{{ cls }}">{{ prefix }}
-          {%- for d in docs %}{{ "; " if not loop.first }}{% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer" title="Otvori zvanični dokument">{{ d.label }}</a>{% else %}{{ d.label }}{% endif %}{% endfor %}</div>{% endif %}{% endmacro %}
+          {%- for d in docs %}{{ "; " if not loop.first }}{% if d.url %}<a href="{{ d.url }}" target="_blank" rel="noopener noreferrer" title="{{ _('Otvori zvanični dokument') }}">{{ d.label }}</a>{% else %}{{ d.label }}{% endif %}{% endfor %}</div>{% endif %}{% endmacro %}
       {% for m in history %}
       <div class="msg msg-user"><p>{{ m.question }}</p></div>
       <div class="msg msg-bot{{ ' msg-error' if m.failed }}{{ ' msg-uncertain' if m.uncertain }}">
         {{ m.answer_html }}
-        {{ doc_links(m.sources, "msg-sources", "Izvori: ") }}
-        {{ doc_links(m.related, "msg-related", "Možda vam pomognu ovi dokumenti (ne sadrže nužno odgovor): ") }}
-        {% if not m.failed %}{% if m.rated %}<p class="fb-done">Ocijenjeno ✓</p>{% else %}<div class="fb-slot" data-interaction="{{ m.id }}"></div>{% endif %}{% endif %}
+        {{ doc_links(m.sources, "msg-sources", _("Izvori") ~ ": ") }}
+        {{ doc_links(m.related, "msg-related", _("Možda vam pomognu ovi dokumenti (ne sadrže nužno odgovor)") ~ ": ") }}
+        {% if not m.failed %}{% if m.rated %}<p class="fb-done">{{ _("Ocijenjeno ✓") }}</p>{% else %}<div class="fb-slot" data-interaction="{{ m.id }}"></div>{% endif %}{% endif %}
       </div>
       {% endfor %}
     </div>
@@ -64,12 +64,12 @@
       <form id="chat-form" class="composer" autocomplete="off"
             data-scenario="{{ scenario.id if scenario else '' }}" data-session="{{ chat_session_id }}"
             data-max="{{ settings.max_question_chars }}">
-        <label for="question" class="sr-only">Tvoje pitanje</label>
+        <label for="question" class="sr-only">{{ _("Tvoje pitanje") }}</label>
         <textarea id="question" name="question" rows="1" maxlength="{{ settings.max_question_chars }}"
-                  placeholder="Napiši pitanje…" required></textarea>
-        <button class="btn btn-send" type="submit" id="send" aria-label="Pošalji"><span>Pošalji</span></button>
+                  placeholder="{{ _('Napiši pitanje…') }}" required></textarea>
+        <button class="btn btn-send" type="submit" id="send" aria-label="{{ _('Pošalji') }}"><span>{{ _("Pošalji") }}</span></button>
       </form>
-      <p class="composer-note">Istraživački prototip — nije zvanični IBU servis. Provjeri važne informacije u <a href="https://bs.ibu.edu.ba/offices/student-affairs-office" target="_blank" rel="noopener">Studentskoj službi</a>. · <a href="/privacy">Privatnost</a></p>
+      <p class="composer-note">{{ _("Istraživački prototip — nije zvanični IBU servis.") }} {{ _("Provjeri važne informacije u") }} <a href="https://bs.ibu.edu.ba/offices/student-affairs-office" target="_blank" rel="noopener">{{ _("Studentskoj službi") }}</a>. · <a href="/privacy">{{ _("Privatnost") }}</a></p>
     </div>
   </section>
 </div>
@@ -77,44 +77,52 @@
 <template id="feedback-template">
   <form class="feedback">
     <fieldset>
-      <legend>Ocijeni odgovor</legend>
-      <p class="fb-q">Da li si dobio/la odgovor na svoje pitanje?</p>
+      <legend>{{ _("Ocijeni odgovor") }}</legend>
+      <p class="fb-q">{{ _("Da li si dobio/la odgovor na svoje pitanje?") }}</p>
       <div class="chips">
-        <label><input type="radio" name="resolved" value="yes" required><b>Da</b></label>
-        <label><input type="radio" name="resolved" value="partly" required><b>Djelimično</b></label>
-        <label><input type="radio" name="resolved" value="no" required><b>Ne</b></label>
+        <label><input type="radio" name="resolved" value="yes" required><b>{{ _("Da") }}</b></label>
+        <label><input type="radio" name="resolved" value="partly" required><b>{{ _("Djelimično") }}</b></label>
+        <label><input type="radio" name="resolved" value="no" required><b>{{ _("Ne") }}</b></label>
       </div>
-      <p class="fb-q">Da li je odgovor tačan?</p>
+      <p class="fb-q">{{ _("Da li je odgovor tačan?") }}</p>
       <div class="chips">
-        <label><input type="radio" name="correct" value="yes" required><b>Da</b></label>
-        <label><input type="radio" name="correct" value="partly" required><b>Djelimično</b></label>
-        <label><input type="radio" name="correct" value="no" required><b>Ne</b></label>
-        <label><input type="radio" name="correct" value="dont_know" required><b>Ne znam</b></label>
+        <label><input type="radio" name="correct" value="yes" required><b>{{ _("Da") }}</b></label>
+        <label><input type="radio" name="correct" value="partly" required><b>{{ _("Djelimično") }}</b></label>
+        <label><input type="radio" name="correct" value="no" required><b>{{ _("Ne") }}</b></label>
+        <label><input type="radio" name="correct" value="dont_know" required><b>{{ _("Ne znam") }}</b></label>
       </div>
       <div class="fb-issues" hidden>
-        <p class="fb-q">Šta nije u redu? <span class="muted">(može više)</span></p>
+        <p class="fb-q">{{ _("Šta nije u redu?") }} <span class="muted">{{ _("(može više)") }}</span></p>
         <div class="chips">
-        <label><input type="checkbox" name="issues" value="wrong_info"><b>Pogrešna informacija</b></label>
-        <label><input type="checkbox" name="issues" value="incomplete"><b>Nepotpun odgovor</b></label>
-        <label><input type="checkbox" name="issues" value="off_topic"><b>Odgovor na drugu temu</b></label>
-        <label><input type="checkbox" name="issues" value="false_refusal"><b>Kaže da ne zna, a informacija postoji</b></label>
-        <label><input type="checkbox" name="issues" value="unclear"><b>Nejasno napisano</b></label>
+        <label><input type="checkbox" name="issues" value="wrong_info"><b>{{ _("Pogrešna informacija") }}</b></label>
+        <label><input type="checkbox" name="issues" value="incomplete"><b>{{ _("Nepotpun odgovor") }}</b></label>
+        <label><input type="checkbox" name="issues" value="off_topic"><b>{{ _("Odgovor na drugu temu") }}</b></label>
+        <label><input type="checkbox" name="issues" value="false_refusal"><b>{{ _("Kaže da ne zna, a informacija postoji") }}</b></label>
+        <label><input type="checkbox" name="issues" value="unclear"><b>{{ _("Nejasno napisano") }}</b></label>
         </div>
       </div>
-      <p class="fb-q">Da nema asistenta, gdje bi potražio/la ovaj odgovor?</p>
+      <p class="fb-q">{{ _("Da nema asistenta, gdje bi potražio/la ovaj odgovor?") }}</p>
       <div class="chips">
-        <label><input type="radio" name="alternative" value="student_services" required><b>Studentska služba</b></label>
-        <label><input type="radio" name="alternative" value="professor" required><b>Profesor</b></label>
-        <label><input type="radio" name="alternative" value="website_docs" required><b>Web stranica / pravilnik</b></label>
-        <label><input type="radio" name="alternative" value="colleague" required><b>Kolega</b></label>
-        <label><input type="radio" name="alternative" value="none" required><b>Ne bih tražio/la</b></label>
+        <label><input type="radio" name="alternative" value="student_services" required><b>{{ _("Studentska služba") }}</b></label>
+        <label><input type="radio" name="alternative" value="professor" required><b>{{ _("Profesor") }}</b></label>
+        <label><input type="radio" name="alternative" value="website_docs" required><b>{{ _("Web stranica / pravilnik") }}</b></label>
+        <label><input type="radio" name="alternative" value="colleague" required><b>{{ _("Kolega") }}</b></label>
+        <label><input type="radio" name="alternative" value="none" required><b>{{ _("Ne bih tražio/la") }}</b></label>
       </div>
-      <details class="fb-comment"><summary>Dodaj komentar</summary>
-        <textarea name="comment" rows="2" maxlength="2000" aria-label="Komentar"></textarea></details>
-      <button class="btn btn-small" type="submit">Pošalji ocjenu</button>
+      <details class="fb-comment"><summary>{{ _("Dodaj komentar") }}</summary>
+        <textarea name="comment" rows="2" maxlength="2000" aria-label="{{ _('Komentar') }}"></textarea></details>
+      <button class="btn btn-small" type="submit">{{ _("Pošalji ocjenu") }}</button>
     </fieldset>
   </form>
 </template>
+{# Interface strings for chat.js (JSON data, not executed, so the CSP allows it) #}
+<script type="application/json" id="chat-strings">{{ {
+  "error": _("Greška"), "thanks": _("Hvala na ocjeni!"), "points": _("bodova"),
+  "scenarioDone": _("Scenarij završen."), "searching": _("Tražim odgovor u dokumentima"),
+  "slow": _("Još radim — ponekad odgovor potraje do 20 sekundi."), "sources": _("Izvori"),
+  "related": _("Možda vam pomognu ovi dokumenti (ne sadrže nužno odgovor)"),
+  "openDoc": _("Otvori zvanični dokument"),
+}|tojson }}</script>
 {% endblock %}
 {% block footer %}{% endblock %}
 {% block scripts %}<script src="/static/js/chat.js" defer></script>{% endblock %}

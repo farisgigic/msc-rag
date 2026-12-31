@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% block title %}Prijava nije uspjela{% endblock %}
+{% block title %}{{ _("Prijava nije uspjela") }}{% endblock %}
 {% block content %}
 <article class="prose narrow">
-  <h1>Prijava nije uspjela</h1>
-  <p class="error-box">{{ message }}</p>
-  <p><a class="btn" href="/auth/login">Pokušaj ponovo</a> <a class="link" href="/">Početna</a></p>
+  <h1>{{ _("Prijava nije uspjela") }}</h1>
+  <p class="error-box">{{ _(message) }}</p>
+  <p><a class="btn" href="/auth/login">{{ _("Pokušaj ponovo") }}</a> <a class="link" href="/">{{ _("Početna") }}</a></p>
 </article>
 {% endblock %}

@@ -2,42 +2,42 @@
 {% block content %}
 <section class="hero">
   <div>
-    <p class="eyebrow">Za IBU studente</p>
-    <h1>Pitaj sve o studiranju na IBU</h1>
-    <p class="lead">Ispiti, stipendije, biblioteka, predmeti po semestrima — asistent odgovara iz zvaničnih IBU dokumenata.</p>
+    <p class="eyebrow">{{ _("Za IBU studente") }}</p>
+    <h1>{{ _("Pitaj sve o studiranju na IBU") }}</h1>
+    <p class="lead">{{ _("Ispiti, stipendije, biblioteka, predmeti po semestrima — asistent odgovara iz zvaničnih IBU dokumenata.") }}</p>
     {% if request.query_params.get("declined") %}
-      <p class="notice">Niste dali saglasnost, pa niste uključeni u istraživanje. Hvala na interesu.</p>
+      <p class="notice">{{ _("Niste dali saglasnost, pa niste uključeni u istraživanje. Hvala na interesu.") }}</p>
     {% endif %}
     {% if user %}
-      <a class="btn" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">Nastavi</a>
+      <a class="btn" href="{{ '/admin' if user.role == 'admin' else '/dashboard' }}">{{ _("Nastavi") }}</a>
     {% else %}
-      <a class="btn" href="/auth/login">Prijava studentskim Google računom</a>
-      <p class="hint">Samo @{{ settings.allowed_student_domain }} računi.</p>
+      <a class="btn" href="/auth/login">{{ _("Prijava studentskim Google računom") }}</a>
+      <p class="hint">{{ _("Samo @{domain} računi.").format(domain=settings.allowed_student_domain) }}</p>
     {% endif %}
   </div>
 </section>
 
 <section class="steps">
-  <h2>Tri koraka</h2>
+  <h2>{{ _("Tri koraka") }}</h2>
   <ol class="step-list">
-    <li><strong>Prijavi se</strong><span>Studentskim Google računom.</span></li>
-    <li><strong>Pitaj</strong><span>Svojim riječima, kao da pitaš kolegu.</span></li>
-    <li><strong>Ocijeni</strong><span>Reci nam da li je odgovor pomogao.</span></li>
+    <li><strong>{{ _("Prijavi se") }}</strong><span>{{ _("Studentskim Google računom.") }}</span></li>
+    <li><strong>{{ _("Pitaj") }}</strong><span>{{ _("Svojim riječima, kao da pitaš kolegu.") }}</span></li>
+    <li><strong>{{ _("Ocijeni") }}</strong><span>{{ _("Reci nam da li je odgovor pomogao.") }}</span></li>
   </ol>
 </section>
 
 <section class="cards">
   <article class="card">
-    <h3>💬 Bosanski ili engleski</h3>
-    <p>Pitaj na jeziku koji ti odgovara — odgovor dobijaš na istom jeziku, uz izvore.</p>
+    <h3>💬 {{ _("Bosanski ili engleski") }}</h3>
+    <p>{{ _("Pitaj na jeziku koji ti odgovara — odgovor dobijaš na istom jeziku, uz izvore.") }}</p>
   </article>
   <article class="card">
-    <h3>📚 Pravila i predmeti</h3>
-    <p>Navedi <strong>program i ciklus</strong> (npr. IT, prvi ciklus) za precizniji odgovor.</p>
+    <h3>📚 {{ _("Pravila i predmeti") }}</h3>
+    <p>{{ _("Navedi") }} <strong>{{ _("program i ciklus") }}</strong> {{ _("(npr. IT, prvi ciklus) za precizniji odgovor.") }}</p>
   </article>
   <article class="card">
-    <h3>🔒 Privatnost</h3>
-    <p>Podaci se čuvaju pod pseudonimom. <a href="/privacy">Detalji</a></p>
+    <h3>🔒 {{ _("Privatnost") }}</h3>
+    <p>{{ _("Podaci se čuvaju pod pseudonimom.") }} <a href="/privacy">{{ _("Detalji") }}</a></p>
   </article>
 </section>
 {% endblock %}
