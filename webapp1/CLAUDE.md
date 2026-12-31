@@ -2,7 +2,7 @@
 
 FastAPI aplikacija u kojoj se IBU studenti prijavljuju Google nalogom (`@stu.ibu.edu.ba`) i koriste RAG chatbot iz `../chatbot`. Mogu ocjenjivati odgovore, popuniti SUS upitnik i skupljati bodove; scenariji su opcioni (`SCENARIOS_ENABLED`). Admin prati učešće i izvozi istraživačke podatke.
 
-Nastala je kao kopija `../webapp`. Razlike: vlastiti KB u `kb/` (sinhronizovan s ibu.edu.ba), klikabilni izvori (PDF se otvara na citiranoj stranici), bge-m3 pipeline, rječnik studentskih izraza, pamćenje razgovora, nove admin funkcije. Nema i18n (`webapp/i18n.py`).
+Nastala je kao kopija `../webapp`. Razlike: vlastiti KB u `kb/` (sinhronizovan s ibu.edu.ba), klikabilni izvori (PDF se otvara na citiranoj stranici), bge-m3 pipeline, rječnik studentskih izraza, pamćenje razgovora, nove admin funkcije. bs/en prevod interfejsa (`i18n.py`) je prenesen iz webapp-a.
 
 Produkcija: https://ibu-rag-pilot.azurewebsites.net (Azure App Service B3). Detalji u `../DEPLOY.md` i `DEPLOY_PLAN.md`.
 
@@ -40,6 +40,7 @@ az webapp log tail -g ibu-pilot -n ibu-rag-pilot
 | `scenarios.py`, `questionnaire.py`, `points.py` | scenariji, SUS upitnik, append-only ledger bodova |
 | `research.py`, `exports.py` | kopije koda iz rada (refusal/relevance), metrike; pseudonimni `research.zip` i `participation.csv` s emailovima |
 | `templating.py`, `templates/`, `static/` | Jinja2, `markdown` filter (`html=False`), CSS/JS bez inline skripti |
+| `i18n.py` | prevod interfejsa bs→en (cookie `lang`, ruta `/lang/{code}`); `templates/_consent_text_en.html` je engleski tekst saglasnosti |
 | `migrations/` | Alembic revizije 0001–0006 |
 | `kb/` | `sources.json` (koji dokumenti ulaze) i `manifest.json` (URL, SHA-256) su u gitu; indeks `chroma_bgem3/` + `store_bgem3/` i preuzeti PDF-ovi nisu |
 | `tools/sync_ibu_docs.py` | sinhronizacija `kb/` s ibu.edu.ba i re-indeksiranje preko `chatbot/ingest.py` (`--check`, `--no-ingest`, `--force-ingest`) |
@@ -57,6 +58,7 @@ Ključne postavke (`config.py`, env = ime velikim slovima): `PILOT_CONFIG_ID` (`
 - **`PILOT_CONFIG_ID=auto`** gradi ID iz postavki i otiska KB-a, npr. `naive-a050-gemini-fcc-unc12-stem-bgem3-gl-kb341557` (`-gl` glossary, `-stem` stemmed BM25, `-rr` reranker). Ako se vrijednosti promijene pod postojećim ID-om, aplikacija odbija start; rješenje je novi `PILOT_CONFIG_ID`. Ne sinhronizuj KB i ne deployaj usred faze pilota.
 - **Reranker je isključen na B3** (`RERANKER=none` u Dockerfile-u i na Azure-u): na CPU-u traje ~2 min po pitanju. bge-m3 treba ~3 GB po workeru.
 - **Izmjena `models.py`** traži novu Alembic migraciju. Dev i testovi koriste `create_all`, produkcija samo migracije. Lokalna Postgres greška "column … does not exist" znači `upgrade head`.
+- **UI tekst:** bosanski u šablonima je izvor. Omotaj ga s `_()` i dodaj prevod u `i18n.EN` (`test_i18n.py` pada ako prevod fali). Stringovi za `chat.js` idu kroz JSON `#chat-strings` u `chat.html`. Odgovori chatbota, scenariji i primjeri pitanja se ne prevode. Izmjena teksta saglasnosti traži izmjenu i engleske verzije.
 - **Bezbjednost:** rute koje mijenjaju stanje imaju `verify_csrf`. CSP ne dozvoljava inline JS. Odgovor modela uvijek ide kroz `markdown` filter.
 - **Istraživački i lični podaci se ne miješaju.** Izvozi isključuju admin saobraćaj i studente koji su povukli saglasnost.
 - **DRAFT sadržaj** (tekst saglasnosti, SUS formulacije, scenariji) ne ide u pravi pilot bez odobrenja.

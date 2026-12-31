@@ -2,7 +2,7 @@
 
 FastAPI aplikacija u kojoj se IBU studenti prijavljuju Google nalogom (`@stu.ibu.edu.ba`), testiraju RAG chatbot iz `../chatbot`, rješavaju scenarije, ocjenjuju odgovore, popunjavaju SUS upitnik i skupljaju bodove. Admin prati učešće i izvozi istraživačke podatke.
 
-**Status:** zamrznuto. Aktivni razvoj i produkcija su u `../webapp1` (kopija ove aplikacije, s vlastitim KB-om, linkovima na izvore, glossary-jem i pamćenjem razgovora). Ovdje mijenjaj samo kad se to izričito traži. Jedino `webapp/` ima bs/en i18n sloj (`i18n.py`); prenos u webapp1 bio bi poseban zadatak.
+**Status:** zamrznuto. Aktivni razvoj i produkcija su u `../webapp1` (kopija ove aplikacije, s vlastitim KB-om, linkovima na izvore, glossary-jem i pamćenjem razgovora). Ovdje mijenjaj samo kad se to izričito traži. bs/en i18n sloj (`i18n.py`) je prenesen i u webapp1.
 
 ## Pokretanje (uvijek iz root foldera `magistarski/`)
 

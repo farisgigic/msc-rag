@@ -1,62 +1,62 @@
 {% extends "base.html" %}
-{% block title %}Početna{% endblock %}
+{% block title %}{{ _("Početna") }}{% endblock %}
 {% block content %}
 {% set need = settings.questionnaire_min_feedback %}
 {% set rated = [stats.feedback, need]|min %}
-<h1>Zdravo{% if user.display_name %}, {{ user.display_name.split(" ")[0] }}{% endif %} 👋</h1>
-{% if request.query_params.get("questionnaire") %}<p class="notice">Hvala! Upitnik je sačuvan.</p>{% endif %}
+<h1>{{ _("Zdravo") }}{% if user.display_name %}, {{ user.display_name.split(" ")[0] }}{% endif %} 👋</h1>
+{% if request.query_params.get("questionnaire") %}<p class="notice">{{ _("Hvala! Upitnik je sačuvan.") }}</p>{% endif %}
 
-<section class="stats" aria-label="Vaše učešće">
-  <div class="stat stat-gold"><span>{{ stats.points }}</span><small>bodova</small></div>
+<section class="stats" aria-label="{{ _('Vaše učešće') }}">
+  <div class="stat stat-gold"><span>{{ stats.points }}</span><small>{{ _("bodova") }}</small></div>
   {% if settings.scenarios_enabled %}
-  <div class="stat"><span>{{ done }}/{{ assigned|length }}</span><small>scenarija</small></div>
+  <div class="stat"><span>{{ done }}/{{ assigned|length }}</span><small>{{ _("scenarija") }}</small></div>
   {% endif %}
-  <div class="stat"><span>{{ stats.questions }}</span><small>pitanja</small></div>
-  <div class="stat"><span>{{ stats.feedback }}</span><small>ocjena</small></div>
+  <div class="stat"><span>{{ stats.questions }}</span><small>{{ _("pitanja") }}</small></div>
+  <div class="stat"><span>{{ stats.feedback }}</span><small>{{ _("ocjena") }}</small></div>
 </section>
 
 {% if settings.scenarios_enabled %}
 <section>
-  <h2>Scenariji</h2>
-  <progress class="progress" max="{{ assigned|length or 1 }}" value="{{ done }}">{{ done }} od {{ assigned|length }}</progress>
+  <h2>{{ _("Scenariji") }}</h2>
+  <progress class="progress" max="{{ assigned|length or 1 }}" value="{{ done }}">{{ _("{a} od {b}").format(a=done, b=assigned|length) }}</progress>
   <ol class="scenario-list">
     {% for a in assigned %}
       <li class="{{ 'done' if a.completed_at else '' }}">
-        <a href="/scenarios/{{ a.scenario_id }}">Scenarij {{ loop.index }}</a>
-        <span>{{ "✓ Završen" if a.completed_at else "Nije završen" }}</span>
+        <a href="/scenarios/{{ a.scenario_id }}">{{ _("Scenarij") }} {{ loop.index }}</a>
+        <span>{{ _("✓ Završen") if a.completed_at else _("Nije završen") }}</span>
       </li>
     {% else %}
-      <li>Nema dodijeljenih scenarija.</li>
+      <li>{{ _("Nema dodijeljenih scenarija.") }}</li>
     {% endfor %}
   </ol>
 </section>
 {% else %}
 <section>
-  <h2>Tvoj zadatak</h2>
+  <h2>{{ _("Tvoj zadatak") }}</h2>
   <ol class="todo">
-    <li class="{{ 'done' if stats.questions else '' }}">Postavi pitanje asistentu</li>
-    <li class="{{ 'done' if stats.feedback >= need else '' }}">Ocijeni {{ need }} odgovora <span class="muted">({{ rated }}/{{ need }})</span>
-      <progress class="progress" max="{{ need }}" value="{{ rated }}">{{ rated }} od {{ need }}</progress></li>
-    <li class="{{ 'done' if questionnaire_done else '' }}">Popuni kratki upitnik</li>
+    <li class="{{ 'done' if stats.questions else '' }}">{{ _("Postavi pitanje asistentu") }}</li>
+    <li class="{{ 'done' if stats.feedback >= need else '' }}">{{ _("Ocijeni {n} odgovora").format(n=need) }} <span class="muted">({{ rated }}/{{ need }})</span>
+      <progress class="progress" max="{{ need }}" value="{{ rated }}">{{ _("{a} od {b}").format(a=rated, b=need) }}</progress></li>
+    <li class="{{ 'done' if questionnaire_done else '' }}">{{ _("Popuni kratki upitnik") }}</li>
   </ol>
 </section>
 {% endif %}
 
 <section class="actions">
-  <a class="btn" href="/chat">Otvori chat</a>
+  <a class="btn" href="/chat">{{ _("Otvori chat") }}</a>
   {% if questionnaire_done %}
-    <span class="badge">✓ Upitnik popunjen</span>
+    <span class="badge">{{ _("✓ Upitnik popunjen") }}</span>
   {% elif questionnaire_unlocked %}
-    <a class="btn btn-gold" href="/questionnaire">Završni upitnik</a>
+    <a class="btn btn-gold" href="/questionnaire">{{ _("Završni upitnik") }}</a>
   {% endif %}
 </section>
 
 <details class="withdraw">
-  <summary>Povlačenje iz istraživanja</summary>
+  <summary>{{ _("Povlačenje iz istraživanja") }}</summary>
   <form method="post" action="/withdraw">
     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
-    <p>Nakon povlačenja više nećete moći koristiti asistenta, a vaši podaci biće izuzeti iz analize.</p>
-    <button class="btn btn-secondary" type="submit">Povlačim se iz istraživanja</button>
+    <p>{{ _("Nakon povlačenja više nećete moći koristiti asistenta, a vaši podaci biće izuzeti iz analize.") }}</p>
+    <button class="btn btn-secondary" type="submit">{{ _("Povlačim se iz istraživanja") }}</button>
   </form>
 </details>
 {% endblock %}

@@ -1,6 +1,7 @@
 """Student pages and the chat/feedback API (roadmap Sections 7–9 and 12)."""
 
 import uuid
+from urllib.parse import urlsplit
 from datetime import datetime, time, timezone
 from typing import Literal
 
@@ -15,6 +16,7 @@ from webapp1.chat_service import USER_ERROR_MESSAGE, ChatBackend, displayed_answ
 from webapp1.config import Settings, get_settings
 from webapp1.db import get_db
 from webapp1.deps import Auth, optional_auth, require_login, require_participant, verify_csrf
+from webapp1.i18n import LANG_COOKIE, LANGS, get_lang, translate
 from webapp1.models import (ChatSession, Consent, Feedback, Interaction, QuestionnaireResponse,
                            Retrieval, Scenario, ScenarioAssignment, utcnow)
 from webapp1.questionnaire import CHOICE_ITEMS, QUESTIONNAIRE_VERSION, SUS_ITEMS, TRUST_ITEM, parse_answers
@@ -47,9 +49,40 @@ def landing(request: Request, auth: Auth | None = Depends(optional_auth)):
     return templates.TemplateResponse(request, "landing.html", _ctx(auth))
 
 
+@router.get("/lang/{code}")
+def set_language(code: str, next: str = "/", settings: Settings = Depends(get_settings)):
+    """Interface language switch (top bar). Only same-site paths are accepted as the return target."""
+    if code not in LANGS:
+        raise HTTPException(404)
+    target = next if next.startswith("/") and not next.startswith(("//", "/\\")) else "/"
+    response = RedirectResponse(target, status_code=303)
+    response.set_cookie(LANG_COOKIE, code, max_age=365 * 86400, samesite="lax", path="/",
+                        secure=settings.public_base_url.startswith("https://"))
+    return response
+
+
+# Pages a signed-out visitor can go back to; the rest would only bounce to sign-in.
+_PUBLIC_BACK_PATHS = {"/", "/withdrawn"}
+
+
+def _privacy_back_url(request: Request, auth: Auth | None) -> str:
+    """Back link for /privacy: the same-site page the visitor came from, else their home page."""
+    ref = urlsplit(request.headers.get("referer", ""))
+    path = ref.path or "/"
+    if (ref.netloc == request.url.netloc and path.startswith("/") and not path.startswith("//")
+            and path != "/privacy" and not path.startswith(("/auth/", "/lang/"))
+            and (auth or path in _PUBLIC_BACK_PATHS)):
+        return path + (f"?{ref.query}" if ref.query else "")
+    if not auth:
+        return "/"
+    if auth.user.role == "admin":
+        return "/admin"
+    return "/dashboard" if auth.user.has_consented else "/consent"
+
+
 @router.get("/privacy")
 def privacy(request: Request, auth: Auth | None = Depends(optional_auth)):
-    return templates.TemplateResponse(request, "privacy.html", _ctx(auth))
+    return templates.TemplateResponse(request, "privacy.html", _ctx(auth, back_url=_privacy_back_url(request, auth)))
 
 
 # ── Consent (roadmap Section 15.1: nothing is logged before consent) ──
@@ -222,7 +255,8 @@ def api_chat(body: ChatRequest, request: Request, auth: Auth = Depends(require_p
     if not question:
         raise HTTPException(422, "Pitanje je prazno.")
     if len(question) > settings.max_question_chars:
-        raise HTTPException(422, f"Pitanje može imati najviše {settings.max_question_chars} znakova.")
+        raise HTTPException(422, translate("Pitanje može imati najviše {n} znakova.", get_lang(request))
+                            .format(n=settings.max_question_chars))
     _check_limits(db, user.id, settings)
 
     scenario = None
@@ -337,12 +371,14 @@ async def questionnaire_submit(request: Request, auth: Auth = Depends(require_pa
     if not questionnaire_unlocked(db, user.id, settings):
         raise HTTPException(403, "Upitnik još nije otključan.")
     form = await request.form()
-    answers, errors = parse_answers(form)
+    lang = get_lang(request)
+    answers, errors = parse_answers(form, lambda text: translate(text, lang))
     if errors:
         return templates.TemplateResponse(request, "questionnaire.html",
                                           _ctx(auth, items=SUS_ITEMS, choices=CHOICE_ITEMS, trust_item=TRUST_ITEM,
                                                done=False, errors=errors, values=form),
                                           status_code=422)
+    answers["ui_lang"] = lang  # the language the questionnaire was shown in (SUS wording differs)
     db.add(QuestionnaireResponse(user_id=user.id, questionnaire_version=QUESTIONNAIRE_VERSION, answers=answers))
     if user.role == "student":
         db.merge(user).status = "completed"

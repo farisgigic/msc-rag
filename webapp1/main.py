@@ -18,6 +18,7 @@ from webapp1 import auth, points, routes_admin, routes_student, scenarios
 from webapp1.chat_service import ChatBackend, resolve_config_id, sync_system_config
 from webapp1.config import WEBAPP_DIR, Settings, get_settings
 from webapp1.db import Base, SessionLocal, engine
+from webapp1.i18n import get_lang, translate
 from webapp1.templating import templates
 
 log = logging.getLogger("webapp1")
@@ -85,9 +86,14 @@ def create_app(settings: Settings | None = None, backend: ChatBackend | None = N
 
     @app.exception_handler(HTTPException)
     async def html_errors(request: Request, exc: HTTPException):
-        if request.url.path.startswith("/api/") or exc.status_code < 400:
+        if exc.status_code < 400:
             return await http_exception_handler(request, exc)
-        message = exc.detail if exc.status_code != 404 else "Stranica nije pronađena."
+        lang = get_lang(request)
+        if request.url.path.startswith("/api/"):
+            if isinstance(exc.detail, str):
+                exc = HTTPException(exc.status_code, translate(exc.detail, lang), headers=exc.headers)
+            return await http_exception_handler(request, exc)
+        message = translate(exc.detail if exc.status_code != 404 else "Stranica nije pronađena.", lang)
         return templates.TemplateResponse(request, "error.html", {"message": message, "user": None, "csrf_token": ""},
                                           status_code=exc.status_code)
 

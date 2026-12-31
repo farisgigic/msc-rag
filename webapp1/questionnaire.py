@@ -46,25 +46,26 @@ def sus_score(values: list[int]) -> float:
     return total * 2.5
 
 
-def parse_answers(form) -> tuple[dict, list[str]]:
+def parse_answers(form, tr=lambda text: text) -> tuple[dict, list[str]]:
+    """`tr` translates the error messages into the interface language."""
     errors, sus = [], []
     for i in range(1, len(SUS_ITEMS) + 1):
         raw = form.get(f"sus{i}")
         if raw not in {"1", "2", "3", "4", "5"}:
-            errors.append(f"Odgovorite na tvrdnju {i}.")
+            errors.append(tr("Odgovorite na tvrdnju {i}.").format(i=i))
         else:
             sus.append(int(raw))
     satisfaction = form.get("satisfaction")
     if satisfaction not in {"1", "2", "3", "4", "5"}:
-        errors.append("Odaberite ukupno zadovoljstvo (1–5).")
+        errors.append(tr("Odaberite ukupno zadovoljstvo (1–5)."))
     trust = form.get("trust")
     if trust not in {"1", "2", "3", "4", "5"}:
-        errors.append("Odaberite koliko vjerujete odgovorima (1–5).")
+        errors.append(tr("Odaberite koliko vjerujete odgovorima (1–5)."))
     choices = {}
     for field, question, options, _ in CHOICE_ITEMS:
         value = form.get(field)
         if value not in {v for v, _ in options}:
-            errors.append(f"Odgovorite na pitanje: {question}")
+            errors.append(tr("Odgovorite na pitanje: {q}").format(q=tr(question)))
         choices[field] = value
     comment = (form.get("comment") or "").strip()[:2000]
     if errors:
