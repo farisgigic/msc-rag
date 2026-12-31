@@ -254,7 +254,7 @@ main.chat-main { flex: 1 1 auto; min-height: 0; display: flex; padding-top: 20px
 .pagination .gap { border: 0; background: none; min-width: 0; padding: 6px 2px; }
 
 /* Footer */
-.footer { background: var(--ink); color: #c8cbd1; font-size: .85rem; padding: 24px 0; }
+.footer { background: var(--ink); color: #c8cbd1; font-size: .85rem; padding: 24px 0; text-align: center; }
 .footer a { color: #fff; }
 
 @media (max-width: 760px) {
