@@ -81,24 +81,24 @@ From the project root, using the existing venv:
 
 ```bash
 cp webapp1/.env.example webapp1/.env     # set ADMIN_EMAILS to your address; DEV_LOGIN_ENABLED=true
-PYTHONHASHSEED=0 chatbot/venv/bin/uvicorn webapp1.main:app --reload
+PYTHONHASHSEED=0 chatbot/venv/bin/uvicorn webapp1.main:app --port 8001 --reload --reload-dir webapp1
 ```
 
-Open http://localhost:8000. Without `GOOGLE_CLIENT_ID`, "Prijava" goes to the **dev login**. Any `@stu.ibu.edu.ba` address becomes a student, an address in `ADMIN_EMAILS` becomes an admin, and anything else is rejected, exactly as with Google.
+Open http://localhost:8001. Without `GOOGLE_CLIENT_ID`, "Prijava" goes to the **dev login**. Any `@stu.ibu.edu.ba` address becomes a student, an address in `ADMIN_EMAILS` becomes an admin, and anything else is rejected, exactly as with Google.
 
 - The LLM keys come from `chatbot/.env`.
 - Every question costs about 1,700 tokens.
 - `/healthz` reports whether the RAG engine loaded.
 
-To test real Google sign-in locally, create an OAuth client of type "Web application" with the redirect URI `http://localhost:8000/auth/callback`. Put the ID and secret in `webapp1/.env`.
+To test real Google sign-in locally, create an OAuth client of type "Web application" with the redirect URI `http://localhost:8001/auth/callback`. Put the ID and secret in `webapp1/.env`.
 
 ## Tests
 
 ```bash
-chatbot/venv/bin/python -m pytest webapp1/tests -q
+PYTHONHASHSEED=0 chatbot/venv/bin/python -m pytest webapp1/tests -q
 ```
 
-- 52 fast tests run with a fake chatbot (no tokens). They cover:
+- 91 fast tests run with a fake chatbot (no tokens). They cover:
   - sign-in rules;
   - consent gate;
   - CSRF;

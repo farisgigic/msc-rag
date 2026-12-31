@@ -62,5 +62,4 @@ Ključne postavke (`config.py`, env = ime velikim slovima): `PILOT_CONFIG_ID` (`
 - **DRAFT sadržaj** (tekst saglasnosti, SUS formulacije, scenariji) ne ide u pravi pilot bez odobrenja.
 - **Produkcija odbija start** ako je uključen dev login, `CONSENT_APPROVED=false`, `SESSION_SECRET` kraći od 32 znaka, nema Google klijenta ili `ADMIN_EMAILS`, ili `PUBLIC_BASE_URL` nije https.
 - `deploy.sh` uključuje i necommitane izmjene (image se tada označi `-dirty`).
-- Zastarjelo u dokumentaciji: README spominje port 8000 i "52 testa" (ima ih ~83); `.env.example` još opisuje MiniLM i groq.
 - Ne commitaju se: `.env`, `*.db`, `kb/` osim `manifest.json` i `sources.json`, `kb_backup_*`.

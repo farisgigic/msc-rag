@@ -6,7 +6,7 @@
 #   ./webapp1/deploy.sh --rollback v1      # switch back to an image that is already in the registry
 #
 # Needs: Docker Desktop running, `az login` done, webapp1/kb/chroma_bgem3 + store_bgem3 present (not in git).
-# The image runs bge-m3 + reranker (~4.5 GB RAM): the App Service plan must be B3 / P1v3 or larger.
+# The image runs bge-m3 without the reranker (RERANKER=none, ~3 GB RAM per worker): the App Service plan must be B3 / P1v3 or larger.
 # ACR Tasks (`az acr build`) is not allowed on the trial subscription, so the image is built locally.
 set -euo pipefail
 

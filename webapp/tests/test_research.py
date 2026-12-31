@@ -38,7 +38,7 @@ WEB = Path(research.__file__)
 
 
 def test_refusal_regex_identical():
-    assert research.REFUSAL_RE == _assign_value(CHATBOT / "analyze_experiments.py", "REFUSAL_RE")
+    assert research.REFUSAL_RE == _assign_value(CHATBOT / "scripts" / "thesis" / "analyze_experiments.py", "REFUSAL_RE")
 
 
 def test_is_relevant_identical():
