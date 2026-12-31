@@ -49,7 +49,7 @@ changes the KB fingerprint and therefore `config_id` — do not sync during a pi
 
 A web app in which IBU students sign in with their `@stu.ibu.edu.ba` Google account, test the RAG chatbot from `chatbot/`, complete scenario tasks, rate answers, and earn participation points. The researcher monitors participation and exports research data in the admin area.
 
-Design and rationale: [`../IMPLEMENTATION_ROADMAP.md`](../IMPLEMENTATION_ROADMAP.md). The chatbot code in `chatbot/` is imported unchanged.
+The chatbot code in `chatbot/` is imported unchanged.
 
 ## Status (24 November 2026)
 
@@ -62,7 +62,7 @@ Implemented and tested:
 - **Phase 6 (frontend):** student and admin pages in IBU style.
 - **Exports:** pseudonymous research ZIP and a separate participation CSV, both audited.
 
-**Still open before a real pilot** (roadmap Section 19.2):
+**Still open before a real pilot:**
 
 | Item | Where it lives |
 |---|---|
